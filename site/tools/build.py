@@ -33,6 +33,7 @@ PAGES = {  # bestandsnaam op het canvas -> bestandsnaam in de export, beschrijvi
     'Aanpak.dc.html': ('aanpak.html', 'Vijf stappen, één doorlopende lijn: kennismaken, doelen afspreken, leren en oefenen, starten of groeien op het werk, evalueren en nazorg.'),
     'OverOns.dc.html': ('over-ons.html', 'Kennis van NT2-onderwijs, werktaal en vaktaal, digitale vaardigheden, coaching en begeleiding op de werkvloer, in één hand.'),
     'Contact.dc.html': ('contact.html', 'Plan een kennismaking of bespreek een samenwerking met Verbind&GO. Een eerste gesprek verplicht u tot niets.'),
+    'Privacy.dc.html': ('privacy.html', 'Privacyverklaring van Verbind&GO: welke gegevens wij gebruiken, waarom, hoe lang wij ze bewaren en welke rechten u hebt.'),
     'Inloggen.dc.html': ('inloggen.html', 'Inloggen op het begeleidingsportaal van Verbind&GO. Iedere rol ziet alleen wat voor die rol bedoeld is.'),
     # Portaal.dc.html (demo) wordt bewust niet gepubliceerd; alleen voor presentaties.
 }

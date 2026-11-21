@@ -118,6 +118,16 @@
       "h": 560,
       "title": "Voet (component)",
       "page": "bouwstenen"
+    },
+    "Privacy.dc.html": {
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 5200,
+      "title": "Privacyverklaring",
+      "page": "website",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
@@ -128,6 +138,7 @@
     "OverOns.dc.html",
     "Contact.dc.html",
     "Inloggen.dc.html",
+    "Privacy.dc.html",
     "Portaal.dc.html",
     "Header.dc.html",
     "Footer.dc.html"
@@ -138,7 +149,7 @@
       "y": -320,
       "text": "Openbare website — klik Play op een pagina om te navigeren",
       "kind": "title1",
-      "maxW": 10560,
+      "maxW": 12080,
       "page": "website"
     },
     "portaalTitle": {

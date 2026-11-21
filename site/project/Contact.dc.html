@@ -47,7 +47,7 @@ textarea{resize:vertical}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 /* @site-css */
 /* ==========================================================================
-   Verbind&GO — gedeelde designlaag v3 ("ultra modern")
+   Verbind & GO — gedeelde designlaag v3 ("ultra modern")
    Bron: design/site.css · wordt met tools/sync_css.py in elke pagina gezet.
    Basis blijft: wit/warm wit, petrol #1F5D5A, oranje #F0862B, Outfit + Figtree.
    ========================================================================== */
@@ -370,7 +370,7 @@ input[type=text],input[type=email],input[type=tel],textarea{border-radius:16px}
 <textarea id="veld-tekst" rows="5" maxlength="600" value="{{f.tekst}}" onChange="{{on.tekst}}" aria-describedby="hint-tekst teller" aria-invalid="{{inv.tekst}}" class="{{cls.tekst}}"></textarea>
 <div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><sc-if value="{{e.tekst}}" hint-placeholder-val="{{ false }}"><p class="l-err" style="margin:0">{{msg.tekst}}</p></sc-if><span id="teller" style="margin-left:auto;font-size:13px;color:#4F6260;font-weight:600">{{count}} / 600</span></div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button type="submit" class="l-submit" disabled="{{sendingAttr}}" aria-busy="{{sendingAria}}">{{submitLabel}} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><sc-if value="{{demoMode}}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#4F6260">Er wordt niets verzonden.</span></sc-if><sc-if value="{{liveMode}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#4F6260">We gebruiken uw gegevens alleen om contact op te nemen.</span></sc-if></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button type="submit" class="l-submit" disabled="{{sendingAttr}}" aria-busy="{{sendingAria}}">{{submitLabel}} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><sc-if value="{{demoMode}}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#4F6260">Er wordt niets verzonden.</span></sc-if><sc-if value="{{liveMode}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#4F6260">We gebruiken uw gegevens alleen om contact op te nemen. Lees onze <a href="Privacy.dc.html" style="color:inherit;font-weight:600">privacyverklaring</a>.</span></sc-if></div>
 </form>
 </sc-if>
 </div>

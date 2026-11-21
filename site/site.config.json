@@ -7,7 +7,7 @@
   "bereikbaarheid": "ma–vr 9:00–17:00",
   "adres": "",
   "kvk": "42221583",
-  "privacyUrl": "",
+  "privacyUrl": "privacy.html",
   "formEndpoint": "https://tqxnjouxtimcgjvcmxjm.supabase.co/rest/v1/contactaanvragen",
   "_formEndpoint_uitleg": "Waar het contactformulier naartoe gaat. Nu: de tabel contactaanvragen in Supabase (alleen toevoegen, lezen alleen voor beheerders). Leeg = demostand.",
   "ogImage": "",
