@@ -69,7 +69,7 @@ a[href="#inhoud"]:focus{top:12px!important}
 @media (max-width:900px){.pv-wrap{grid-template-columns:minmax(0,1fr);gap:20px}.pv-toc{display:none}.pv-mtoc{display:block;border:1px solid #EAE2D6;border-radius:16px;background:#FAF7F2;padding:4px 16px}.pv-mtoc summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:#1F5D5A}.pv-mtoc ol{margin:0 0 12px;padding-left:22px;line-height:1.9}.pv-mtoc a{color:#3E5250}.pv-tbl tbody th{width:auto}.pv-art{font-size:16.5px}}
 /* @site-css */
 /* ==========================================================================
-   Verbind & GO — gedeelde designlaag v3 ("ultra modern")
+   Verbind&GO — gedeelde designlaag v3 ("ultra modern")
    Bron: design/site.css · wordt met tools/sync_css.py in elke pagina gezet.
    Basis blijft: wit/warm wit, petrol #1F5D5A, oranje #F0862B, Outfit + Figtree.
    ========================================================================== */
@@ -317,6 +317,36 @@ input[type=text],input[type=email],input[type=tel],textarea{border-radius:16px}
 .l-mv-kern{display:flex;align-items:center;gap:12px;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(31,93,90,.15);font-family:Outfit,Figtree,system-ui,sans-serif;font-weight:700;font-size:17px;color:#1F5D5A}
 .l-mv-kern span{flex:none;width:28px;height:3px;border-radius:2px;background:#F0862B}
 .l-mv-v .l-mv-kern span{background:#2BB3A3}
+/* leermodules (28 nov) */
+.l-mod-kop{font-size:20px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.l-mod-kop::before{content:"";width:22px;height:3px;border-radius:2px;background:#F0862B}
+.l-mods{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.l-mod{display:flex;gap:14px;align-items:flex-start;padding:20px;border:1px solid #EAE2D6;border-radius:18px;background:#FFFFFF;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.l-mod::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--mk)}
+.l-mod:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(11,46,45,.35)}
+.l-mod-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;color:var(--mk);background:color-mix(in srgb,var(--mk) 13%,#FFFFFF)}
+.l-mod h4{margin:2px 0 6px;font-size:18px}
+.l-mod p{margin:0;color:#4F6260;line-height:1.55;font-size:15px}
+.l-mod-tag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:#8A3D0C;background:#FFF1E3}
+.l-mod-note{margin-top:28px;padding:20px 22px;border-radius:18px;background:#E7F3F0;display:grid;gap:10px}
+.l-mod-note p{margin:0;line-height:1.6;color:#1B3433}
+.l-mod-wie{margin-top:28px}
+.l-mod-wie>.l-mod-wiec{grid-column:span 6;display:flex;flex-direction:column;gap:4px}
+@media (max-width:860px){.l-mod-wie>.l-mod-wiec{grid-column:span 12}}
+.l-ticks{list-style:none;margin:6px 0 18px;padding:0;display:grid;gap:10px}
+.l-ticks li{position:relative;padding-left:30px;line-height:1.55;color:#33484A}
+.l-ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#DDF3EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10 3 3 5-6' fill='none' stroke='%231F5D5A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.l-modchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.l-modchips li{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:#FFFFFF;border:1px solid #EAE2D6;font-weight:600;font-size:15px;color:#12302F}
+.l-modchips .l-mod-ic{width:32px;height:32px;border-radius:50%}
+/* veelgestelde vragen (28 nov) */
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details{border:1px solid #EAE2D6;border-radius:14px;background:#FFFFFF}
+details[open]{border-color:#F0862B}
+details>summary:focus-visible{outline:3px solid #F0862B;outline-offset:2px;border-radius:14px}
+details[open] .l-plus{transform:rotate(45deg);background:#F0862B;color:#fff}
+.l-plus{flex:none;width:34px;height:34px;border-radius:50%;background:#E7F3F0;color:#1F5D5A;display:grid;place-items:center;font-size:22px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s ease}
 /* @/site-css */
 </style>
 </helmet>

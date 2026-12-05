@@ -53,7 +53,7 @@ button{font:inherit}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 /* @site-css */
 /* ==========================================================================
-   Verbind & GO — gedeelde designlaag v3 ("ultra modern")
+   Verbind&GO — gedeelde designlaag v3 ("ultra modern")
    Bron: design/site.css · wordt met tools/sync_css.py in elke pagina gezet.
    Basis blijft: wit/warm wit, petrol #1F5D5A, oranje #F0862B, Outfit + Figtree.
    ========================================================================== */
@@ -301,6 +301,36 @@ input[type=text],input[type=email],input[type=tel],textarea{border-radius:16px}
 .l-mv-kern{display:flex;align-items:center;gap:12px;margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(31,93,90,.15);font-family:Outfit,Figtree,system-ui,sans-serif;font-weight:700;font-size:17px;color:#1F5D5A}
 .l-mv-kern span{flex:none;width:28px;height:3px;border-radius:2px;background:#F0862B}
 .l-mv-v .l-mv-kern span{background:#2BB3A3}
+/* leermodules (28 nov) */
+.l-mod-kop{font-size:20px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.l-mod-kop::before{content:"";width:22px;height:3px;border-radius:2px;background:#F0862B}
+.l-mods{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.l-mod{display:flex;gap:14px;align-items:flex-start;padding:20px;border:1px solid #EAE2D6;border-radius:18px;background:#FFFFFF;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.l-mod::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--mk)}
+.l-mod:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(11,46,45,.35)}
+.l-mod-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;color:var(--mk);background:color-mix(in srgb,var(--mk) 13%,#FFFFFF)}
+.l-mod h4{margin:2px 0 6px;font-size:18px}
+.l-mod p{margin:0;color:#4F6260;line-height:1.55;font-size:15px}
+.l-mod-tag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:#8A3D0C;background:#FFF1E3}
+.l-mod-note{margin-top:28px;padding:20px 22px;border-radius:18px;background:#E7F3F0;display:grid;gap:10px}
+.l-mod-note p{margin:0;line-height:1.6;color:#1B3433}
+.l-mod-wie{margin-top:28px}
+.l-mod-wie>.l-mod-wiec{grid-column:span 6;display:flex;flex-direction:column;gap:4px}
+@media (max-width:860px){.l-mod-wie>.l-mod-wiec{grid-column:span 12}}
+.l-ticks{list-style:none;margin:6px 0 18px;padding:0;display:grid;gap:10px}
+.l-ticks li{position:relative;padding-left:30px;line-height:1.55;color:#33484A}
+.l-ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#DDF3EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10 3 3 5-6' fill='none' stroke='%231F5D5A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.l-modchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.l-modchips li{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:#FFFFFF;border:1px solid #EAE2D6;font-weight:600;font-size:15px;color:#12302F}
+.l-modchips .l-mod-ic{width:32px;height:32px;border-radius:50%}
+/* veelgestelde vragen (28 nov) */
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details{border:1px solid #EAE2D6;border-radius:14px;background:#FFFFFF}
+details[open]{border-color:#F0862B}
+details>summary:focus-visible{outline:3px solid #F0862B;outline-offset:2px;border-radius:14px}
+details[open] .l-plus{transform:rotate(45deg);background:#F0862B;color:#fff}
+.l-plus{flex:none;width:34px;height:34px;border-radius:50%;background:#E7F3F0;color:#1F5D5A;display:grid;place-items:center;font-size:22px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s ease}
 /* @/site-css */
 </style>
 </helmet>
@@ -392,6 +422,16 @@ input[type=text],input[type=email],input[type=tel],textarea{border-radius:16px}
 </div>
 </section>
 
+<!-- PORTAAL VOOR GEM -->
+<section aria-labelledby="pt-gem-title" style="background:#FAF7F2">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) max(20px,4vw)">
+<div class="l-rv" style="display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end;margin-bottom:28px"><div><p class="l-label" style="margin:0 0 12px">Online portaal</p><h2 id="pt-gem-title" class="l-h" style="font-size:clamp(30px,4vw,44px);max-width:18ch">Wat u ziet <span class="l-or">en wat niet</span></h2><div class="l-bar" style="margin-top:14px" aria-hidden="true"></div></div><p style="margin:0;max-width:46ch;color:#4F6260;line-height:1.6">In ons online portaal ziet u alleen de trajecten van uw inwoners en alleen de voortgangsinformatie die we vooraf hebben afgesproken. Geen volledig dossier, geen interne notities.</p></div>
+<div class="l-rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><div class="l-card" style="background:#FFFFFF"><h3 class="l-h" style="font-size:19px;margin-bottom:8px">Overzicht</h3><p style="margin:0;line-height:1.6;color:#4F6260">Lopende trajecten, wie aan het werk is, nazorgchecks en signalen van de begeleider die om afstemming vragen.</p></div><div class="l-card" style="background:#FFFFFF"><h3 class="l-h" style="font-size:19px;margin-bottom:8px">Per traject</h3><p style="margin:0;line-height:1.6;color:#4F6260">Route, stap richting werk, uren, afgesproken indicatoren met doel en stand, mijlpalen en nazorg na 3, 6 en 12 maanden.</p></div><div class="l-card" style="background:#FFFFFF"><h3 class="l-h" style="font-size:19px;margin-bottom:8px">Rapportages</h3><p style="margin:0;line-height:1.6;color:#4F6260">Voortgangs- en eindrapportages bekijken en akkoord geven.</p></div><div class="l-card" style="background:#FFFFFF"><h3 class="l-h" style="font-size:19px;margin-bottom:8px">Aanmelden</h3><p style="margin:0;line-height:1.6;color:#4F6260">Een kandidaat aanmelden met alleen de gegevens die nodig zijn om contact op te nemen. Geen BSN, geen medische gegevens.</p></div></div>
+<div class="l-rv"><div class="l-card" style="background:#FFFFFF;margin-top:18px"><p class="l-label" style="margin:0 0 10px">Werkplekmeting en startpunttoets</p><h3 class="l-h" style="font-size:22px;margin-bottom:10px">Inzicht dat helpt, zonder oordeel</h3><p style="margin:0 0 8px;line-height:1.65;color:#4F6260">Op de werkplek brengen we per taak in kaart hoe het gaat: tempo, kwaliteit en hoeveel extra begeleiding nodig is, vergeleken met een ervaren collega. Als dat is afgesproken, ziet u het werkbeeld en de standen, zonder de toelichting per taak. Dit is geen loonwaardebepaling; die doet een gecertificeerde loonwaardedeskundige.</p><p style="margin:0;line-height:1.65;color:#4F6260">De startpunttoets (lezen, rekenen, digitaal en hoe iemand leert) blijft bij de deelnemer en de begeleider.</p></div></div>
+<div class="l-rv" style="margin-top:22px;display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center"><a class="l-btn l-btn-primary" href="Inloggen.dc.html">Bekijk de demo <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span style="color:#4F6260;font-size:15px">Het portaal wordt nu ingericht. In de demo staan alleen verzonnen gegevens.</span></div>
+</div>
+</section>
+
 <!-- PRIVACY -->
 <section aria-labelledby="priv-title" style="background:#FAF7F2">
 <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) max(20px,4vw)">
@@ -405,6 +445,14 @@ input[type=text],input[type=email],input[type=tel],textarea{border-radius:16px}
 <div style="flex:1 1 360px;min-width:0"><h3 class="l-h" style="font-size:24px;margin-bottom:10px">Samenwerkingsvormen</h3><p style="margin:0;line-height:1.65;max-width:56ch;color:#4F6260">We bespreken graag welke vorm past bij uw opdracht en uw regio.</p></div>
 <div style="flex:1 1 360px;min-width:0"><h3 class="l-h" style="font-size:24px;margin-bottom:10px">Als andere hulp nodig is</h3><p style="margin:0;line-height:1.65;max-width:56ch;color:#4F6260">Wij bieden geen zorg, schuldhulpverlening of andere specialistische hulp. Als een deelnemer dat nodig heeft, stemmen we af met u en de deelnemer, en denken we mee over doorverwijzing.</p></div>
 </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section aria-labelledby="faq-title" style="background:#FFFFFF">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,96px) max(20px,4vw);display:flex;flex-wrap:wrap;gap:40px">
+<div class="l-rv" style="flex:1 1 280px;min-width:0"><p class="l-label" style="margin:0 0 12px">Goed om te weten</p><h2 id="faq-title" class="l-h" style="font-size:clamp(30px,4vw,44px)">Veelgestelde vragen</h2><div class="l-bar" style="margin:14px 0 16px" aria-hidden="true"></div><p style="margin:0;color:#4F6260;line-height:1.6;max-width:36ch">Staat uw vraag er niet bij? Bespreek hem in de kennismaking.</p><a class="l-btn l-btn-primary" href="Contact.dc.html" style="margin-top:22px">Bespreek een samenwerking</a></div>
+<div class="l-rv" style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px"><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Hoe meldt u een inwoner aan?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Neem contact op voor een kennismaking. Daarna kunt u kandidaten aanmelden met alleen de gegevens die nodig zijn om contact op te nemen. Wij vragen niet om een BSN, medische gegevens of de reden van een uitkering.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Welke informatie krijgt de gemeente?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">De voortgang op de indicatoren die we vooraf samen afspreken, mijlpalen, rapportages en signalen als afstemming nodig is. U krijgt geen toegang tot het volledige dossier of tot interne notities.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Kan een traject naast inburgering lopen?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Ja. We stemmen werk, taallessen en begeleiding op elkaar af, zodat het rooster haalbaar blijft. Bij een duale route laten we zien hoe de uren over werk en taal zijn verdeeld.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Hoe meten jullie de voortgang?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Met indicatoren die we bij de start afspreken, zoals aanwezigheid, werkuren of zelfstandig navragen bij een instructie. Per indicator staat wat het doel is en hoe het nu gaat. We gebruiken geen onverklaarbare scores.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Wat gebeurt er na de start van het werk?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">We blijven betrokken met begeleiding op de werkvloer en nazorg volgens afspraak, bijvoorbeeld na 3, 6 en 12 maanden. Zo houden we zicht op werk dat blijft.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">En als er andere hulp nodig is?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Wij zijn geen zorgverlener of schuldhulpverlener. Als andere hulp nodig is, stemmen we af met u en met de inwoner en denken we mee over de juiste doorverwijzing.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Bieden jullie voorbereiding op VCA Basis?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Ja, als onderdeel van het traject. Inwoners oefenen de theorie in begrijpelijk Nederlands en maken proefexamens. Het examen neemt een erkend examencentrum af. Of en wanneer iemand examen doet, spreken we per traject met u af.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Bepalen jullie de loonwaarde?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Nee. We brengen het functioneren op de werkplek in kaart en volgen de groei. De formele loonwaarde stelt een gecertificeerde loonwaardedeskundige vast, volgens de methode die daarvoor geldt.</p></details></div>
 </div>
 </section>
 
