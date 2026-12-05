@@ -235,6 +235,26 @@ input,select,textarea,button{font:inherit}
 .p-vg.cur{outline:3px solid #F0862B;outline-offset:1px}
 .p-vg.flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#D9622B}
 .p-vg:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
+
+/* binding werkgever en werknemer */
+.p-bind{margin-top:16px;border-radius:18px;padding:18px;background:linear-gradient(160deg,#FFF6EC,#FFFFFF 75%);border:1px solid #F5DEC4}
+.p-bind h3{margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:18px;letter-spacing:-0.02em}
+.p-bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px}
+.p-bbox{background:#FFFFFF;border:1px solid #EFE6DA;border-radius:14px;padding:14px}
+.p-weeks{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.p-wk{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#4F6260;min-width:58px}
+.p-wk i{width:16px;height:16px;border-radius:50%;background:#E6EEEC;display:block}
+.p-wkrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.p-wkrow>span:first-child{min-width:110px;font-size:13px;font-weight:600}
+.p-opts{display:flex;gap:6px;flex-wrap:wrap}
+.p-groei{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;counter-reset:g}
+.p-groei li{position:relative;padding-left:30px;line-height:1.45;font-size:14.5px;counter-increment:g}
+.p-groei li::before{content:counter(g);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#E7F3F0;color:#1F5D5A;font-weight:700;font-size:12px;display:grid;place-items:center}
+.p-groei li:first-child::before{background:#F0862B;color:#fff}
+.p-lof{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.p-lof li{padding:10px 12px;border-radius:12px;background:#F6F3EE;font-size:14.5px;line-height:1.45}
+.p-lof small{display:block;color:#4F6260;font-size:12px;margin-bottom:2px}
+.p-balert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#7A1C14;font-size:14px;line-height:1.45;margin-top:10px}
 </style>
 </helmet>
 <div class="p-root">
@@ -281,6 +301,24 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{rDeel}}" hint-placeholder-val="{{ false }}">
 <p class="p-label" style="margin:0 0 8px">Mijn overzicht</p>
 <h1 class="p-h1" style="margin-bottom:24px">Hallo {{me.voornaam}}</h1>
+<sc-if value="{{dnBind.bHas}}" hint-placeholder-val="{{ false }}">
+<section class="p-bind" style="margin:0 0 16px" aria-labelledby="d-bind">
+<h2 class="p-h2" id="d-bind">Mijn werk</h2>
+<div class="p-bgrid">
+<div class="p-bbox"><p class="p-label" style="margin:0 0 6px">Hoe gaat het op je werk deze week?</p>
+<div class="p-opts" role="group" aria-label="Hoe gaat het op je werk"><sc-for list="{{dnBind.bOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div>
+<div class="p-weeks"><sc-for list="{{dnBind.bMine}}" as="w" hint-placeholder-count="4"><span class="p-wk"><i style="background:{{w.kleur}}" title="{{w.t}}"></i>{{w.lbl}}</span></sc-for></div>
+<p style="margin:0;font-size:12px;color:#4F6260">Alleen je begeleider ziet dit. Je werkgever niet.</p></div>
+<div class="p-bbox"><p class="p-label" style="margin:0 0 6px">Je buddy op het werk</p>
+<sc-if value="{{dnBind.bBuddyHas}}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-weight:600">{{dnBind.bBuddy}}</p><p style="margin:4px 0 0;font-size:13px;color:#4F6260">Heb je een vraag? Vraag het aan je buddy.</p></sc-if>
+<p class="p-label" style="margin:14px 0 4px">Zo kun je groeien</p><ol class="p-groei"><sc-for list="{{dnBind.bGroei}}" as="g" hint-placeholder-count="3"><li>{{g.t}}</li></sc-for></ol></div>
+<div class="p-bbox"><p class="p-label" style="margin:0 0 6px">Wat ging goed?</p>
+<ul class="p-lof"><sc-for list="{{dnBind.bLof}}" as="l" hint-placeholder-count="2"><li><small>{{l.datum}} · {{l.van}}</small>{{l.tekst}}</li></sc-for></ul>
+<div class="p-field" style="margin-top:10px"><label for="lof-dn">Wat wil je zeggen tegen je werkgever?</label><input id="lof-dn" type="text" value="{{dnBind.bDraft}}" onChange="{{dnBind.bSetDraft}}" placeholder="Bijvoorbeeld: bedankt voor de uitleg"></div>
+<button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{dnBind.bAdd}}" style="margin-top:8px">Sturen</button></div>
+</div>
+</section>
+</sc-if>
 <sc-if value="{{dashToets.has}}" hint-placeholder-val="{{ false }}"><section class="p-card" style="margin-bottom:16px;border:2px solid #F0862B;display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div style="flex:1 1 280px"><p class="p-label" style="margin:0 0 6px">Nieuw voor jou</p><h2 class="p-h2">De startpunttoets staat klaar</h2><p style="margin:6px 0 0;color:#4F6260;line-height:1.5">Ongeveer 20 minuten. Geen examen: zo kiezen jij en je begeleider een goed startpunt.</p></div><button type="button" class="p-btn p-btn-primary" onClick="{{dashToets.open}}">Toets maken</button></section></sc-if>
 <div class="p-grid">
 <section class="p-card p-dark" aria-labelledby="d-next-appt" style="display:flex;flex-direction:column;gap:12px">
@@ -348,6 +386,19 @@ input,select,textarea,button{font:inherit}
 <ul class="p-list"><sc-for list="{{todo.items}}" as="t" hint-placeholder-count="1"><li class="p-row" style="background:rgba(255,255,255,.06);border-color:rgba(234,244,241,.15)"><div><p style="margin:0;font-weight:600">{{t.titel}}</p><p style="margin:2px 0 0;font-size:14px;color:#D6EAE5">Ingeleverd door {{t.deelnemer}}</p></div><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{t.open}}">Feedback geven</button></li></sc-for></ul>
 </section>
 </div>
+<sc-if value="{{begBind.has}}" hint-placeholder-val="{{ true }}">
+<section class="p-card" style="margin-top:16px" aria-labelledby="b-bind">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><h2 class="p-h2" id="b-bind">Samenwerking op de werkvloer</h2><span style="font-size:13px;color:#4F6260">Weekcheck van werkgever en medewerker. Alleen jij ziet ze naast elkaar.</span></div>
+<ul class="p-list"><sc-for list="{{begBind.items}}" as="b" hint-placeholder-count="2"><li class="p-row" style="flex-direction:column;align-items:stretch">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><p style="margin:0;font-weight:600">{{b.naam}}</p><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.open}}">Traject openen</button></div>
+<div class="p-wkrow"><span>Werkgever</span><sc-for list="{{b.bWg}}" as="w" hint-placeholder-count="4"><span class="p-wk" style="flex-direction:row;min-width:0"><i style="background:{{w.kleur}}" title="{{w.lbl}}: {{w.t}}"></i></span></sc-for></div>
+<div class="p-wkrow"><span>Medewerker</span><sc-for list="{{b.bDn}}" as="w" hint-placeholder-count="4"><span class="p-wk" style="flex-direction:row;min-width:0"><i style="background:{{w.kleur}}" title="{{w.lbl}}: {{w.t}}"></i></span></sc-for></div>
+<sc-if value="{{b.bBuddyNone}}" hint-placeholder-val="{{ false }}"><p style="margin:4px 0 0;font-size:13px;color:#8A4A12">Nog geen buddy aangewezen.</p></sc-if>
+<sc-if value="{{b.bAlertHas}}" hint-placeholder-val="{{ false }}"><div class="p-balert" role="status"><strong>Let op:</strong> {{b.bAlert}}</div></sc-if>
+</li></sc-for></ul>
+<p style="margin:10px 0 0;font-size:12px;color:#4F6260">Groen = gaat goed · oranje = kan beter · rood = zorgen · grijs = nog niet ingevuld. De laatste stip is deze week.</p>
+</section>
+</sc-if>
 <sc-if value="{{bWg.has}}" hint-placeholder-val="{{ true }}">
 <section class="p-card" style="margin-top:16px" aria-labelledby="b-wg">
 <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><h2 class="p-h2" id="b-wg">Van werkgevers</h2><span style="font-size:13px;color:#4F6260">Observaties en vragen van leidinggevenden</span></div>
@@ -389,6 +440,26 @@ input,select,textarea,button{font:inherit}
 <p style="margin:0 0 10px;font-weight:600">{{d.vtThema}}</p>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><sc-for list="{{d.vtWoorden}}" as="wd" hint-placeholder-count="4"><span class="p-pill p-info">{{wd.t}}</span></sc-for></div>
 <p style="margin:0;line-height:1.5"><strong>Tip van de begeleider:</strong> {{d.vtTip}}</p></div>
+</sc-if>
+<sc-if value="{{d.bHas}}" hint-placeholder-val="{{ true }}">
+<section class="p-bind" aria-label="Samen aan het werk met {{d.voornaam}}">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>Samen aan het werk</h3><span style="font-size:13px;color:#4F6260">Een sterke band tussen u en {{d.voornaam}} houdt het werk vast.</span></div>
+<div class="p-bgrid">
+<div class="p-bbox"><p class="p-label" style="margin:0 0 6px">Hoe ging deze week met {{d.voornaam}}?</p>
+<div class="p-opts" role="group" aria-label="Hoe ging deze week"><sc-for list="{{d.bOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div>
+<div class="p-weeks" aria-label="Uw weekcheck van de laatste weken"><sc-for list="{{d.bMine}}" as="w" hint-placeholder-count="4"><span class="p-wk"><i style="background:{{w.kleur}}" title="{{w.t}}"></i>{{w.lbl}}</span></sc-for></div>
+<p style="margin:0;font-size:12px;color:#4F6260">Eén klik per week. Alleen de begeleider ziet hoe u en {{d.voornaam}} de week allebei ervaren.</p></div>
+<div class="p-bbox"><p class="p-label" style="margin:0 0 6px">Vaste buddy op de werkvloer</p>
+<sc-if value="{{d.bBuddyHas}}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-weight:600">{{d.bBuddy}}</p><p style="margin:4px 0 0;font-size:13px;color:#4F6260">Eén vast aanspreekpunt voor vragen tijdens het werk.</p></sc-if>
+<sc-if value="{{d.bBuddyNone}}" hint-placeholder-val="{{ false }}"><p style="margin:0;line-height:1.45">Nog geen buddy. Wijs een collega aan bij wie {{d.voornaam}} terecht kan. Dat helpt bij de start en om te blijven.</p></sc-if>
+<p class="p-label" style="margin:14px 0 4px">Groeien bij u</p><ol class="p-groei"><sc-for list="{{d.bGroei}}" as="g" hint-placeholder-count="3"><li>{{g.t}}</li></sc-for></ol></div>
+<div class="p-bbox"><p class="p-label" style="margin:0 0 6px">Wat ging goed?</p>
+<sc-if value="{{d.bLofNone}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#4F6260">Nog geen berichten. Een kort compliment doet veel.</p></sc-if>
+<ul class="p-lof"><sc-for list="{{d.bLof}}" as="l" hint-placeholder-count="2"><li><small>{{l.datum}} · {{l.van}}</small>{{l.tekst}}</li></sc-for></ul>
+<div class="p-field" style="margin-top:10px"><label for="lof-{{d.voornaam}}">Compliment voor {{d.voornaam}}</label><input id="lof-{{d.voornaam}}" type="text" value="{{d.bDraft}}" onChange="{{d.bSetDraft}}" placeholder="Bijvoorbeeld: je hielp vandaag een nieuwe collega"></div>
+<button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{d.bAdd}}" style="margin-top:8px">Compliment sturen</button></div>
+</div>
+</section>
 </sc-if>
 <div class="p-grid" style="margin-top:16px;align-items:start">
 <div><p class="p-label" style="margin-bottom:8px">Gedeelde werkdoelen</p>
@@ -1550,6 +1621,15 @@ SEED.deelnemers.push(
 SEED.deelnemers.forEach(d => { const x = EXT[d.id] || {}; Object.assign(d, { route: x.route || 'Anders', werk: x.werk || 'orientatie', uren: x.uren || 0, taalUren: x.taalUren || 0, inbTekst: x.inbTekst || '', vt: x.vt || null, mijl: (x.mijl || []).map(([label, datum]) => ({ label, datum })), ind: (x.ind || []).map(([label, doel, stand, status]) => ({ label, doel, stand, status })), naz: (x.naz || []).map(([label, datum, ok]) => ({ label, datum, ok })) }); });
 SEED.inwerk = []; SEED.werkafspraken = [];
 Object.keys(EXT).forEach(id => { (EXT[id].inw || []).forEach(([tekst, done], i) => SEED.inwerk.push({ id: 'iw' + id + i, deelId: id, tekst, done })); (EXT[id].wa || []).forEach(([tekst, akkoord], i) => SEED.werkafspraken.push({ id: 'wa' + id + i, deelId: id, tekst, akkoord })); });
+/* ===== BINDING werkgever en werknemer (fictief) ===== */
+SEED.binding = {
+d1: { buddy: 'Kevin, teamleider magazijn', groei: ['Nu: orders picken met de scanner, samen met een vaste buddy', 'Na 3 maanden: zelfstandig orders verwerken en afwijkingen melden', 'Daarna: misschien de opleiding voor de reachtruck'],
+week: [['2026-10-02', 'goed', 'goed'], ['2026-10-09', 'goed', 'kan beter'], ['2026-10-16', 'goed', 'goed']],
+lof: [['2026-10-16', 'werkgever', 'Samira werkt heel nauwkeurig. Deze week geen fouten in de orders.'], ['2026-10-09', 'deelnemer', 'Kevin legt alles rustig uit. Daardoor durf ik vragen te stellen.']] },
+d5: { buddy: '', groei: ['Nu: orderpicken en retouren verwerken', 'Na 3 maanden: zelf iets inbrengen in het werkoverleg', 'Daarna: misschien vaste medewerker op de retourafdeling'],
+week: [['2026-10-02', 'goed', 'goed'], ['2026-10-09', 'kan beter', 'goed'], ['2026-10-16', 'kan beter', 'kan beter']],
+lof: [] }
+};
 SEED.signalen = [
 { id: 's1', deelId: 'd1', datum: '2026-10-20', soort: 'afstemming', auteurId: 'u-noor', tekst: 'De taalles op dinsdag valt vanaf november samen met een werkdag. Graag kort overleg over het lesrooster.', gezien: false },
 { id: 's2', deelId: 'd2', datum: '2026-10-21', soort: 'info', auteurId: 'u-noor', tekst: 'Daniël heeft zich op tijd afgemeld voor één afspraak. De afspraak is verzet; er is geen actie nodig.', gezien: false },
@@ -2716,20 +2796,46 @@ const indRow = (i) => { const [sl, cls] = IND[i.status] || ['—', 'p-mute']; re
 const werkOf = (d) => WERK[d.werk] || WERK.orientatie;
 const urenTxt = (d) => d.uren ? d.uren + ' uur per week' : 'nog geen werkuren';
 const obsRow = (o) => { const g = o.goalId ? D.doelen.find(x => x.id === o.goalId) : null; const isV = o.soort === 'vraag'; const [l, c] = isV ? (o.beantwoord ? ['Beantwoord', 'p-ok'] : ['Open vraag', 'p-warn']) : (OBS[o.oordeel] || ['—', 'p-mute']); return { datum: fmt(o.datum), soort: isV ? (o.vraagSoort || 'Vraag') : 'Observatie', over: g ? ' · ' + g.titel : '', tekst: o.tekst, label: l, cls: c, deelnemer: deel(o.deelId).naam, auteur: userName(o.auteurId), canAnswer: isV && !o.beantwoord && role === 'begeleider', answer: () => { const dd = clone(D); dd.wgObs.find(x => x.id === o.id).beantwoord = true; set({ data: dd }); this.toast('ok', 'Gemarkeerd als beantwoord. De werkgever ziet dit in het portaal.'); } }; };
+const WEEK_NU = '2026-10-23';
+const BIND_C = { 'goed': ['Gaat goed', '#1F7A4D'], 'kan beter': ['Kan beter', '#E59A4E'], 'zorgen': ['Zorgen', '#B42318'] };
+const BIND_DN = { 'goed': 'Gaat goed', 'kan beter': 'Gaat wel', 'zorgen': 'Niet goed' };
+const bindAlert = (b) => { const w = b.week.filter(x => x[1] || x[2]).slice(-2); if (!w.length) return ''; const last = w[w.length - 1]; if (last[1] === 'zorgen' || last[2] === 'zorgen') return 'Er zijn zorgen gemeld. Plan binnen een week een driegesprek.'; if (w.length === 2 && ([1, 2].some(i => w[0][i] && w[0][i] !== 'goed' && w[1][i] && w[1][i] !== 'goed'))) return 'Twee weken op rij "kan beter". Bespreek het in een driegesprek.'; return ''; };
+const bindOf = (d, side) => {
+const b = (D.binding || {})[d.id];
+if (!b) return { bHas: false };
+const idx = side === 'werkgever' ? 1 : 2;
+const cur = b.week.find(w => w[0] === WEEK_NU) || [WEEK_NU, null, null];
+const weeks = b.week.filter(w => w[0] !== WEEK_NU).slice(-3).concat([cur]);
+const dot = (v) => ({ kleur: v ? BIND_C[v][1] : '#E6EEEC', t: v ? (side === 'deelnemer' ? BIND_DN[v] : BIND_C[v][0]) : 'Nog niet ingevuld' });
+const cell = (w, i) => Object.assign({ lbl: w[0] === WEEK_NU ? 'Deze week' : fmt(w[0]) }, dot(w[i]));
+const mine = cur[idx];
+const pick = (v) => () => { const dd = clone(D); const bb = dd.binding[d.id]; let w = bb.week.find(x => x[0] === WEEK_NU); if (!w) { w = [WEEK_NU, null, null]; bb.week.push(w); } w[idx] = v; set({ data: dd }); this.toast('ok', side === 'werkgever' ? 'Bedankt. De begeleider ziet hoe het gaat.' : 'Dank je. Je begeleider ziet dit.'); };
+const dk = 'lof' + side + d.id;
+const other = side === 'werkgever' ? voornaam(d.naam) : 'je werkgever';
+const lof = b.lof.slice().sort((x, y) => y[0].localeCompare(x[0])).map(([datum, van, tekst]) => ({ datum: fmt(datum), van: van === 'werkgever' ? (side === 'werkgever' ? 'U' : 'Je werkgever') : (side === 'deelnemer' ? 'Jij' : voornaam(d.naam)), tekst }));
+return { bHas: true, bBuddy: b.buddy || '', bBuddyHas: !!b.buddy, bBuddyNone: !b.buddy,
+bMine: weeks.map(w => cell(w, idx)), bWg: weeks.map(w => cell(w, 1)), bDn: weeks.map(w => Object.assign(cell(w, 2), { t: w[2] ? BIND_C[w[2]][0] : 'Nog niet ingevuld' })),
+bOpts: ['goed', 'kan beter', 'zorgen'].map(v => ({ l: side === 'deelnemer' ? BIND_DN[v] : BIND_C[v][0], pressed: mine === v ? 'true' : 'false', cls: mine === v ? 'p-btn p-btn-primary p-btn-sm' : 'p-btn p-btn-ghost p-btn-sm', pick: pick(v) })),
+bDone: !!mine, bAlert: bindAlert(b), bAlertHas: !!bindAlert(b), bGroei: b.groei.map(t => ({ t })),
+bLof: lof, bLofNone: lof.length === 0, bOther: other, bDraft: S.drafts[dk] || '', bSetDraft: setDraft(dk),
+bAdd: () => { const t = (S.drafts[dk] || '').trim(); if (!t) { this.toast('warn', 'Schrijf eerst kort wat er goed ging.'); return; } const dd = clone(D); dd.binding[d.id].lof.push([DEMO_TODAY, side, t]); set({ data: dd, drafts: Object.assign({}, S.drafts, { [dk]: '' }) }); this.toast('ok', side === 'werkgever' ? voornaam(d.naam) + ' ziet uw compliment.' : 'Je werkgever ziet je bericht.'); } };
+};
 const wgExtra = (d) => {
 const wa = D.werkafspraken.filter(w => w.deelId === d.id).map(w => ({ tekst: w.tekst, ok: !!w.akkoord, open: !w.akkoord, datum: w.akkoord ? fmt(w.akkoord) : '', akkoord: () => { const dd = clone(D); dd.werkafspraken.find(x => x.id === w.id).akkoord = DEMO_TODAY; set({ data: dd }); this.toast('ok', 'Akkoord gegeven. De begeleider en ' + voornaam(d.naam) + ' zien dit.'); } }));
 const inwRaw = D.inwerk.filter(c => c.deelId === d.id);
 const inwDone = inwRaw.filter(c => c.done).length;
 const obs = D.wgObs.filter(o => o.deelId === d.id).sort((x, y) => y.datum.localeCompare(x.datum)).map(obsRow);
 const [wl, wc] = werkOf(d);
-return { voornaam: voornaam(d.naam), uren: urenTxt(d), werkLabel: wl, werkCls: wc, wa, waNone: wa.length === 0,
+return Object.assign(bindOf(d, 'werkgever'), { voornaam: voornaam(d.naam), uren: urenTxt(d), werkLabel: wl, werkCls: wc, wa, waNone: wa.length === 0,
 inw: inwRaw.map(c => ({ tekst: c.tekst, done: c.done, toggle: () => { const dd = clone(D); const x = dd.inwerk.find(y => y.id === c.id); x.done = !x.done; set({ data: dd }); } })),
 inwDone, inwTotal: inwRaw.length, inwPct: inwRaw.length ? Math.round(inwDone / inwRaw.length * 100) : 0,
 vtHas: !!d.vt, vtThema: d.vt ? d.vt.thema : '', vtWoorden: d.vt ? d.vt.woorden.map(t => ({ t })) : [], vtTip: d.vt ? d.vt.tip : '',
 obs, obsNone: obs.length === 0,
 openObs: () => set({ modal: 'obs', forms: Object.assign({}, S.forms, { obs: { deel: d.id, goal: '', oordeel: '', tekst: '' } }), errs: {} }),
-openVraag: () => set({ modal: 'vraag', forms: Object.assign({}, S.forms, { vraag: { deel: d.id, soort: 'Contactmoment', tekst: '' } }), errs: {} }) };
+openVraag: () => set({ modal: 'vraag', forms: Object.assign({}, S.forms, { vraag: { deel: d.id, soort: 'Contactmoment', tekst: '' } }), errs: {} }) });
 };
+const dnBind = role === 'deelnemer' && visibleDeel[0] ? bindOf(visibleDeel[0], 'deelnemer') : { bHas: false };
+const begBind = role === 'begeleider' ? visibleDeel.filter(d => (D.binding || {})[d.id]).map(d => Object.assign(bindOf(d, 'begeleider'), { naam: d.naam, open: () => go('traject', { selDeel: d.id }) })) : [];
 const wgItemsX = role === 'werkgever' ? wgItems.map((it, i) => Object.assign({}, it, wgExtra(visibleDeel[i]))) : [];
 const wgNextA = role === 'werkgever' ? D.afspraken.filter(a => canSee(a.deelId) && a.shared && a.datum >= DEMO_TODAY && a.status !== 'afgerond').sort((x, y) => (x.datum + x.tijd).localeCompare(y.datum + y.tijd))[0] : null;
 const wgKpi = { n: visibleDeel.length, next: wgNextA ? fmt(wgNextA.datum) + ' ' + wgNextA.tijd : '—', nextWat: wgNextA ? wgNextA.titel + ' · ' + voornaam(deel(wgNextA.deelId).naam) : 'geen gedeelde afspraak', akkOpen: D.werkafspraken.filter(w => canSee(w.deelId) && !w.akkoord).length, inwDone: D.inwerk.filter(c => canSee(c.deelId) && c.done).length, inwTotal: D.inwerk.filter(c => canSee(c.deelId)).length };
@@ -3163,7 +3269,7 @@ resetDemo, notConnected, closeModal, closeToast: () => set({ toast: null }),
 hasToast: !!S.toast, toast: S.toast || {},
 isDash: view === 'dashboard', isAgenda: view === 'agenda', isDeelnemers: view === 'deelnemers', isTraject: view === 'traject', isLeren: view === 'leren', isEval: view === 'evals', isDocs: view === 'docs', isBeheer: view === 'beheer', isProg: view === 'prog',
 pg, myProg, openMeting, submitMeting, mf, levelLegend, modalMeting: S.modal === 'meting', goProg: () => go('prog'),
-rDeel: role === 'deelnemer', rBeg: role === 'begeleider', rWg: role === 'werkgever', rGem: role === 'gemeente', rAdm: role === 'beheerder',
+dnBind, begBind: { items: begBind, has: begBind.length > 0 }, rDeel: role === 'deelnemer', rBeg: role === 'begeleider', rWg: role === 'werkgever', rGem: role === 'gemeente', rAdm: role === 'beheerder',
 todayLong: fmtLong(DEMO_TODAY),
 goTraject: () => go('traject'), goDeelnemers: () => go('deelnemers'), goLeren: () => go('leren'), goDocs: () => go('docs'), goBeheer: () => go('beheer'),
 nextAppt, nextTask, coach, myGoals,
