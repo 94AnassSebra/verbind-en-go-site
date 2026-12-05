@@ -256,6 +256,22 @@ input,select,textarea,button{font:inherit}
 .p-lof small{display:block;color:#4F6260;font-size:12px;margin-bottom:2px}
 .p-balert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#7A1C14;font-size:14px;line-height:1.45;margin-top:10px}
 
+
+/* intake-overzicht */
+.p-irow{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2.2fr) auto;gap:12px 18px;align-items:center}
+.p-irow-who{display:flex;gap:12px;align-items:center}
+.p-iav{flex:none;width:40px;height:40px;border-radius:50%;background:#E7F3F0;color:#1F5D5A;display:grid;place-items:center;font-weight:700}
+.p-isteps{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.p-isteps dt{font-size:12px;color:#4F6260;margin-bottom:4px}
+.p-isteps dd{margin:0}
+.p-isteps .p-pill{white-space:normal;line-height:1.3}
+.p-iacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.p-iflow{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.p-iflow li{padding:12px 14px;border-radius:14px;background:#FFFFFF;border:1px solid #EFE6DA;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.p-iflow b{width:24px;height:24px;border-radius:50%;background:#F0862B;color:#FFFFFF;display:grid;place-items:center;font-size:12px;margin-bottom:4px}
+.p-iflow span{font-weight:400;font-size:13px;color:#4F6260}
+@media (max-width:980px){.p-irow{grid-template-columns:1fr}.p-iacts{justify-content:flex-start}}
+@media (max-width:620px){.p-isteps,.p-iflow{grid-template-columns:1fr 1fr}}
 /* rustiger dashboard (5 dec) */
 .p-todolist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .p-todolist li{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:#FAF7F2;border:1px solid #EFE6DA}
@@ -439,6 +455,14 @@ input,select,textarea,button{font:inherit}
 <ul class="p-list"><sc-for list="{{todo.items}}" as="t" hint-placeholder-count="1"><li class="p-row" style="background:rgba(255,255,255,.06);border-color:rgba(234,244,241,.15)"><div><p style="margin:0;font-weight:600">{{t.titel}}</p><p style="margin:2px 0 0;font-size:14px;color:#D6EAE5">Ingeleverd door {{t.deelnemer}}</p></div><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{t.open}}">Feedback geven</button></li></sc-for></ul>
 </section>
 </div>
+<sc-if value="{{intakeDash.has}}" hint-placeholder-val="{{ true }}">
+<section class="p-card" style="margin-top:16px" aria-labelledby="b-intake">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><h2 class="p-h2" id="b-intake">Intake en startpunt</h2><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{goIntake}}">Alles bekijken ({{intakeDash.n}} open)</button></div>
+<ul class="p-list"><sc-for list="{{intakeDash.items}}" as="x" hint-placeholder-count="2"><li class="p-row p-irow"><div class="p-irow-who"><span aria-hidden="true" class="p-iav">{{x.init}}</span><div><p style="margin:0;font-weight:700">{{x.naam}}</p><p style="margin:2px 0 0;font-size:13px;color:#4F6260">{{x.fase}}</p></div></div>
+<dl class="p-isteps"><div><dt>Startpunttoets</dt><dd><span class="p-pill {{x.toetsCls}}">{{x.toets}}</span></dd></div><div><dt>Leerbaarheidstest</dt><dd><span class="p-pill {{x.leerCls}}">{{x.leer}}</span></dd></div><div><dt>Nulmeting</dt><dd><span class="p-pill {{x.nulCls}}">{{x.nul}}</span></dd></div></dl>
+<div class="p-iacts"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{x.act}}">{{x.actLabel}}</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{x.traject}}">Traject</button></div></li></sc-for></ul>
+</section>
+</sc-if>
 <sc-if value="{{begBind.has}}" hint-placeholder-val="{{ true }}">
 <section class="p-card" style="margin-top:16px" aria-labelledby="b-bind">
 <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><h2 class="p-h2" id="b-bind">Samenwerking op de werkvloer</h2><span style="font-size:13px;color:#4F6260">Weekcheck van werkgever en medewerker. Alleen jij ziet ze naast elkaar.</span></div>
@@ -1413,6 +1437,18 @@ input,select,textarea,button{font:inherit}
 <div style="overflow-x:auto"><table class="p-tbl" style="min-width:640px"><thead><tr><th scope="col">Document</th><th scope="col">Deelnemer</th><th scope="col">Datum</th><th scope="col">Zichtbaar voor</th><th scope="col"></th></tr></thead><tbody>
 <sc-for list="{{docs.items}}" as="doc" hint-placeholder-count="3"><tr><td style="font-weight:600">{{doc.titel}}</td><td>{{doc.deelnemer}}</td><td style="font-family:'Figtree',sans-serif;font-size:13px">{{doc.datum}}</td><td style="font-size:14px;color:#4F6260">{{doc.wie}}</td><td style="text-align:right"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{doc.open}}">Openen</button></td></tr></sc-for>
 </tbody></table></div>
+</sc-if>
+
+<!-- ================= INTAKE EN NULMETING (begeleider) ================= -->
+<sc-if value="{{isIntake}}" hint-placeholder-val="{{ false }}">
+<p class="p-label" style="margin:0 0 8px">Intake en nulmeting</p>
+<h1 class="p-h1" style="margin-bottom:8px">Startpunt van je deelnemers</h1>
+<p style="margin:0 0 20px;color:#4F6260;max-width:74ch;line-height:1.55">De intake bestaat uit drie onderdelen: de startpunttoets (lezen, rekenen, digitaal), de leerbaarheidstest (hoe iemand leert) en de nulmeting op zeven onderdelen. Na de nulmeting zet het portaal modules, leerdoelen, een verslag en een trajectindicatie klaar.</p>
+<ol class="p-iflow" aria-label="Volgorde van de intake"><li><b>1</b>Startpunttoets<span>deelnemer, 20 min</span></li><li><b>2</b>Leerbaarheidstest<span>deelnemer, 15 min</span></li><li><b>3</b>Nulmeting<span>begeleider, 60–90 min</span></li><li><b>4</b>Verslag en trajectindicatie<span>automatisch</span></li></ol>
+<sc-if value="{{intake.none}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Je hebt nog geen deelnemers.</div></sc-if>
+<ul class="p-list"><sc-for list="{{intake.items}}" as="x" hint-placeholder-count="3"><li class="p-row p-irow"><div class="p-irow-who"><span aria-hidden="true" class="p-iav">{{x.init}}</span><div><p style="margin:0;font-weight:700">{{x.naam}}</p><p style="margin:2px 0 0;font-size:13px;color:#4F6260">{{x.fase}}</p></div></div>
+<dl class="p-isteps"><div><dt>Startpunttoets</dt><dd><span class="p-pill {{x.toetsCls}}">{{x.toets}}</span></dd></div><div><dt>Leerbaarheidstest</dt><dd><span class="p-pill {{x.leerCls}}">{{x.leer}}</span></dd></div><div><dt>Nulmeting</dt><dd><span class="p-pill {{x.nulCls}}">{{x.nul}}</span></dd></div></dl>
+<div class="p-iacts"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{x.act}}">{{x.actLabel}}</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{x.traject}}">Traject</button></div></li></sc-for></ul>
 </sc-if>
 
 <!-- ================= BEHEER ================= -->
@@ -2809,7 +2845,7 @@ const ROLE_USER = { deelnemer: 'u-samira', begeleider: 'u-noor', werkgever: 'u-p
 const ROLE_LABEL = { deelnemer: 'Deelnemer', begeleider: 'Begeleider', werkgever: 'Werkgever', gemeente: 'Gemeente', beheerder: 'Beheerder' };
 const NAV = {
 deelnemer: [['dashboard', 'Mijn overzicht'], ['agenda', 'Mijn afspraken'], ['traject', 'Mijn traject'], ['leren', 'Mijn opdrachten'], ['prog', 'Mijn voortgang'], ['docs', 'Documenten']],
-begeleider: [['dashboard', 'Dashboard'], ['agenda', 'Agenda'], ['deelnemers', 'Deelnemers'], ['leren', 'Leeromgeving'], ['prog', 'Progressie'], ['evals', 'Evaluaties'], ['docs', 'Documenten']],
+begeleider: [['dashboard', 'Dashboard'], ['agenda', 'Agenda'], ['deelnemers', 'Deelnemers'], ['intake', 'Intake en nulmeting'], ['leren', 'Leeromgeving'], ['prog', 'Progressie'], ['evals', 'Evaluaties'], ['docs', 'Documenten']],
 werkgever: [['dashboard', 'Medewerkers'], ['agenda', 'Werkafspraken'], ['prog', 'Voortgang'], ['docs', 'Documenten']],
 gemeente: [['dashboard', 'Overzicht'], ['rapportages', 'Rapportages'], ['prog', 'Voortgang'], ['evals', 'Gedeelde evaluaties'], ['docs', 'Documenten'], ['aanmelden', 'Kandidaat aanmelden']],
 beheerder: [['dashboard', 'Overzicht'], ['beheer', 'Gebruikers en rollen']]
@@ -3569,6 +3605,20 @@ if (dashToets.has) dnTodoRaw.push({ titel: 'De startpunttoets', sub: 'Ongeveer 2
 if (dashLt.has) dnTodoRaw.push({ titel: 'Hoe leer jij iets nieuws?', sub: 'Een korte test. Ongeveer 15 minuten.', btn: 'Start de test', act: dashLt.open });
 if (role === 'deelnemer' && nextTask.has) dnTodoRaw.push({ titel: nextTask.titel, sub: nextTask.soort + ' · ongeveer ' + nextTask.duur + ' minuten', btn: nextTask.cta || 'Openen', act: nextTask.open });
 const dnTodo = { items: dnTodoRaw.map((t, i) => Object.assign({ nr: i + 1 }, t)), none: dnTodoRaw.length === 0 };
+/* intake en startpunt (begeleider) */
+const intakeAll = role === 'begeleider' ? visibleDeel.map(d => { const tt = toetsOf(d.id), lt = ltOf(d.id), nm = nmOf(d.id), conc = nmConcept(d.id); const ltR = lt && lt.status === 'gemaakt' ? ltRes(lt) : null;
+const st = (x, ok, wait) => x ? (ok ? ['p-ok'] : wait ? ['p-info'] : ['p-mute']) : ['p-mute'];
+const toets = !tt ? ['Nog niet klaargezet', 'p-mute'] : tt.status === 'gemaakt' ? ['Gemaakt ' + fmt(tt.datum), 'p-ok'] : ['Klaargezet, nog niet gemaakt', 'p-info'];
+const leer = !lt ? ['Nog niet klaargezet', 'p-mute'] : ltR ? [ltR.profLabel, 'p-ok'] : ['Klaargezet, nog niet gemaakt', 'p-info'];
+const nul = nm ? ['Afgerond ' + fmt(nm.datum), 'p-ok'] : conc ? ['In concept', 'p-warn'] : ['Nog niet afgenomen', 'p-warn'];
+let act;
+if (!tt) act = ['Startpunttoets klaarzetten', zetToetsKlaar(d.id)];
+else if (!lt) act = ['Leerbaarheidstest klaarzetten', ltKlaar(d.id)];
+else if (!nm) act = [conc ? 'Verder met de nulmeting' : 'Nulmeting afnemen', openNm(d.id)];
+else act = ['Verslag bekijken', openNmDoc(nm.id)];
+const open = !nm || !tt || !lt || tt.status !== 'gemaakt' || lt.status !== 'gemaakt';
+return { naam: d.naam, init: d.naam.split(' ').map(x => x[0]).join('').slice(0, 2), fase: d.fase, open, toets: toets[0], toetsCls: toets[1], leer: leer[0], leerCls: leer[1], nul: nul[0], nulCls: nul[1], actLabel: act[0], act: act[1], traject: () => go('traject', { selDeel: d.id }), nmAfnemen: openNm(d.id), nmHas: !!nm, nmLabel: nm ? 'Hermeting afnemen' : conc ? 'Verder met de nulmeting' : 'Nulmeting afnemen' }; }) : [];
+const intakeOpen = intakeAll.filter(x => x.open);
 let nmd = { has: false };
 if (S.modal === 'nmdoc' && S.nmDocId) { const r = (D.nulmetingen || []).find(x => x.id === S.nmDocId); if (r) { const d = deel(r.deelId); const lt = ltOf(d.id); const ltR = lt && lt.status === 'gemaakt' ? ltRes(lt) : null; const pad = nmPad(r, d, ltR, false); const wn = nmWniv(r);
 nmd = { has: true, titel: r.soort === 'hermeting' ? 'Hermetingsverslag' : 'Nulmetingsverslag', naam: d.naam, datum: fmtLong(r.datum), door: userName(r.auteurId), sector: r.sector ? (MODULES.find(m => m.id === r.sector) || {}).titel : '—', werk: d.functie || '—', route: d.route || '—',
@@ -3776,7 +3826,7 @@ soon: { items: soonItems, none: soonItems.length === 0 }, todo: { items: todoIte
 wgDeel: { items: role === 'werkgever' ? wgItemsX : wgItems, none: wgItems.length === 0 }, wgKpi, gk, gSig, gFilters, gRows, gRowsNone: gRows.length === 0, gt, rapAll: { items: rapAllItems, none: rapAllItems.length === 0 }, rp, am, submitAanm, of, submitObs, vf, submitVraag, sf, submitSig, openSig, bWg: { has: bWgItems.length > 0, items: bWgItems },
 lerenTabs: role === 'begeleider' || role === 'deelnemer', lerenOpdr: lerenTab === 'opdrachten', lerenMod: lerenTab === 'modules', tabOpdr: lerenTab === 'opdrachten' ? 'true' : 'false', tabMod: lerenTab === 'modules' ? 'true' : 'false', tabOpdrLabel: role === 'deelnemer' ? 'Mijn opdrachten' : 'Opdrachten', goTabOpdr: () => set({ lerenTab: 'opdrachten', selMod: null }), goTabMod: () => set({ lerenTab: 'modules' }), modListShow: !md.has, modFilters, modDeelKeuze, modCards, md,
 progVaard: progTab === 'vaardig', progWerk: progTab === 'werk', tabVaard: progTab === 'vaardig' ? 'true' : 'false', tabWerk: progTab === 'werk' ? 'true' : 'false', goTabVaard: () => set({ progTab: 'vaardig' }), goTabWerk: () => set({ progTab: 'werk' }), canMeting: role === 'begeleider' && progTab === 'vaardig', canWm: role === 'begeleider' && progTab === 'werk' && !!pgDeel, wp, wf, openWm, submitWm, modalWm: S.modal === 'wm',
-ox, vx, mdNotVca: !(selModObj && selModObj.id === 'vca'), isToets: view === 'toets', tq, sp, dashToets, dnTodo, isNm: view === 'nulmeting', nmf, isLt: view === 'leertest', lq, dashLt, nmv, modalNmDoc: S.modal === 'nmdoc' && nmd.has, nmd, ad, amd, openAdmDeel, submitAdmDeel, modalAdmDeel: S.modal === 'admdeel', modalAdmMods: S.modal === 'admmods' && !!amRaw2,
+ox, vx, mdNotVca: !(selModObj && selModObj.id === 'vca'), isToets: view === 'toets', tq, sp, dashToets, dnTodo, isIntake: view === 'intake', intake: { items: intakeAll, none: intakeAll.length === 0 }, intakeDash: { items: intakeOpen.slice(0, 3), has: intakeOpen.length > 0, n: intakeOpen.length }, goIntake: () => go('intake'), isNm: view === 'nulmeting', nmf, isLt: view === 'leertest', lq, dashLt, nmv, modalNmDoc: S.modal === 'nmdoc' && nmd.has, nmd, ad, amd, openAdmDeel, submitAdmDeel, modalAdmDeel: S.modal === 'admdeel', modalAdmMods: S.modal === 'admmods' && !!amRaw2,
 isGtraject: view === 'gtraject', isRapportages: view === 'rapportages', isAanmelden: view === 'aanmelden', goDash: () => go('dashboard'), modalObs: S.modal === 'obs', modalVraag: S.modal === 'vraag', modalSig: S.modal === 'sig', modalRap: S.modal === 'rap' && !!rp.titel, gemDeel: { items: gemItems }, adm,
 agendaTitle: role === 'deelnemer' ? 'Mijn afspraken' : role === 'werkgever' ? 'Gedeelde werkafspraken' : 'Agenda',
 agList: S.agendaMode === 'list', agWeek: S.agendaMode === 'week', setList: () => set({ agendaMode: 'list' }), setWeek: () => set({ agendaMode: 'week' }),
