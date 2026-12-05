@@ -489,6 +489,11 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 .l-copy.l-back{color:var(--petrol);border-color:var(--line-2);min-height:52px;padding:0 22px;border-radius:999px;font-size:15px;background:#FFFFFF}
 .l-copy.l-back:hover{border-color:var(--petrol)}
 @media (max-width:560px){.v-wsteps li{font-size:0;justify-content:center}.v-wsteps li span{font-size:13px}}
+/* iconen altijd gecentreerd in hun vak (5 dec): overschrijft de tekst-span-regels van routes, kernpunten en rollen */
+.v-route .v-ic,.v-keys .v-ic,.v-roles .v-ic,.v-tk-next .v-ic{display:grid;place-items:center;margin:0;font-size:inherit;line-height:0;color:var(--petrol)}
+.v-route .v-ic.or,.v-roles .v-ic.or{color:#B4530F}
+.v-tk-next .v-ic{color:#9FD3C8}
+.v-ic svg{display:block;flex:none}
 /* @/site-css */
 </style>
 </helmet>
