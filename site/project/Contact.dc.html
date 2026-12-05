@@ -453,6 +453,44 @@ details[open] .l-plus{transform:rotate(45deg);background:#F0862B;color:#fff}
 @media (prefers-reduced-motion: reduce){.v-route,.v-route .v-arr{transition:none}.v-route:hover{transform:none}}
 h2[id],section[id]{scroll-margin-top:110px}
 .v-tk-who .v-av{color:#FFFFFF;font-size:15px}
+/* diensten en keuzehulp (5 dec) */
+a.v-pillar.v-dcard{text-decoration:none;color:inherit;transition:transform .3s var(--ease),border-color .2s ease,box-shadow .3s ease}
+a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:var(--sh-2)}
+.v-kz{display:grid;gap:14px;max-width:900px}
+.v-kzq{border:1px solid var(--line);border-radius:22px;background:#FFFFFF;padding:20px 22px;margin:0}
+.v-kzq legend{display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px;padding:0;float:left;width:100%;margin-bottom:12px}
+.v-kzn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#FFFFFF;display:grid;place-items:center;font-size:14px}
+.v-kzopts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.v-kzopts button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line-2);background:#FFFFFF;font:600 15px/1.3 'Figtree',system-ui,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.v-kzopts button:hover{border-color:var(--petrol)}
+.v-kzopts button[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:#FFFFFF}
+.v-kzres{border-radius:26px;padding:clamp(22px,3.4vw,34px);background:radial-gradient(120% 90% at 100% 0%,#1E5E5A 0%,#0D3534 60%);color:#E4F1EE}
+.v-kzlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.v-kzlist li{display:grid;gap:2px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.v-kzlist a{color:#FFFFFF;font-weight:700;font-size:17px}
+.v-kzlist span{color:#CFE3DF;font-size:15px}
+.v-situ{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.v-situ a{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;background:#FFFFFF;border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--sh-1);transition:transform .3s var(--ease),border-color .2s ease}
+.v-situ a:hover{transform:translateY(-3px);border-color:var(--teal)}
+.v-situ small{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B4530F}
+.v-situ b{font-size:17px;line-height:1.4}
+.v-situ span{margin-top:auto;color:var(--petrol);font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.v-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.v-team article{padding:26px;border-radius:24px;background:#FFFFFF;border:1px solid var(--line);box-shadow:var(--sh-1)}
+.v-team .v-av{width:56px;height:56px;font-size:20px;margin-bottom:14px}
+.v-team h3{margin:0 0 4px;font-size:22px}
+.v-team p{margin:0;color:var(--ink-2);line-height:1.6}
+.v-team .rol{color:var(--petrol);font-weight:700;margin-bottom:10px}
+/* contact in stappen */
+.v-wsteps{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:w}
+.v-wsteps li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#F6F3EE;color:var(--ink-2);font-weight:600;font-size:14.5px}
+.v-wsteps li span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFFFFF;border:1.5px solid var(--line-2);font-size:13px}
+.v-wsteps li.now{background:var(--petrol);color:#FFFFFF}
+.v-wsteps li.now span{background:var(--orange);border-color:var(--orange);color:#FFFFFF}
+.v-wsteps li.done span{background:#DDF3EA;border-color:#BFE3D7;color:var(--petrol)}
+.l-copy.l-back{color:var(--petrol);border-color:var(--line-2);min-height:52px;padding:0 22px;border-radius:999px;font-size:15px;background:#FFFFFF}
+.l-copy.l-back:hover{border-color:var(--petrol)}
+@media (max-width:560px){.v-wsteps li{font-size:0;justify-content:center}.v-wsteps li span{font-size:13px}}
 /* @/site-css */
 </style>
 </helmet>
@@ -504,17 +542,33 @@ h2[id],section[id]{scroll-margin-top:110px}
 
 <sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{sendErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="border:2px solid #B42318;background:#FDECEA;color:#7A1A12;border-radius:12px;padding:16px 18px;margin-bottom:18px;line-height:1.5"><strong>Versturen is niet gelukt.</strong> Controleer uw internetverbinding en probeer het opnieuw. Lukt het weer niet, neem dan rechtstreeks contact op via de gegevens naast het formulier.</div></sc-if>
-<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px"><span class="l-label" style="color:#4F6260">Ingevuld</span><span class="l-label">{{pct}}%</span></div>
-<div class="l-prog" style="margin-bottom:26px"><i style="width:{{pct}}%"></i></div>
-<form onSubmit="{{submit}}" novalidate style="display:flex;flex-direction:column;gap:26px">
+<ol class="v-wsteps" aria-label="Stappen van het formulier"><sc-for list="{{wsteps}}" as="w" hint-placeholder-count="3"><li class="{{w.cls}}" aria-current="{{w.cur}}"><span aria-hidden="true">{{w.nr}}</span>{{w.label}}</li></sc-for></ol>
+<form onSubmit="{{submit}}" novalidate style="display:flex;flex-direction:column;gap:24px">
 <sc-if value="{{hasErrors}}" hint-placeholder-val="{{ false }}">
 <div role="alert" style="border:2px solid #B42318;background:#FDECEA;color:#7A1A12;border-radius:12px;padding:16px 18px"><p style="margin:0 0 8px;font-weight:700">Controleer het formulier. Er {{errorCountText}}.</p><ul style="margin:0;padding-left:20px;line-height:1.6"><sc-for list="{{errorList}}" as="fout" hint-placeholder-count="2"><li><a href="{{fout.href}}" style="color:#7A1A12">{{fout.msg}}</a></li></sc-for></ul></div>
 </sc-if>
+<sc-if value="{{st1}}" hint-placeholder-val="{{ true }}">
 <fieldset style="border:0;margin:0;padding:0">
-<legend style="font-weight:700;font-size:17px;margin-bottom:12px">Waarover wilt u contact? <span style="font-weight:400;color:#4F6260">(verplicht)</span></legend>
+<legend style="font-weight:700;font-size:17px;margin-bottom:12px">Wie bent u? <span style="font-weight:400;color:#4F6260">(verplicht)</span></legend>
 <div id="veld-type" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px"><sc-for list="{{types}}" as="t" hint-placeholder-count="3"><label class="l-choice"><input type="radio" name="type" value="{{t.id}}" checked="{{t.checked}}" onChange="{{t.pick}}"><span><strong style="display:block">{{t.label}}</strong><span style="font-size:14px;color:#4F6260">{{t.desc}}</span></span></label></sc-for></div>
 <sc-if value="{{e.type}}" hint-placeholder-val="{{ false }}"><p class="l-err">{{msg.type}}</p></sc-if>
 </fieldset>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="l-submit" onClick="{{next}}">Volgende <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</sc-if>
+<sc-if value="{{st2}}" hint-placeholder-val="{{ false }}">
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="font-weight:700;font-size:17px;margin-bottom:12px">Wat speelt er? <span style="font-weight:400;color:#4F6260">(kies wat het best past)</span></legend>
+<div id="veld-sit" style="display:grid;gap:10px"><sc-for list="{{sits}}" as="t" hint-placeholder-count="4"><label class="l-choice"><input type="radio" name="sit" value="{{t.id}}" checked="{{t.checked}}" onChange="{{t.pick}}"><span>{{t.label}}</span></label></sc-for></div>
+</fieldset>
+<div>
+<label for="veld-tekst" style="display:block;font-weight:600;margin-bottom:8px">Korte toelichting <span style="font-weight:400;color:#4F6260">(niet verplicht)</span></label>
+<p id="hint-tekst" style="margin:0 0 10px;font-size:15px;color:#4F6260;line-height:1.5">Schrijf in een paar zinnen waar u hulp bij zoekt. Deel hier geen gevoelige gegevens of dossierinformatie over medewerkers of inwoners.</p>
+<textarea id="veld-tekst" rows="5" maxlength="600" value="{{f.tekst}}" onChange="{{on.tekst}}" aria-describedby="hint-tekst teller" aria-invalid="{{inv.tekst}}" class="{{cls.tekst}}"></textarea>
+<div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><sc-if value="{{e.tekst}}" hint-placeholder-val="{{ false }}"><p class="l-err" style="margin:0">{{msg.tekst}}</p></sc-if><span id="teller" style="margin-left:auto;font-size:13px;color:#4F6260;font-weight:600">{{count}} / 600</span></div>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="l-copy l-back" onClick="{{prev}}">Vorige</button><button type="button" class="l-submit" onClick="{{next}}">Volgende <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</sc-if>
+<sc-if value="{{st3}}" hint-placeholder-val="{{ false }}">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
 <div><label for="veld-naam" style="display:block;font-weight:600;margin-bottom:8px">Naam <span style="font-weight:400;color:#4F6260">(verplicht)</span></label><input id="veld-naam" type="text" autocomplete="name" value="{{f.naam}}" onChange="{{on.naam}}" aria-invalid="{{inv.naam}}" class="{{cls.naam}}" maxlength="120"><sc-if value="{{e.naam}}" hint-placeholder-val="{{ false }}"><p class="l-err">{{msg.naam}}</p></sc-if></div>
 <div><label for="veld-org" style="display:block;font-weight:600;margin-bottom:8px">Organisatie</label><input id="veld-org" type="text" autocomplete="organization" value="{{f.org}}" onChange="{{on.org}}" maxlength="160"></div>
@@ -522,13 +576,12 @@ h2[id],section[id]{scroll-margin-top:110px}
 <div><label for="veld-tel" style="display:block;font-weight:600;margin-bottom:8px">Telefoonnummer</label><input id="veld-tel" type="tel" autocomplete="tel" value="{{f.tel}}" onChange="{{on.tel}}" aria-describedby="hint-contact" maxlength="40"></div>
 </div>
 <p id="hint-contact" style="margin:-14px 0 0;font-size:15px;color:#4F6260">Vul een e-mailadres of telefoonnummer in, zodat we u kunnen bereiken.</p>
-<div>
-<label for="veld-tekst" style="display:block;font-weight:600;margin-bottom:8px">Korte toelichting <span style="font-weight:400;color:#4F6260">(niet verplicht)</span></label>
-<p id="hint-tekst" style="margin:0 0 10px;font-size:15px;color:#4F6260;line-height:1.5">Schrijf in een paar zinnen waar u hulp bij zoekt. Deel hier geen gevoelige gegevens of dossierinformatie over medewerkers of inwoners.</p>
-<textarea id="veld-tekst" rows="5" maxlength="600" value="{{f.tekst}}" onChange="{{on.tekst}}" aria-describedby="hint-tekst teller" aria-invalid="{{inv.tekst}}" class="{{cls.tekst}}"></textarea>
-<div style="display:flex;justify-content:space-between;gap:12px;margin-top:6px"><sc-if value="{{e.tekst}}" hint-placeholder-val="{{ false }}"><p class="l-err" style="margin:0">{{msg.tekst}}</p></sc-if><span id="teller" style="margin-left:auto;font-size:13px;color:#4F6260;font-weight:600">{{count}} / 600</span></div>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button type="submit" class="l-submit" disabled="{{sendingAttr}}" aria-busy="{{sendingAria}}">{{submitLabel}} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><sc-if value="{{demoMode}}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#4F6260">Er wordt niets verzonden.</span></sc-if><sc-if value="{{liveMode}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#4F6260">We gebruiken uw gegevens alleen om contact op te nemen. Lees onze <a href="Privacy.dc.html" style="color:inherit;font-weight:600">privacyverklaring</a>.</span></sc-if></div>
+<fieldset style="border:0;margin:0;padding:0">
+<legend style="font-weight:700;font-size:17px;margin-bottom:12px">Hoe wilt u dat we contact opnemen?</legend>
+<div class="v-kzopts" role="group" aria-label="Contactvoorkeur"><sc-for list="{{voorks}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
+</fieldset>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="button" class="l-copy l-back" onClick="{{prev}}">Vorige</button><button type="submit" class="l-submit" disabled="{{sendingAttr}}" aria-busy="{{sendingAria}}">{{submitLabel}} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span style="color:#4F6260;font-size:14px">We reageren meestal binnen één werkdag.</span></div>
+</sc-if>
 </form>
 </sc-if>
 </div>
@@ -538,7 +591,7 @@ h2[id],section[id]{scroll-margin-top:110px}
 <p class="l-label" style="margin:0 0 12px;color:#FFFFFF;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none">Direct contact</p>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;line-height:1.5">
 <li style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><mark class="l-mark">IN TE VULLEN: E-MAILADRES</mark><button type="button" class="l-copy" onClick="{{copyMail}}">{{copyLabel}}</button></li>
-<li><mark class="l-mark">IN TE VULLEN: TELEFOONNUMMER</mark></li>
+<li><mark class="l-mark">IN TE VULLEN: TELEFOONNUMMER</mark></li><li><a href="https://wa.me/31650641099" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#1F5D5A;font-weight:700;text-decoration:none">Stuur een WhatsApp-bericht</a></li>
 <li><mark class="l-mark">IN TE VULLEN: BEREIKBAARHEID</mark></li>
 </ul>
 </div>
@@ -566,35 +619,51 @@ h2[id],section[id]{scroll-margin-top:110px}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
 class Component extends DCLogic {
 renderVals() {
-const EMPTY = { naam: '', org: '', email: '', tel: '', type: '', tekst: '' };
+const EMPTY = { naam: '', org: '', email: '', tel: '', type: '', tekst: '', sit: '', voork: '', k: false };
+const SITS = {
+werkgever: [['instructies', 'Een medewerker begrijpt instructies nog niet goed'], ['vca', 'Een medewerker moet VCA Basis halen'], ['behouden', 'Het loopt niet lekker en ik wil de medewerker behouden'], ['inwerken', 'Ik neem binnenkort iemand aan en wil een goede start'], ['anders', 'Iets anders']],
+gemeente: [['statushouders', 'Een traject voor statushouders naar werk'], ['bijstand', 'Begeleiding voor inwoners met een bijstandsuitkering'], ['indicatoren', 'Voortgang zien op afgesproken indicatoren'], ['samenwerking', 'Een samenwerking verkennen'], ['anders', 'Iets anders']],
+anders: [['vraag', 'Een algemene vraag'], ['anders', 'Iets anders']] };
+const VOORK = [['email', 'Per e-mail'], ['telefoon', 'Telefonisch'], ['whatsapp', 'Via WhatsApp']];
+if (!this._qs) { this._qs = {}; try { const q = new URLSearchParams((typeof window !== 'undefined' && window.location.search) || ''); this._qs = { type: q.get('type') || '', s: q.get('s') || '', k: q.get('k') === '1' }; } catch (x) {} }
+const qs = this._qs; const qType = ['werkgever', 'gemeente', 'anders'].includes(qs.type) ? qs.type : '';
+const INIT = Object.assign({}, EMPTY, { type: qType, sit: qType && SITS[qType].some(x => x[0] === qs.s) ? qs.s : '', k: !!qs.k });
 const TYPES = [
 { id: 'werkgever', label: 'Ik ben werkgever', desc: 'Kennismaken of een vraag over medewerkers' },
 { id: 'gemeente', label: 'Ik werk bij een gemeente', desc: 'Samenwerking of een opdracht bespreken' },
 { id: 'anders', label: 'Iets anders', desc: 'Een andere vraag' }
 ];
-const st = this.state || {}; const f = st.f || EMPTY; const err = st.err || {}; const done = !!st.done;
+const st = this.state || {}; const f = st.f || INIT; const step = st.step || (qType ? 2 : 1); const err = st.err || {}; const done = !!st.done;
 const cfg = (typeof window !== 'undefined' && window.SITE_CONFIG) || {}; const endpoint = (cfg.formEndpoint || '').trim(); const live = endpoint.length > 0;
 const sending = !!st.sending, sent = !!st.sent, sendErr = !!st.sendErr;
-const setF = (k, v) => this.setState({ f: Object.assign({}, (this.state && this.state.f) || EMPTY, { [k]: v }) });
+const setF = (k, v) => this.setState({ f: Object.assign({}, (this.state && this.state.f) || INIT, { [k]: v }) });
 const on = {}; ['naam', 'org', 'email', 'tel', 'tekst'].forEach(k => { on[k] = e => setF(k, e.target.value); });
-const validate = (v) => { const out = {}; if (!v.type) out.type = 'Kies waarover u contact wilt.'; if (!v.naam.trim()) out.naam = 'Vul uw naam in.'; const mail = v.email.trim(); if (!mail && !v.tel.trim()) out.email = 'Vul een e-mailadres of telefoonnummer in.'; else if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) out.email = 'Dit e-mailadres klopt niet. Controleer of er een @ en een punt in staan, bijvoorbeeld naam@voorbeeld.nl.'; if (/(^|\D)\d{9}(\D|$)/.test(v.tekst)) out.tekst = 'In de toelichting staat een nummer van 9 cijfers. Haal dit weg als het een BSN of ander persoonsnummer is.'; return out; };
-const submit = (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.state && this.state.sending) return; const cur = (this.state && this.state.f) || EMPTY; const out = validate(cur); const ok = Object.keys(out).length === 0;
+const validate = (v) => { const out = {}; if (!v.type) out.type = 'Kies wie u bent.'; if (!v.naam.trim()) out.naam = 'Vul uw naam in.'; const mail = v.email.trim(); if (!mail && !v.tel.trim()) out.email = 'Vul een e-mailadres of telefoonnummer in.'; else if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) out.email = 'Dit e-mailadres klopt niet. Controleer of er een @ en een punt in staan, bijvoorbeeld naam@voorbeeld.nl.'; if ((v.voork === 'telefoon' || v.voork === 'whatsapp') && !v.tel.trim() && !out.email) out.email = 'U koos voor ' + (v.voork === 'whatsapp' ? 'WhatsApp' : 'bellen') + '. Vul dan ook uw telefoonnummer in.'; if (/(^|\D)\d{9}(\D|$)/.test(v.tekst)) out.tekst = 'In de toelichting staat een nummer van 9 cijfers. Haal dit weg als het een BSN of ander persoonsnummer is.'; return out; };
+const meta = (v) => { const sl = v.type && v.sit ? (SITS[v.type].find(x => x[0] === v.sit) || [])[1] : ''; const vk = (VOORK.find(x => x[0] === v.voork) || [])[1]; return [sl ? 'Situatie: ' + sl : '', vk ? 'Contactvoorkeur: ' + vk.toLowerCase() : '', v.k ? 'Via de keuzehulp op de website' : '', v.tekst].filter(Boolean).join('\n'); };
+const toTop = () => setTimeout(() => { try { const el = document.querySelector('.v-wsteps'); if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } } catch (x) {} }, 30);
+const next = () => { const cur = (this.state && this.state.f) || INIT; if (step === 1 && !cur.type) { this.setState({ err: { type: 'Kies wie u bent.' } }); return; } if (step === 2 && /(^|\D)\d{9}(\D|$)/.test(cur.tekst)) { this.setState({ err: { tekst: 'In de toelichting staat een nummer van 9 cijfers. Haal dit weg als het een BSN of ander persoonsnummer is.' } }); return; } this.setState({ f: cur, step: Math.min(3, step + 1), err: {} }); toTop(); };
+const prev = () => { this.setState({ step: Math.max(1, step - 1), err: {} }); toTop(); };
+const submit = (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.state && this.state.sending) return; const cur = (this.state && this.state.f) || INIT; if (step < 3) { next(); return; } const out = validate(cur); const ok = Object.keys(out).length === 0;
 if (!ok || !live) { this.setState({ err: out, done: ok, sendErr: false }); return; }
 this.setState({ err: {}, sending: true, sendErr: false });
-const payload = { type: cur.type, naam: cur.naam, organisatie: cur.org, email: cur.email, telefoon: cur.tel, toelichting: cur.tekst, bron: 'website verbind-en-go', _subject: 'Nieuw contactverzoek via de website' };
+const payload = { type: cur.type, naam: cur.naam, organisatie: cur.org, email: cur.email, telefoon: cur.tel, toelichting: meta(cur), bron: 'website verbind-en-go', _subject: 'Nieuw contactverzoek via de website' };
 const isSb = endpoint.indexOf('/rest/v1/') > -1; const nz = v => { const t = (v || '').trim(); return t ? t : null; };
-const body = isSb ? { type: cur.type, naam: cur.naam.trim(), organisatie: nz(cur.org), email: nz(cur.email), telefoon: nz(cur.tel), toelichting: nz(cur.tekst) } : payload;
+const body = isSb ? { type: cur.type, naam: cur.naam.trim(), organisatie: nz(cur.org), email: nz(cur.email), telefoon: nz(cur.tel), toelichting: nz(meta(cur)) } : payload;
 const headers = isSb ? { 'Content-Type': 'application/json', 'apikey': cfg.supabaseKey || '', 'Prefer': 'return=minimal' } : { 'Accept': 'application/json', 'Content-Type': 'application/json' };
 fetch(endpoint, { method: 'POST', headers: headers, body: JSON.stringify(body) })
 .then(r => { if (!r.ok) throw new Error('status ' + r.status); this.setState({ sending: false, sent: true }); })
 .catch(() => this.setState({ sending: false, sendErr: true })); };
-const reset = () => this.setState({ f: EMPTY, err: {}, done: false, sent: false, sendErr: false, sending: false });
+const reset = () => this.setState({ step: 1, f: EMPTY, err: {}, done: false, sent: false, sendErr: false, sending: false });
 const order = [['type', '#veld-type'], ['naam', '#veld-naam'], ['email', '#veld-email'], ['tekst', '#veld-tekst']];
 const errorList = order.filter(([k]) => err[k]).map(([k, href]) => ({ href, msg: err[k] }));
 const typeObj = TYPES.find(t => t.id === f.type);
 const filled = [f.type, f.naam.trim(), (f.email.trim() || f.tel.trim())].filter(Boolean).length;
 const copyMail = () => { const txt = 'IN TE VULLEN: e-mailadres'; const ok = () => { this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1800); }; if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(() => this.setState({ copied: false })); };
-return { f, on, submit, reset, done, notDone: !done, demoMode: !live, liveMode: live, sent, sendErr, showForm: !done && !sent, sendingAttr: sending ? 'disabled' : undefined, sendingAria: sending ? 'true' : undefined, submitLabel: sending ? 'Bezig met versturen…' : (live ? 'Bericht versturen' : 'Bericht controleren'), hasErrors: errorList.length > 0, errorList, errorCountText: errorList.length === 1 ? 'is 1 punt om aan te passen' : 'zijn ' + errorList.length + ' punten om aan te passen', e: { type: !!err.type, naam: !!err.naam, email: !!err.email, tekst: !!err.tekst }, msg: { type: err.type || '', naam: err.naam || '', email: err.email || '', tekst: err.tekst || '' }, inv: { naam: err.naam ? 'true' : undefined, email: err.email ? 'true' : undefined, tekst: err.tekst ? 'true' : undefined }, cls: { naam: err.naam ? 'l-bad' : '', email: err.email ? 'l-bad' : '', tekst: err.tekst ? 'l-bad' : '' }, types: TYPES.map(t => ({ ...t, checked: f.type === t.id, pick: () => setF('type', t.id) })), count: f.tekst.length, typeLabel: typeObj ? typeObj.label : '', contactLine: [f.email, f.tel].filter(Boolean).join(' · '), pct: Math.round(filled / 3 * 100), copyMail, copyLabel: st.copied ? 'Gekopieerd' : 'Kopieer' };
+const WL = ['Wie bent u?', 'Wat speelt er?', 'Uw gegevens'];
+return { wsteps: WL.map((label, i) => ({ nr: i + 1, label, cls: i + 1 === step ? 'now' : i + 1 < step ? 'done' : '', cur: i + 1 === step ? 'step' : undefined })), st1: step === 1, st2: step === 2, st3: step === 3, next, prev,
+sits: (SITS[f.type] || SITS.anders).map(([id, label]) => ({ id, label, checked: f.sit === id, pick: () => setF('sit', id) })),
+voorks: VOORK.map(([id, label]) => ({ label, pressed: f.voork === id ? 'true' : 'false', pick: () => setF('voork', id) })),
+f, on, submit, reset, done, notDone: !done, demoMode: !live, liveMode: live, sent, sendErr, showForm: !done && !sent, sendingAttr: sending ? 'disabled' : undefined, sendingAria: sending ? 'true' : undefined, submitLabel: sending ? 'Bezig met versturen…' : (live ? 'Bericht versturen' : 'Bericht controleren'), hasErrors: errorList.length > 0, errorList, errorCountText: errorList.length === 1 ? 'is 1 punt om aan te passen' : 'zijn ' + errorList.length + ' punten om aan te passen', e: { type: !!err.type, naam: !!err.naam, email: !!err.email, tekst: !!err.tekst }, msg: { type: err.type || '', naam: err.naam || '', email: err.email || '', tekst: err.tekst || '' }, inv: { naam: err.naam ? 'true' : undefined, email: err.email ? 'true' : undefined, tekst: err.tekst ? 'true' : undefined }, cls: { naam: err.naam ? 'l-bad' : '', email: err.email ? 'l-bad' : '', tekst: err.tekst ? 'l-bad' : '' }, types: TYPES.map(t => ({ ...t, checked: f.type === t.id, pick: () => this.setState({ f: Object.assign({}, (this.state && this.state.f) || INIT, { type: t.id, sit: '' }) }) })), count: f.tekst.length, typeLabel: typeObj ? typeObj.label : '', contactLine: [f.email, f.tel].filter(Boolean).join(' · '), pct: Math.round(filled / 3 * 100), copyMail, copyLabel: st.copied ? 'Gekopieerd' : 'Kopieer' };
 }
 }
 </script>

@@ -32,6 +32,11 @@ PAGES = {  # bestandsnaam op het canvas -> bestandsnaam in de export, beschrijvi
     'Gemeenten.dc.html': ('gemeenten.html', 'Eén traject voor taal, werk en persoonlijke doelen: intake, individuele doelen, uitvoering, evaluatie en nazorg, met voortgang op vooraf afgesproken indicatoren.'),
     'Aanpak.dc.html': ('aanpak.html', 'Vijf stappen, één doorlopende lijn: kennismaken, doelen afspreken, leren en oefenen, starten of groeien op het werk, evalueren en nazorg.'),
     'OverOns.dc.html': ('over-ons.html', 'Kennis van NT2-onderwijs, werktaal en vaktaal, leermodules, coaching en begeleiding op de werkvloer, in één hand.'),
+    'Diensten.dc.html': ('diensten.html', 'De diensten van Verbind&GO: taal en vaktaal op de werkvloer, begeleiding op de werkvloer, voorbereiding op VCA Basis en nulmeting met werkplekmeting. Met keuzehulp.'),
+    'Taal.dc.html': ('taal-en-vaktaal.html', 'Taal en vaktaal op de werkvloer: instructies begrijpen, vragen stellen, melden en de woorden van de sector, van A1 tot B2, met het eigen werkmateriaal.'),
+    'Werkvloer.dc.html': ('begeleiding-op-de-werkvloer.html', 'Begeleiding en coaching op de werkvloer: werkplekbezoeken, driegesprekken, weekcheck, werkafspraken en coaching van de leidinggevende.'),
+    'Vca.dc.html': ('vca-voorbereiding.html', 'Voorbereiding op VCA Basis in begrijpelijk Nederlands: alle acht hoofdstukken, 200 oefenvragen en proefexamens. Examen bij een erkend examencentrum.'),
+    'Nulmeting.dc.html': ('nulmeting-en-werkplekmeting.html', 'Nulmeting op zeven onderdelen, leerbaarheidstest, trajectindicatie en werkplekmeting. Geen loonwaardebepaling.'),
     'Contact.dc.html': ('contact.html', 'Plan een kennismaking of bespreek een samenwerking met Verbind&GO. Een eerste gesprek verplicht u tot niets.'),
     'Privacy.dc.html': ('privacy.html', 'Privacyverklaring van Verbind&GO: welke gegevens wij gebruiken, waarom, hoe lang wij ze bewaren en welke rechten u hebt.'),
     'Inloggen.dc.html': ('inloggen.html', 'Inloggen op het begeleidingsportaal van Verbind&GO. Iedere rol ziet alleen wat voor die rol bedoeld is.'),
@@ -87,6 +92,7 @@ def to_xml(body):
     body = re.sub(r'\s(novalidate|open|disabled|checked|required|autofocus)(?=[\s>/])', r' \1="\1"', body)
     for old, (new, _d) in PAGES.items():
         body = body.replace('href="%s"' % old, 'href="%s"' % new)
+        body = body.replace('href="%s#' % old, 'href="%s#' % new).replace('href="%s?' % old, 'href="%s?' % new)
     try:
         minidom.parseString('<r>' + body + '</r>')
     except Exception as e:

@@ -19,7 +19,7 @@ for p in pages:
     s = p.read_text(encoding='utf-8')
     marks = sorted(set(re.findall(r'(?:IN TE VULLEN|NOG OP TE STELLEN|FOTO IN TE VULLEN)[^<"\x27;\\]{0,70}', s)))
     links = set(re.findall(r'href=\\?"([a-z0-9\-]+\.html)', s)) | set(re.findall(r"'([a-z0-9\-]+\.html)'", s))
-    missing = sorted(l for l in links if not (DIST / l).exists())
+    missing = sorted(l for l in links if not (DIST / l).exists()) + sorted(set(re.findall(r'href="([A-Za-z]+\.dc\.html[^"]*)', s)))
     status = 'OK' if not missing else 'FOUT'
     if missing: fout += 1
     print(f'{p.name:16} {status}')

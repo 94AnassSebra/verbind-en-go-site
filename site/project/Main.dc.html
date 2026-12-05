@@ -462,6 +462,44 @@ details[open] .l-plus{transform:rotate(45deg);background:#F0862B;color:#fff}
 @media (prefers-reduced-motion: reduce){.v-route,.v-route .v-arr{transition:none}.v-route:hover{transform:none}}
 h2[id],section[id]{scroll-margin-top:110px}
 .v-tk-who .v-av{color:#FFFFFF;font-size:15px}
+/* diensten en keuzehulp (5 dec) */
+a.v-pillar.v-dcard{text-decoration:none;color:inherit;transition:transform .3s var(--ease),border-color .2s ease,box-shadow .3s ease}
+a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:var(--sh-2)}
+.v-kz{display:grid;gap:14px;max-width:900px}
+.v-kzq{border:1px solid var(--line);border-radius:22px;background:#FFFFFF;padding:20px 22px;margin:0}
+.v-kzq legend{display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px;padding:0;float:left;width:100%;margin-bottom:12px}
+.v-kzn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#FFFFFF;display:grid;place-items:center;font-size:14px}
+.v-kzopts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.v-kzopts button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line-2);background:#FFFFFF;font:600 15px/1.3 'Figtree',system-ui,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.v-kzopts button:hover{border-color:var(--petrol)}
+.v-kzopts button[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:#FFFFFF}
+.v-kzres{border-radius:26px;padding:clamp(22px,3.4vw,34px);background:radial-gradient(120% 90% at 100% 0%,#1E5E5A 0%,#0D3534 60%);color:#E4F1EE}
+.v-kzlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.v-kzlist li{display:grid;gap:2px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.v-kzlist a{color:#FFFFFF;font-weight:700;font-size:17px}
+.v-kzlist span{color:#CFE3DF;font-size:15px}
+.v-situ{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.v-situ a{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;background:#FFFFFF;border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--sh-1);transition:transform .3s var(--ease),border-color .2s ease}
+.v-situ a:hover{transform:translateY(-3px);border-color:var(--teal)}
+.v-situ small{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B4530F}
+.v-situ b{font-size:17px;line-height:1.4}
+.v-situ span{margin-top:auto;color:var(--petrol);font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.v-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.v-team article{padding:26px;border-radius:24px;background:#FFFFFF;border:1px solid var(--line);box-shadow:var(--sh-1)}
+.v-team .v-av{width:56px;height:56px;font-size:20px;margin-bottom:14px}
+.v-team h3{margin:0 0 4px;font-size:22px}
+.v-team p{margin:0;color:var(--ink-2);line-height:1.6}
+.v-team .rol{color:var(--petrol);font-weight:700;margin-bottom:10px}
+/* contact in stappen */
+.v-wsteps{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:w}
+.v-wsteps li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#F6F3EE;color:var(--ink-2);font-weight:600;font-size:14.5px}
+.v-wsteps li span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFFFFF;border:1.5px solid var(--line-2);font-size:13px}
+.v-wsteps li.now{background:var(--petrol);color:#FFFFFF}
+.v-wsteps li.now span{background:var(--orange);border-color:var(--orange);color:#FFFFFF}
+.v-wsteps li.done span{background:#DDF3EA;border-color:#BFE3D7;color:var(--petrol)}
+.l-copy.l-back{color:var(--petrol);border-color:var(--line-2);min-height:52px;padding:0 22px;border-radius:999px;font-size:15px;background:#FFFFFF}
+.l-copy.l-back:hover{border-color:var(--petrol)}
+@media (max-width:560px){.v-wsteps li{font-size:0;justify-content:center}.v-wsteps li span{font-size:13px}}
 /* @/site-css */
 </style>
 </helmet>
@@ -602,6 +640,14 @@ h2[id],section[id]{scroll-margin-top:110px}
 <p class="l-rv" style="margin:28px 0 0"><a class="v-link" href="Privacy.dc.html" style="color:#FFFFFF">Lees onze privacyverklaring <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 </section>
+<!-- SITUATIES -->
+<section class="v-sec v-warm" aria-labelledby="sit-title">
+<div class="v-wrap">
+<div class="v-head l-rv"><div><p class="l-label">Herkenbaar?</p><h2 id="sit-title" class="l-h">Situaties waarin <span class="l-or">wij helpen</span></h2></div><p>Kies wat bij u past. Het contactformulier staat dan al voor u klaar.</p></div>
+<div class="v-situ l-rv"><a href="Contact.dc.html?type=werkgever&amp;s=instructies"><small>Werkgever</small><b>Een nieuwe medewerker begrijpt instructies nog niet goed.</b><span>Bespreek dit met ons <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Contact.dc.html?type=werkgever&amp;s=vca"><small>Werkgever</small><b>Een medewerker moet VCA Basis halen, maar loopt vast op de taal.</b><span>Bespreek dit met ons <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Contact.dc.html?type=werkgever&amp;s=behouden"><small>Werkgever</small><b>Het werk loopt niet lekker en u wilt de medewerker graag houden.</b><span>Bespreek dit met ons <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Contact.dc.html?type=gemeente&amp;s=statushouders"><small>Gemeente</small><b>U zoekt een traject dat statushouders naar werk helpt, ook naast de inburgering.</b><span>Bespreek een samenwerking <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Contact.dc.html?type=gemeente&amp;s=indicatoren"><small>Gemeente</small><b>U wilt de voortgang zien op indicatoren die u vooraf afspreekt.</b><span>Bespreek een samenwerking <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Diensten.dc.html#keuzehulp"><small>Twijfelt u?</small><b>U weet nog niet welke begeleiding past.</b><span>Doe de keuzehulp <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+</div>
+</section>
+
 <!-- FAQ -->
 <section aria-labelledby="faq-title" style="background:#FFFFFF" id="faq">
 <div style="max-width:1200px;margin:0 auto;padding:clamp(64px,8vw,112px) max(20px,4vw);display:flex;flex-wrap:wrap;gap:40px">

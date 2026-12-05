@@ -459,6 +459,44 @@ details[open] .l-plus{transform:rotate(45deg);background:#F0862B;color:#fff}
 @media (prefers-reduced-motion: reduce){.v-route,.v-route .v-arr{transition:none}.v-route:hover{transform:none}}
 h2[id],section[id]{scroll-margin-top:110px}
 .v-tk-who .v-av{color:#FFFFFF;font-size:15px}
+/* diensten en keuzehulp (5 dec) */
+a.v-pillar.v-dcard{text-decoration:none;color:inherit;transition:transform .3s var(--ease),border-color .2s ease,box-shadow .3s ease}
+a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:var(--sh-2)}
+.v-kz{display:grid;gap:14px;max-width:900px}
+.v-kzq{border:1px solid var(--line);border-radius:22px;background:#FFFFFF;padding:20px 22px;margin:0}
+.v-kzq legend{display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px;padding:0;float:left;width:100%;margin-bottom:12px}
+.v-kzn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#FFFFFF;display:grid;place-items:center;font-size:14px}
+.v-kzopts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.v-kzopts button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line-2);background:#FFFFFF;font:600 15px/1.3 'Figtree',system-ui,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.v-kzopts button:hover{border-color:var(--petrol)}
+.v-kzopts button[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:#FFFFFF}
+.v-kzres{border-radius:26px;padding:clamp(22px,3.4vw,34px);background:radial-gradient(120% 90% at 100% 0%,#1E5E5A 0%,#0D3534 60%);color:#E4F1EE}
+.v-kzlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.v-kzlist li{display:grid;gap:2px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.v-kzlist a{color:#FFFFFF;font-weight:700;font-size:17px}
+.v-kzlist span{color:#CFE3DF;font-size:15px}
+.v-situ{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.v-situ a{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;background:#FFFFFF;border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--sh-1);transition:transform .3s var(--ease),border-color .2s ease}
+.v-situ a:hover{transform:translateY(-3px);border-color:var(--teal)}
+.v-situ small{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B4530F}
+.v-situ b{font-size:17px;line-height:1.4}
+.v-situ span{margin-top:auto;color:var(--petrol);font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.v-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.v-team article{padding:26px;border-radius:24px;background:#FFFFFF;border:1px solid var(--line);box-shadow:var(--sh-1)}
+.v-team .v-av{width:56px;height:56px;font-size:20px;margin-bottom:14px}
+.v-team h3{margin:0 0 4px;font-size:22px}
+.v-team p{margin:0;color:var(--ink-2);line-height:1.6}
+.v-team .rol{color:var(--petrol);font-weight:700;margin-bottom:10px}
+/* contact in stappen */
+.v-wsteps{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:w}
+.v-wsteps li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#F6F3EE;color:var(--ink-2);font-weight:600;font-size:14.5px}
+.v-wsteps li span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFFFFF;border:1.5px solid var(--line-2);font-size:13px}
+.v-wsteps li.now{background:var(--petrol);color:#FFFFFF}
+.v-wsteps li.now span{background:var(--orange);border-color:var(--orange);color:#FFFFFF}
+.v-wsteps li.done span{background:#DDF3EA;border-color:#BFE3D7;color:var(--petrol)}
+.l-copy.l-back{color:var(--petrol);border-color:var(--line-2);min-height:52px;padding:0 22px;border-radius:999px;font-size:15px;background:#FFFFFF}
+.l-copy.l-back:hover{border-color:var(--petrol)}
+@media (max-width:560px){.v-wsteps li{font-size:0;justify-content:center}.v-wsteps li span{font-size:13px}}
 /* @/site-css */
 </style>
 </helmet>
