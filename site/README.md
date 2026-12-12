@@ -67,7 +67,8 @@ Wat er wordt verstuurd: type aanvraag, naam, organisatie, e-mail, telefoon en to
 ## Wat dit wel en niet is
 
 - **Website:** productieklaar na het invullen van gegevens, foto's en een privacyverklaring.
-- **Portaal (`portaal.html`):** een demonstratie met fictieve gegevens en een rolschakelaar. Het staat op `noindex` en wordt door zoekmachines niet getoond. Het is géén beveiligd portaal: er is geen inlog, opslag of serverkant. Voor een echt portaal zijn authenticatie, autorisatie op de server, een database en beveiligde bestandsopslag nodig; zie het projectdocument *oplevering-eerste-versie*. Wil je de demo niet publiek, verwijder dan `portaal.html` uit `dist/` of haal `Inloggen.dc.html`'s demo-knop weg.
+- **Inloggen (`inloggen.html`):** echte inlog via Supabase Auth (stap 1, 12 dec 2026): e-mail + wachtwoord, tweestapsverificatie (TOTP) instellen en controleren (verplicht voor begeleider en beheerder), wachtwoord vergeten, nieuw wachtwoord na een herstel- of uitnodigingslink. supabase-js staat vast op versie 2.120.0 in `vendor/` (geen CDN). Sessie in sessionStorage: tabblad of browser dicht = uitgelogd. Toegang tot gegevens wordt in de database afgedwongen (RLS, `mfa_ok()`).
+- **Portaal (`portaal.html`):** nog een demonstratie met fictieve gegevens en een rolschakelaar (staat op `noindex`). De schermen worden in stap 3 aan de database gekoppeld; de demo blijft daarna apart bestaan.
 
 ## Checklist vóór "echt live"
 

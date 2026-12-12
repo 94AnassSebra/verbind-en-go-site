@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script src="vendor/supabase-2.120.0.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0;background:#FFFFFF}
@@ -42,6 +43,34 @@ button{font:inherit}
 @keyframes l-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @supports (animation-timeline: view()){.l-rv{animation:l-rise linear both;animation-timeline:view();animation-range:entry 5% entry 35%}@keyframes l-rise{from{opacity:.15;transform:translateY(28px)}to{opacity:1;transform:none}}}
 
+/* inlogkaart */
+.vg-kaart{display:flex;flex-direction:column;gap:14px}
+.vg-titel{font-size:clamp(24px,3vw,30px)}
+.vg-titel:focus,.vg-titel:focus-visible{outline:none}
+.vg-intro{margin:0;line-height:1.6;color:#4F6260;font-size:16px}
+.vg-form{display:flex;flex-direction:column;gap:16px;margin-top:4px}
+.vg-lab{display:block;font-weight:600;margin-bottom:8px}
+.vg-in{width:100%;min-height:52px;padding:12px 16px;border-radius:16px;border:1.5px solid #D7CFC2;background:#FFFFFF;color:#1B2A2A;font:inherit;font-size:17px;transition:border-color .2s ease,box-shadow .2s ease}
+.vg-in:focus{border-color:#1F5D5A;box-shadow:0 0 0 4px rgba(31,93,90,.15);outline:none}
+.vg-code{max-width:220px;font:700 26px/1 'Outfit',system-ui,sans-serif;letter-spacing:.35em}
+.vg-wwrij{display:flex;gap:8px}.vg-wwrij .vg-in{flex:1;min-width:0}
+.vg-zie{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #D7CFC2;background:#FFFFFF;color:#1F5D5A;font-weight:600;cursor:pointer}
+.vg-zie:hover{border-color:#1F5D5A}
+.vg-knop{justify-content:center;width:100%}
+.vg-knop[disabled]{opacity:.7;cursor:progress;transform:none}
+.vg-link{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:#1F5D5A;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vg-link:hover{color:#0D3534}
+.vg-melding{padding:12px 16px;border-radius:14px;line-height:1.5;font-weight:600;border:1px solid}
+.vg-melding.fout{background:#FDECEA;border-color:#F4B4AE;color:#8A1C12}
+.vg-melding.ok{background:#E9F4F1;border-color:#9FD3C8;color:#17494A}
+.vg-melding.info{background:#F7F4EE;border-color:#EAE2D6;color:#1B2A2A}
+.vg-tip{margin:0;padding:14px 18px;border-radius:16px;background:#E9F4F1;color:#1F5D5A;line-height:1.5;font-weight:600}
+.vg-klein{margin:0;font-size:14px;line-height:1.5;color:#4F6260}
+.vg-stappen{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:12px;line-height:1.55}
+.vg-qr{display:block;margin:10px 0;width:184px;height:184px;padding:8px;background:#FFFFFF;border:1px solid #EAE2D6;border-radius:14px}
+.vg-geheimrij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.vg-geheim{font:600 15px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;padding:8px 10px;border-radius:10px;background:#F7F4EE;word-break:break-all}
+.vg-demo{margin:14px 4px 0;font-size:15px;line-height:1.5;color:#4F6260}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 /* @site-css */
 /* ==========================================================================
@@ -505,26 +534,113 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 <div style="flex:1 1 420px;min-width:0">
 <p class="l-label l-fade" style="margin:0 0 18px;animation-delay:.05s">Portaal</p>
 <h1 id="in-title" class="l-h" style="font-size:clamp(40px,5.4vw,66px);max-width:13ch"><span class="l-w">Eén</span> <span class="l-w">plek.</span> <span class="l-w l-or">Ieder zijn</span> <span class="l-w l-or">eigen zicht.</span></h1>
-<p class="l-fade" style="margin:20px 0 0;max-width:50ch;font-size:18px;line-height:1.6;color:#4F6260">Afspraken, leerdoelen, opdrachten en voortgang op één plek. Iedere rol ziet alleen wat voor die rol bedoeld is.</p>
+<p class="l-fade" style="margin:20px 0 0;max-width:50ch;font-size:18px;line-height:1.6;color:#4F6260">Afspraken, leerdoelen, opdrachten en voortgang op één plek. Iedere rol ziet alleen wat voor die rol bedoeld is. Je krijgt toegang via een persoonlijke uitnodiging per e-mail.</p>
 <ul class="l-fade" style="margin:24px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;animation-delay:.4s">
-<li style="padding:10px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #EAE2D6;font-size:14px;font-weight:600;color:#1F5D5A">Beveiligde inlog in productie</li>
-<li style="padding:10px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #EAE2D6;font-size:14px;font-weight:600;color:#1F5D5A">Tweestapsverificatie voor begeleiders</li>
+<li style="padding:10px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #EAE2D6;font-size:14px;font-weight:600;color:#1F5D5A">Inloggen met wachtwoord</li>
+<li style="padding:10px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #EAE2D6;font-size:14px;font-weight:600;color:#1F5D5A">Code via je telefoon voor begeleiders</li>
 <li style="padding:10px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #EAE2D6;font-size:14px;font-weight:600;color:#1F5D5A">Strikt gescheiden per organisatie</li>
 </ul>
 </div>
-<div class="l-card l-fade" style="flex:1 1 360px;min-width:0;max-width:500px;padding:clamp(24px,3.4vw,40px);animation-delay:.25s">
-<div role="note" style="display:flex;gap:12px;align-items:flex-start;background:#FBE3CC;border:1px solid #F7B57E;color:#7A3410;border-radius:12px;padding:12px 16px;margin-bottom:20px;line-height:1.5;font-size:15px"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 6v6M11 15.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><strong>Er is nog geen echte inlog.</strong> Het portaal bestaat in deze eerste versie alleen als demo met fictieve gegevens.</span></div>
-<h2 class="l-h" style="margin-bottom:8px;font-size:26px">Bekijk de demo</h2>
-<p style="margin:0 0 16px;line-height:1.6;color:#4F6260">Wissel tussen deelnemer, begeleider, werkgever, gemeente en beheerder. Alle namen en gegevens zijn verzonnen.</p><a class="l-btn l-btn-primary" href="Portaal.dc.html" style="margin:0 0 20px">Open de demo <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<p style="margin:0;padding:14px 18px;border-radius:16px;background:#E9F4F1;color:#1F5D5A;line-height:1.5;font-weight:600">Het portaal wordt op dit moment ingericht. U krijgt toegang via een persoonlijke uitnodiging per e-mail.</p>
-<div style="margin-top:24px;padding-top:18px;border-top:1px solid #EAE2D6"><p class="l-label" style="margin:0 0 8px">In de productieversie</p><ul style="margin:0;padding:0 0 0 18px;line-height:1.7;color:#4F6260;font-size:15px"><li>Inloggen met e-mailadres en wachtwoord of een uitnodigingslink</li><li>Tweestapsverificatie voor begeleiders en beheerders</li><li>Toegang per organisatie, afgedwongen op de server</li></ul></div>
+<div style="flex:1 1 360px;min-width:0;max-width:500px">
+<div class="l-card l-fade vg-kaart" style="padding:clamp(24px,3.4vw,40px);animation-delay:.25s">
+<sc-if value="{{s.laden}}" hint-placeholder-val="{{ false }}"><p class="vg-intro" aria-live="polite" style="margin:0">Even geduld…</p></sc-if>
+<sc-if value="{{melding}}" hint-placeholder-val="{{ false }}"><div role="alert" class="vg-melding {{melding.soort}}">{{melding.tekst}}</div></sc-if>
+
+<sc-if value="{{s.inloggen}}" hint-placeholder-val="{{ true }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Inloggen</h2>
+<p class="vg-intro">Log in met je e-mailadres en wachtwoord.</p>
+<form onSubmit="{{doInloggen}}" novalidate class="vg-form">
+<div><label for="vg-email" class="vg-lab">E-mailadres</label><input id="vg-email" class="vg-in" type="email" autocomplete="username" inputmode="email" value="{{f.email}}" onChange="{{on.email}}" maxlength="200"></div>
+<div><label for="vg-ww" class="vg-lab">Wachtwoord</label><div class="vg-wwrij"><input id="vg-ww" class="vg-in" type="{{wwType}}" autocomplete="current-password" value="{{f.ww}}" onChange="{{on.ww}}" maxlength="200"><button type="button" class="vg-zie" onClick="{{zie}}" aria-pressed="{{zieP}}" aria-controls="vg-ww">{{zieLabel}}</button></div></div>
+<button type="submit" class="l-btn l-btn-orange vg-knop" disabled="{{busyAttr}}" aria-busy="{{busyAria}}">{{knop.inloggen}}</button>
+<button type="button" class="vg-link" onClick="{{naarVergeten}}">Wachtwoord vergeten?</button>
+</form>
+</sc-if>
+
+<sc-if value="{{s.vergeten}}" hint-placeholder-val="{{ false }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Wachtwoord vergeten</h2>
+<p class="vg-intro">Vul je e-mailadres in. Je krijgt een mail met een link. Met die link kies je een nieuw wachtwoord. De link werkt één keer.</p>
+<form onSubmit="{{doVergeten}}" novalidate class="vg-form">
+<div><label for="vg-email2" class="vg-lab">E-mailadres</label><input id="vg-email2" class="vg-in" type="email" autocomplete="username" inputmode="email" value="{{f.email}}" onChange="{{on.email}}" maxlength="200"></div>
+<button type="submit" class="l-btn l-btn-orange vg-knop" disabled="{{busyAttr}}" aria-busy="{{busyAria}}">{{knop.vergeten}}</button>
+<button type="button" class="vg-link" onClick="{{naarInloggen}}">Terug naar inloggen</button>
+</form>
+</sc-if>
+
+<sc-if value="{{s.verstuurd}}" hint-placeholder-val="{{ false }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Kijk in je mail</h2>
+<p class="vg-intro">Is dit e-mailadres bij ons bekend? Dan krijg je binnen een paar minuten een mail van info@verbindengo.nl.</p>
+<p class="vg-tip">Zie je geen mail? Kijk ook in de map <strong>Ongewenste e-mail</strong> of <strong>Spam</strong>.</p>
+<button type="button" class="vg-link" onClick="{{naarInloggen}}">Terug naar inloggen</button>
+</sc-if>
+
+<sc-if value="{{s.code}}" hint-placeholder-val="{{ false }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Vul je code in</h2>
+<p class="vg-intro">Open de authenticator-app op je telefoon. Typ de 6 cijfers die je ziet bij Verbind&amp;GO.</p>
+<form onSubmit="{{doCode}}" novalidate class="vg-form">
+<div><label for="vg-code" class="vg-lab">Code (6 cijfers)</label><input id="vg-code" class="vg-in vg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{f.code}}" onChange="{{on.code}}"></div>
+<button type="submit" class="l-btn l-btn-orange vg-knop" disabled="{{busyAttr}}" aria-busy="{{busyAria}}">{{knop.code}}</button>
+<button type="button" class="vg-link" onClick="{{uitloggen}}">Stoppen en uitloggen</button>
+</form>
+<p class="vg-klein">Telefoon kwijt of nieuwe telefoon? Neem contact op met een beheerder van Verbind&amp;GO.</p>
+</sc-if>
+
+<sc-if value="{{s.instellen}}" hint-placeholder-val="{{ false }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Tweestapsverificatie instellen</h2>
+<p class="vg-intro">Je werkt met gegevens van deelnemers. Daarom log je in met je wachtwoord én een code van je telefoon. Dit stel je één keer in.</p>
+<ol class="vg-stappen">
+<li><strong>Installeer een app</strong> op je telefoon. Bijvoorbeeld Microsoft Authenticator of Google Authenticator.</li>
+<li><strong>Scan deze QR-code</strong> met de app.
+<img class="vg-qr" src="{{qr}}" alt="QR-code om te scannen met je authenticator-app" width="184" height="184">
+<span class="vg-klein" style="display:block">Scannen lukt niet? Typ deze sleutel in de app:</span>
+<span class="vg-geheimrij"><code class="vg-geheim">{{geheimGroepen}}</code><button type="button" class="vg-zie" onClick="{{kopieer}}">{{kopieLabel}}</button></span></li>
+<li><strong>Typ de code</strong> die de app nu laat zien.</li>
+</ol>
+<form onSubmit="{{doInstellen}}" novalidate class="vg-form">
+<div><label for="vg-code2" class="vg-lab">Code (6 cijfers)</label><input id="vg-code2" class="vg-in vg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{f.code}}" onChange="{{on.code}}"></div>
+<button type="submit" class="l-btn l-btn-orange vg-knop" disabled="{{busyAttr}}" aria-busy="{{busyAria}}">{{knop.instellen}}</button>
+<button type="button" class="vg-link" onClick="{{uitloggen}}">Later instellen en uitloggen</button>
+</form>
+</sc-if>
+
+<sc-if value="{{s.nieuwww}}" hint-placeholder-val="{{ false }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">{{nieuwTitel}}</h2>
+<p class="vg-intro">Gebruik minstens 10 tekens. Een korte zin is sterk en makkelijk te onthouden. Gebruik dit wachtwoord nergens anders.</p>
+<form onSubmit="{{doNieuwWw}}" novalidate class="vg-form">
+<div><label for="vg-nw" class="vg-lab">Nieuw wachtwoord</label><div class="vg-wwrij"><input id="vg-nw" class="vg-in" type="{{wwType}}" autocomplete="new-password" value="{{f.ww}}" onChange="{{on.ww}}" maxlength="200"><button type="button" class="vg-zie" onClick="{{zie}}" aria-pressed="{{zieP}}" aria-controls="vg-nw">{{zieLabel}}</button></div></div>
+<div><label for="vg-nw2" class="vg-lab">Typ het wachtwoord nog een keer</label><input id="vg-nw2" class="vg-in" type="{{wwType}}" autocomplete="new-password" value="{{f.ww2}}" onChange="{{on.ww2}}" maxlength="200"></div>
+<button type="submit" class="l-btn l-btn-orange vg-knop" disabled="{{busyAttr}}" aria-busy="{{busyAria}}">{{knop.nieuwww}}</button>
+<button type="button" class="vg-link" onClick="{{uitloggen}}">Stoppen en uitloggen</button>
+</form>
+</sc-if>
+
+<sc-if value="{{s.inactief}}" hint-placeholder-val="{{ false }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Je account is nog niet klaar</h2>
+<p class="vg-intro">Een beheerder van Verbind&amp;GO moet je account eerst klaarzetten. Neem contact op via info@verbindengo.nl.</p>
+<button type="button" class="l-btn l-btn-outline vg-knop" onClick="{{uitloggen}}">Uitloggen</button>
+</sc-if>
+
+<sc-if value="{{s.ingelogd}}" hint-placeholder-val="{{ false }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Welkom, {{naam}}</h2>
+<p class="vg-intro">Je bent ingelogd als <strong>{{rolNaam}}</strong>.</p>
+<sc-if value="{{tweestap}}" hint-placeholder-val="{{ false }}"><p class="vg-tip">Tweestapsverificatie staat aan.</p></sc-if>
+<p class="vg-tip">De schermen van het portaal worden nu gekoppeld aan de echte gegevens. Daarna zie je hier je afspraken, traject en documenten.</p>
+<button type="button" class="l-btn l-btn-outline vg-knop" onClick="{{uitloggen}}">Uitloggen</button>
+</sc-if>
+
+<sc-if value="{{s.geen}}" hint-placeholder-val="{{ false }}">
+<h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Inloggen lukt nu niet</h2>
+<p class="vg-intro">Het inlogscherm kon niet laden. Ververs de pagina. Lukt het nog steeds niet? Mail naar info@verbindengo.nl.</p>
+</sc-if>
+</div>
+<p class="vg-demo">Liever eerst rondkijken? <a href="Portaal.dc.html">Bekijk de demo</a>. Alle namen en gegevens daarin zijn verzonnen.</p>
 </div>
 </div>
 </section>
 
 <section aria-labelledby="rol-title" style="background:#FFFFFF">
 <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) max(20px,4vw)">
-<div class="l-rv" style="display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end;margin-bottom:24px"><div><h2 id="rol-title" class="l-h" style="font-size:clamp(30px,4vw,46px)">Wie ziet wat</h2><div class="l-bar" style="margin-top:14px" aria-hidden="true"></div></div><p style="margin:0;max-width:44ch;color:#4F6260;line-height:1.6">Kies een rol. De kolom licht op en u ziet precies wat die rol wel en niet kan. In productie worden deze regels op de server afgedwongen.</p></div>
+<div class="l-rv" style="display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end;margin-bottom:24px"><div><h2 id="rol-title" class="l-h" style="font-size:clamp(30px,4vw,46px)">Wie ziet wat</h2><div class="l-bar" style="margin-top:14px" aria-hidden="true"></div></div><p style="margin:0;max-width:44ch;color:#4F6260;line-height:1.6">Kies een rol. De kolom licht op en u ziet precies wat die rol wel en niet kan. Deze regels worden in de database afgedwongen, niet alleen op het scherm.</p></div>
 <div class="l-rv" role="group" aria-label="Kies een rol" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:18px"><sc-for list="{{roles}}" as="r" hint-placeholder-count="5"><button type="button" class="l-role" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}"><span class="l-label">{{r.sub}}</span><span class="l-h" style="font-size:19px;color:inherit">{{r.label}}</span></button></sc-for></div>
 <div class="l-rv" style="overflow-x:auto;border:1px solid #EAE2D6;border-radius:16px;padding:10px"><table style="width:100%;min-width:760px;border-collapse:separate;border-spacing:6px;font-size:15px"><thead><tr><th scope="col" style="text-align:left;padding:10px 12px;font-weight:700;color:#4F6260;font-size:13px">Gegevens</th><sc-for list="{{roles}}" as="r" hint-placeholder-count="5"><th scope="col" style="text-align:left;padding:10px 12px;font-weight:700;font-size:13px;color:{{r.headColor}}">{{r.label}}</th></sc-for></tr></thead><tbody><sc-for list="{{rows}}" as="row" hint-placeholder-count="6"><tr><th scope="row" style="text-align:left;padding:12px;font-weight:600">{{row.label}}</th><sc-for list="{{row.cells}}" as="c" hint-placeholder-count="5"><td class="l-cell {{c.cls}}">{{c.text}}</td></sc-for></tr></sc-for></tbody></table></div>
 <div class="l-rv" style="margin-top:14px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;background:#E7F3F0;border-radius:14px"><span class="l-label">{{cur.label}}</span><p style="margin:0;line-height:1.6;color:#1B2A2A;flex:1 1 400px">{{cur.uitleg}}</p></div>
@@ -550,11 +666,189 @@ const MATRIX = [
 { label: 'Documenten', v: ['Gedeelde', 'Beheren', 'Gedeelde', 'Gedeelde', 'Nee'], k: ['deel', 'ja', 'deel', 'deel', 'nee'] },
 { label: 'Gebruikers en rollen', v: ['Nee', 'Nee', 'Nee', 'Nee', 'Beheren'], k: ['nee', 'nee', 'nee', 'nee', 'ja'] }
 ];
+/* ---------- Echte inlog (Supabase Auth) ---------- */
+const MFA_ROLLEN = ['begeleider', 'beheerder'];
+const ROLNAAM = { deelnemer: 'deelnemer', begeleider: 'begeleider', werkgever: 'werkgever', gemeente: 'contactpersoon gemeente', beheerder: 'beheerder' };
+const MIN_WW = 10;
+const FOUT = {
+  invalid_credentials: 'Je e-mailadres of wachtwoord klopt niet. Probeer het opnieuw.',
+  email_not_confirmed: 'Je e-mailadres is nog niet bevestigd. Kijk in je mail voor de link.',
+  user_banned: 'Dit account is geblokkeerd. Neem contact op met Verbind&GO.',
+  mfa_verification_failed: 'De code klopt niet. Typ de nieuwste code uit je app. Kijk ook of de tijd op je telefoon goed staat.',
+  mfa_challenge_expired: 'De code is verlopen. Typ de nieuwste code uit je app.',
+  over_request_rate_limit: 'Te veel pogingen. Wacht een paar minuten en probeer het dan opnieuw.',
+  over_email_send_rate_limit: 'Er is net al een mail verstuurd. Wacht een paar minuten en probeer het dan opnieuw.',
+  weak_password: 'Dit wachtwoord is niet sterk genoeg. Kies een langer wachtwoord, bijvoorbeeld een korte zin.',
+  same_password: 'Kies een ander wachtwoord dan je oude wachtwoord.',
+  session_not_found: 'Je bent uitgelogd. Log opnieuw in.',
+  session_expired: 'Je bent uitgelogd. Log opnieuw in.',
+  otp_expired: 'Deze link is verlopen of al gebruikt. Vraag hieronder een nieuwe link aan.',
+  reauthentication_needed: 'Log eerst opnieuw in. Daarna kun je je wachtwoord wijzigen.'
+};
+function foutTekst(err) {
+  if (!err) return '';
+  if (err.code && FOUT[err.code]) return FOUT[err.code];
+  if (err.status === 429) return FOUT.over_request_rate_limit;
+  if (err.name === 'AuthRetryableFetchError' || /fetch|network|netwerk/i.test(err.message || '')) return 'Er is geen verbinding. Controleer je internet en probeer het opnieuw.';
+  return 'Er ging iets mis. Probeer het opnieuw. Lukt het niet? Mail naar info@verbindengo.nl.';
+}
+/* Gegevens uit een link in de mail (uitnodiging of wachtwoord herstellen). Lezen vóór supabase-js de link verwerkt. */
+const LINK = (() => {
+  try {
+    const h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    const q = new URLSearchParams(location.search || '');
+    return { type: h.get('type') || q.get('type') || '', fout: h.get('error_code') || q.get('error_code') || ((h.get('error') || q.get('error')) ? 'otp_expired' : '') };
+  } catch (e) { return { type: '', fout: '' }; }
+})();
+const WW_SLEUTEL = 'vg-nieuw-wachtwoord';
+function zetWwVlag(v) { try { if (v) sessionStorage.setItem(WW_SLEUTEL, v); else sessionStorage.removeItem(WW_SLEUTEL); } catch (e) {} }
+function wwVlag() { try { return sessionStorage.getItem(WW_SLEUTEL) || ''; } catch (e) { return ''; } }
+if (LINK.type === 'recovery' || LINK.type === 'invite') zetWwVlag(LINK.type);
+let SB = null;
+function client() {
+  if (SB) return SB;
+  const cfg = window.SITE_CONFIG || {};
+  if (!window.supabase || !window.supabase.createClient || !cfg.supabaseUrl || !cfg.supabaseKey) return null;
+  SB = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, {
+    auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storage: window.sessionStorage, storageKey: 'vg-portaal' }
+  });
+  return SB;
+}
+const LEEG = { email: '', ww: '', ww2: '', code: '' };
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { role: 'werkgever' }; }
+constructor(p) { super(p); this.state = { role: 'werkgever', scr: 'laden', f: Object.assign({}, LEEG), busy: false, melding: null, zie: false, qr: '', geheim: '', factorId: '', naam: '', rol: '', tweestap: false, gekopieerd: false }; }
+componentDidMount() { this.start(); }
+toon(scr, extra) {
+  this.setState(Object.assign({ scr, busy: false, zie: false, melding: null, f: Object.assign({}, LEEG, { email: (this.state.f && this.state.f.email) || '' }) }, extra || {}));
+  const eerste = this.state.scr === 'laden';
+  setTimeout(() => { const h = document.getElementById('kaart-titel'); if (h && !eerste && scr !== 'laden') h.focus({ preventScroll: true }); }, 60);
+}
+melding(err, soort) { this.setState({ busy: false, melding: { soort: soort || 'fout', tekst: typeof err === 'string' ? err : foutTekst(err) } }); }
+async start() {
+  const sb = client();
+  if (!sb) { this.toon('geen'); return; }
+  sb.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_OUT' && !['inloggen', 'vergeten', 'verstuurd', 'laden', 'geen'].includes(this.state.scr)) this.toon('inloggen', { melding: { soort: 'info', tekst: 'Je bent uitgelogd.' } });
+  });
+  if (LINK.fout) {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    zetWwVlag('');
+    this.toon('vergeten', { melding: { soort: 'fout', tekst: FOUT.otp_expired } });
+    return;
+  }
+  try {
+    const { data } = await sb.auth.getSession();
+    if (data && data.session) await this.verder(); else this.toon('inloggen');
+  } catch (e) { this.toon('inloggen', { melding: { soort: 'fout', tekst: foutTekst(e) } }); }
+}
+/* Bepaalt na elke stap wat er nog nodig is: code, nieuw wachtwoord, tweestapsverificatie instellen, of klaar. */
+async verder(meld) {
+  const sb = client();
+  try {
+    const { data: u, error: ue } = await sb.auth.getUser();
+    if (ue || !u || !u.user) { this.toon('inloggen', ue ? { melding: { soort: 'fout', tekst: foutTekst(ue) } } : null); return; }
+    const user = u.user;
+    const rol = (user.app_metadata && user.app_metadata.rol) || '';
+    const { data: aal, error: ae } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (ae) throw ae;
+    const opAal2 = aal && aal.currentLevel === 'aal2';
+    if (aal && aal.nextLevel === 'aal2' && !opAal2) { await this.startCode(); return; }
+    if (wwVlag()) { this.toon('nieuwww', { melding: meld || null }); return; }
+    if (MFA_ROLLEN.includes(rol) && !opAal2) { await this.startInstellen(meld); return; }
+    const { data: prof, error: pe } = await sb.from('profielen').select('naam, rol, actief').eq('id', user.id).maybeSingle();
+    if (pe) throw pe;
+    if (!prof || !prof.actief) { this.toon('inactief'); return; }
+    this.toon('ingelogd', { naam: prof.naam, rol: prof.rol, tweestap: opAal2, melding: meld || null });
+  } catch (e) { try { await sb.auth.signOut({ scope: 'local' }); } catch (x) {} this.toon('inloggen', { melding: { soort: 'fout', tekst: foutTekst(e) } }); }
+}
+async startCode() {
+  const sb = client();
+  const { data, error } = await sb.auth.mfa.listFactors();
+  if (error) throw error;
+  const f = ((data && data.all) || []).find(x => x.factor_type === 'totp' && x.status === 'verified');
+  if (!f) { await this.startInstellen(); return; }
+  this.toon('code', { factorId: f.id });
+}
+async startInstellen(meld) {
+  const sb = client();
+  const { data: l, error: le } = await sb.auth.mfa.listFactors();
+  if (le) throw le;
+  for (const f of ((l && l.all) || [])) {
+    if (f.factor_type === 'totp' && f.status !== 'verified') await sb.auth.mfa.unenroll({ factorId: f.id });
+  }
+  const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', issuer: 'Verbind&GO', friendlyName: 'Authenticator ' + new Date().toISOString().slice(0, 16).replace('T', ' ') });
+  if (error) throw error;
+  this.toon('instellen', { factorId: data.id, qr: data.totp.qr_code, geheim: data.totp.secret, gekopieerd: false, melding: meld || null });
+}
+async verifieer(succes) {
+  const code = (this.state.f.code || '').replace(/\D/g, '');
+  if (code.length !== 6) { this.melding('Typ de 6 cijfers uit je app.'); return; }
+  this.setState({ busy: true, melding: null });
+  const { error } = await client().auth.mfa.challengeAndVerify({ factorId: this.state.factorId, code });
+  if (error) { this.setState({ f: Object.assign({}, this.state.f, { code: '' }) }); this.melding(error); return; }
+  this.setState({ qr: '', geheim: '' });
+  await this.verder(succes ? { soort: 'ok', tekst: succes } : null);
+}
 renderVals() {
 const idx = ROLES.findIndex(r => r.id === this.state.role); const cur = ROLES[idx] || ROLES[0];
-return { roles: ROLES.map((r, i) => ({ label: r.label, sub: r.sub, pressed: i === idx ? 'true' : 'false', headColor: i === idx ? '#F0862B' : '#4F6260', pick: () => this.setState({ role: r.id }) })), rows: MATRIX.map(m => ({ label: m.label, cells: m.v.map((text, i) => ({ text, cls: (i === idx ? 'hi ' + m.k[i] : (m.k[i] === 'nee' ? 'off' : 'on')) })) })), cur };
+const st = this.state, f = st.f || LEEG, busy = !!st.busy;
+const veld = (k, schoon) => (e) => { let v = e.target.value; if (schoon) v = schoon(v); this.setState({ f: Object.assign({}, this.state.f, { [k]: v }) }); };
+const stop = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+const s = {}; ['laden', 'inloggen', 'vergeten', 'verstuurd', 'code', 'instellen', 'nieuwww', 'inactief', 'ingelogd', 'geen'].forEach(k => { s[k] = st.scr === k; });
+const bezig = 'Even geduld…';
+return {
+  roles: ROLES.map((r, i) => ({ label: r.label, sub: r.sub, pressed: i === idx ? 'true' : 'false', headColor: i === idx ? '#F0862B' : '#4F6260', pick: () => this.setState({ role: r.id }) })), rows: MATRIX.map(m => ({ label: m.label, cells: m.v.map((text, i) => ({ text, cls: (i === idx ? 'hi ' + m.k[i] : (m.k[i] === 'nee' ? 'off' : 'on')) })) })), cur,
+  s, f, melding: st.melding,
+  on: { email: veld('email', v => v.trim()), ww: veld('ww'), ww2: veld('ww2'), code: veld('code', v => v.replace(/\D/g, '').slice(0, 6)) },
+  busyAttr: busy ? 'disabled' : undefined, busyAria: busy ? 'true' : undefined,
+  knop: { inloggen: busy ? bezig : 'Inloggen', vergeten: busy ? bezig : 'Stuur mij een link', code: busy ? bezig : 'Controleren', instellen: busy ? bezig : 'Tweestapsverificatie aanzetten', nieuwww: busy ? bezig : 'Wachtwoord opslaan' },
+  wwType: st.zie ? 'text' : 'password', zieP: st.zie ? 'true' : 'false', zieLabel: st.zie ? 'Verberg' : 'Toon',
+  zie: () => this.setState({ zie: !this.state.zie }),
+  qr: st.qr, geheimGroepen: (st.geheim || '').replace(/(.{4})/g, '$1 ').trim(),
+  kopieLabel: st.gekopieerd ? 'Gekopieerd' : 'Kopieer',
+  kopieer: () => { try { navigator.clipboard.writeText(this.state.geheim).then(() => this.setState({ gekopieerd: true })); } catch (e) {} },
+  nieuwTitel: wwVlag() === 'invite' ? 'Kies je wachtwoord' : 'Kies een nieuw wachtwoord',
+  naam: st.naam, rolNaam: ROLNAAM[st.rol] || st.rol, tweestap: st.tweestap,
+  naarVergeten: () => this.toon('vergeten'),
+  naarInloggen: () => this.toon('inloggen'),
+  doInloggen: async (e) => {
+    stop(e); if (busy) return;
+    const email = f.email, ww = f.ww;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.melding('Vul een geldig e-mailadres in.'); return; }
+    if (!ww) { this.melding('Vul je wachtwoord in.'); return; }
+    this.setState({ busy: true, melding: null, f: Object.assign({}, f, { ww: '' }) });
+    const { error } = await client().auth.signInWithPassword({ email, password: ww });
+    if (error) { this.melding(error); return; }
+    await this.verder();
+  },
+  doVergeten: async (e) => {
+    stop(e); if (busy) return;
+    const email = f.email;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.melding('Vul een geldig e-mailadres in.'); return; }
+    this.setState({ busy: true, melding: null });
+    const { error } = await client().auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    if (error && (error.status === 429 || /rate/.test(error.code || ''))) { this.melding(error); return; }
+    if (error && (error.name === 'AuthRetryableFetchError')) { this.melding(error); return; }
+    this.toon('verstuurd');
+  },
+  doCode: async (e) => { stop(e); if (busy) return; try { await this.verifieer(); } catch (x) { this.melding(x); } },
+  doInstellen: async (e) => { stop(e); if (busy) return; try { await this.verifieer('Tweestapsverificatie staat aan. Je krijgt hierover ook een mail.'); } catch (x) { this.melding(x); } },
+  doNieuwWw: async (e) => {
+    stop(e); if (busy) return;
+    if ((f.ww || '').length < MIN_WW) { this.melding('Je wachtwoord is te kort. Gebruik minstens ' + MIN_WW + ' tekens.'); return; }
+    if (f.ww !== f.ww2) { this.melding('De twee wachtwoorden zijn niet hetzelfde. Typ ze opnieuw.'); return; }
+    this.setState({ busy: true, melding: null });
+    const { error } = await client().auth.updateUser({ password: f.ww });
+    if (error) { this.setState({ f: Object.assign({}, this.state.f, { ww: '', ww2: '' }) }); this.melding(error); return; }
+    zetWwVlag('');
+    await this.verder({ soort: 'ok', tekst: 'Je wachtwoord is opgeslagen.' });
+  },
+  uitloggen: async () => {
+    zetWwVlag('');
+    try { await client().auth.signOut({ scope: 'local' }); } catch (x) {}
+    this.toon('inloggen', { naam: '', rol: '', qr: '', geheim: '', factorId: '', melding: { soort: 'info', tekst: 'Je bent uitgelogd.' } });
+  }
+};
 }
 }
 </script>
