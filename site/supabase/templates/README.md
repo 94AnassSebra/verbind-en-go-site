@@ -1,0 +1,14 @@
+# E-mailsjablonen portaal (Supabase Auth)
+
+Plak per sjabloon het **onderwerp** en de **HTML** in Supabase → Authentication → Emails → Templates.
+
+| Supabase-sjabloon | Bestand | Onderwerp |
+|---|---|---|
+| Invite user | `invite.html` | Uitnodiging voor het portaal van Verbind&GO |
+| Reset password | `recovery.html` | Nieuw wachtwoord instellen |
+| Magic link | `magic_link.html` | Uw inloglink voor het portaal |
+| Confirm signup | `confirmation.html` | Bevestig uw e-mailadres |
+| Change email address | `email_change.html` | Bevestig uw nieuwe e-mailadres |
+| Reauthentication | `reauthentication.html` | Uw beveiligingscode |
+
+De teksten zijn op A2/B1-niveau en noemen geen persoonsgegevens behalve wat Supabase zelf invult.
