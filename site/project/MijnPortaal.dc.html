@@ -361,6 +361,47 @@ input,select,textarea,button{font:inherit}
 .p-tjtabs{margin-bottom:18px}
 
 /* echt portaal (stap 3a) */
+/* select-velden overal gelijk (ook Safari) */
+.p-field select{-webkit-appearance:none;appearance:none;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231F5D5A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px;min-height:46px;border-radius:12px;border:1.5px solid #D7CFC2;font:inherit;color:#1B2A2A}
+/* leerbaarheidstest */
+.lt-opdr{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.45}
+.lt-opdr li span:last-child{color:#4F6260}
+.lt-scherm{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#F7F4EE,#FFFFFF 40%);display:flex;flex-direction:column;overflow:auto}
+.lt-boven{position:sticky;top:0;display:flex;align-items:center;gap:16px;padding:14px max(16px,3vw);background:rgba(255,255,255,.92);border-bottom:1px solid #EAE2D6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1}
+.lt-merk{font:800 16px/1 'Outfit',system-ui,sans-serif;color:#1F5D5A;white-space:nowrap}
+.lt-voortgang{flex:1;height:10px;border-radius:999px;background:#F1EBE1;overflow:hidden}
+.lt-voortgang i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F0862B,#2BB3A3);transition:width .4s ease}
+.lt-midden{flex:1;display:grid;place-items:start center;padding:clamp(20px,4vw,48px) 16px 64px}
+.lt-kaart{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.lt-breed{max-width:820px}
+.lt-label{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1F5D5A}
+.lt-h{margin:0;font:800 clamp(28px,4.4vw,42px)/1.12 'Outfit',system-ui,sans-serif;letter-spacing:-0.03em;color:#0F1F1F;outline:none}
+.lt-vraag{font-size:clamp(24px,3.6vw,34px)}
+.lt-groot{margin:0;font-size:clamp(19px,2.4vw,23px);line-height:1.5;color:#1B2A2A}
+.lt-sub{margin:0;font-size:17px;color:#4F6260}
+.lt-uitleg{margin:0;padding-left:28px;font-size:clamp(19px,2.4vw,22px);line-height:1.6}
+.lt-voorbeg{margin:8px 0 0;padding:12px 16px;border-radius:14px;background:#E9F4F1;color:#17494A;font-size:15px;line-height:1.5}
+.lt-knop{min-height:60px;padding:0 32px;border-radius:999px;border:0;background:#F0862B;color:#FFFFFF;font:700 19px/1 'Figtree',system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 30px -16px rgba(240,134,43,.9)}
+.lt-knop:hover{background:#DB7620}
+.lt-knop[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.lt-img{width:clamp(150px,26vw,200px);height:auto;aspect-ratio:1;object-fit:contain}
+.lt-opties{width:100%;display:flex;flex-direction:column;gap:12px}
+.lt-optie{width:100%;min-height:64px;display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:18px;border:2px solid #EAE2D6;background:#FFFFFF;color:#1B2A2A;font:600 clamp(18px,2.2vw,21px)/1.35 'Figtree',system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.lt-optie:hover{border-color:#2BB3A3}
+.lt-optie[aria-pressed="true"]{border-color:#1F5D5A;background:#E9F4F1}
+.lt-letter{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#F4EFE7;color:#1F5D5A;font-weight:800}
+.lt-optie[aria-pressed="true"] .lt-letter{background:#1F5D5A;color:#FFFFFF}
+.lt-hint{width:100%;padding:14px 18px;border-radius:16px;background:#FFF4EA;border:1px solid #F7C99E;font-size:18px;line-height:1.5;color:#5C2A0E}
+.lt-acties{width:100%;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin-top:6px}
+.lt-borden{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;width:100%}
+.lt-borden figure{margin:0;padding:14px;border-radius:18px;background:#FFFFFF;border:1px solid #EAE2D6;text-align:center;font-weight:600;font-size:16px;line-height:1.35}
+.lt-borden img{display:block;margin:0 auto 10px;width:96px;height:96px}
+.lt-lijst{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:10px}
+.lt-lijst li{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:16px;background:#FFFFFF;border:1px solid #EAE2D6;font-size:clamp(17px,2.2vw,20px);line-height:1.45}
+.lt-lijst i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1F5D5A;color:#FFFFFF;font-style:normal;font-weight:800}
+.lt-beg{width:100%;padding:18px 20px;border-radius:20px;background:#FFFFFF;border:1px solid #EAE2D6;box-shadow:0 20px 40px -32px rgba(15,31,31,.4)}
+@media (max-width:560px){.lt-merk{display:none}.lt-acties{justify-content:stretch}.lt-acties .lt-knop{flex:1}}
+
 /* agenda: maandkalender + meldingen */
 .ag-kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px}
 .ag-knoppen{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -573,12 +614,17 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{v.nieuw}}" hint-placeholder-val="{{ false }}">
 <p class="p-label" style="margin:0 0 8px">Deelnemers</p>
 <h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Nieuwe deelnemer</h1>
-<p style="margin:0 0 18px;color:#4F6260;line-height:1.6;max-width:62ch">Je wordt zelf de begeleider van deze deelnemer. Alleen de naam is verplicht; de rest kun je later aanvullen.</p>
+<p style="margin:0 0 18px;color:#4F6260;line-height:1.6;max-width:62ch">Je wordt zelf de begeleider van deze deelnemer. Alleen de naam is verplicht. Opleiding, werkervaring, wensen en de leerbaarheidstest vul je daarna in bij het tabblad Intake.</p>
 <form class="p-card mp-form" onSubmit="{{opslaanNieuw}}" novalidate>
-<div class="mp-let" role="note"><strong>Let op:</strong> vul geen BSN, medische gegevens of de reden van een uitkering in. Die horen niet in het portaal.</div>
+<div class="mp-let" role="note"><strong>Niet invullen:</strong> BSN, geboortedatum, adres, medische gegevens, reden van een uitkering, kopie ID, verblijfsstatus, vluchtverhaal, nationaliteit of religie.</div>
 <div class="p-field"><label for="mp-naam">Naam (verplicht)</label><input id="mp-naam" type="text" value="{{f.naam}}" onChange="{{op.naam}}" maxlength="120" autocomplete="off"></div>
+<div class="mp-rij">
+<div class="p-field" style="flex:1 1 200px"><label for="mp-tel">Telefoonnummer <span class="mp-opt">(niet verplicht)</span></label><input id="mp-tel" type="tel" value="{{f.telefoon}}" onChange="{{op.telefoon}}" maxlength="30" autocomplete="off"></div>
+<div class="p-field" style="flex:2 1 240px"><label for="mp-mail">E-mailadres <span class="mp-opt">(niet verplicht)</span></label><input id="mp-mail" type="email" value="{{f.email}}" onChange="{{op.email}}" maxlength="200" autocomplete="off"></div>
+</div>
+<div class="p-field"><label for="mp-opdr">Aangemeld door</label><select id="mp-opdr" value="{{f.opdrachtgever}}" onChange="{{op.opdrachtgever}}"><option value="">Nog niet bekend</option><sc-for list="{{OPDR}}" as="o" hint-placeholder-count="4"><option value="{{o.id}}">{{o.naam}}</option></sc-for></select></div>
 <div class="p-field"><label for="mp-status">Status</label><select id="mp-status" value="{{f.status}}" onChange="{{op.status}}"><option value="intake">Intake</option><option value="actief">Actief</option></select></div>
-<div class="p-field"><label for="mp-fase">Fase <span class="mp-opt">(niet verplicht)</span></label><input id="mp-fase" type="text" value="{{f.fase}}" onChange="{{op.fase}}" maxlength="120" placeholder="Bijvoorbeeld: kennismaken"></div>
+<div class="p-field"><label for="mp-fase">Fase</label><select id="mp-fase" value="{{f.fase}}" onChange="{{op.fase}}"><sc-for list="{{FASENLIJST}}" as="x" hint-placeholder-count="5"><option value="{{x}}">{{x}}</option></sc-for></select></div>
 <div class="p-field"><label for="mp-focus">Focus <span class="mp-opt">(niet verplicht)</span></label><input id="mp-focus" type="text" value="{{f.focus}}" onChange="{{op.focus}}" maxlength="200" placeholder="Bijvoorbeeld: werktaal en vaktaal logistiek"></div>
 <div class="p-field"><label for="mp-werk">Functie of werkplek <span class="mp-opt">(niet verplicht)</span></label><input id="mp-werk" type="text" value="{{f.werk}}" onChange="{{op.werk}}" maxlength="160"></div>
 <div class="p-field"><label for="mp-start">Startdatum <span class="mp-opt">(niet verplicht)</span></label><input id="mp-start" type="date" value="{{f.start}}" onChange="{{op.start}}"></div>
@@ -689,12 +735,54 @@ input,select,textarea,button{font:inherit}
 </section>
 </sc-if>
 
+<sc-if value="{{tab.intake}}" hint-placeholder-val="{{ false }}">
+<form class="p-card mp-form" onSubmit="{{opslaanIntake}}" novalidate aria-labelledby="in-kop">
+<h2 class="p-h2" id="in-kop">Intake</h2>
+<p class="mp-uitleg">Alleen jij (begeleider) en de deelnemer zien dit. Werkgever en gemeente niet.</p>
+<div class="mp-let" role="note"><strong>Niet invullen:</strong> BSN, geboortedatum, adres, medische gegevens, reden van een uitkering, kopie ID, verblijfsstatus, vluchtverhaal, nationaliteit of religie.</div>
+<p class="mp-subtitel" style="margin-top:4px">Contact</p>
+<div class="mp-rij">
+<div class="p-field" style="flex:1 1 200px"><label for="in-tel">Telefoonnummer</label><input id="in-tel" type="tel" autocomplete="off" value="{{fi.telefoon}}" onChange="{{opi.telefoon}}" maxlength="30"></div>
+<div class="p-field" style="flex:2 1 240px"><label for="in-mail">E-mailadres</label><input id="in-mail" type="email" autocomplete="off" value="{{fi.email}}" onChange="{{opi.email}}" maxlength="200"></div>
+</div>
+<div class="p-field"><label for="in-opdr">Aangemeld door</label><select id="in-opdr" value="{{fi.opdrachtgever}}" onChange="{{opi.opdrachtgever}}"><option value="">Nog niet bekend</option><sc-for list="{{OPDR}}" as="o" hint-placeholder-count="4"><option value="{{o.id}}">{{o.naam}}</option></sc-for></select></div>
+<p class="mp-subtitel" style="margin-top:4px">Werk en taal</p>
+<div class="mp-rij">
+<div class="p-field" style="flex:1 1 220px"><label for="in-sit">Werksituatie</label><select id="in-sit" value="{{fi.situatie}}" onChange="{{opi.situatie}}"><option value="">Nog niet bekend</option><sc-for list="{{SITUATIES}}" as="o" hint-placeholder-count="4"><option value="{{o.id}}">{{o.naam}}</option></sc-for></select></div>
+<div class="p-field" style="flex:1 1 220px"><label for="in-taal">Nederlands (indicatie)</label><select id="in-taal" value="{{fi.taal}}" onChange="{{opi.taal}}"><option value="">Nog niet bekend</option><sc-for list="{{NIVEAUS}}" as="o" hint-placeholder-count="5"><option value="{{o.id}}">{{o.naam}}</option></sc-for></select></div>
+</div>
+<div class="p-field"><label for="in-opl">Opleiding <span class="mp-opt">(kort)</span></label><input id="in-opl" type="text" value="{{fi.opleiding}}" onChange="{{opi.opleiding}}" maxlength="300" placeholder="Bijvoorbeeld: middelbare school, 2 jaar beroepsopleiding elektro"></div>
+<div class="p-field"><label for="in-werk">Werkervaring <span class="mp-opt">(kort)</span></label><textarea id="in-werk" rows="2" value="{{fi.werkervaring}}" onChange="{{opi.werkervaring}}" maxlength="600" placeholder="Bijvoorbeeld: 3 jaar magazijn, 1 jaar schoonmaak"></textarea></div>
+<div class="p-field"><label for="in-wens">Wensen en interesses</label><textarea id="in-wens" rows="2" value="{{fi.interesses}}" onChange="{{opi.interesses}}" maxlength="600" placeholder="Welk werk of welke sector?"></textarea></div>
+<p class="mp-subtitel" style="margin-top:4px">Praktisch</p>
+<div class="p-field"><label for="in-besch">Beschikbaarheid</label><input id="in-besch" type="text" value="{{fi.beschikbaarheid}}" onChange="{{opi.beschikbaarheid}}" maxlength="200" placeholder="Bijvoorbeeld: ma, di en do, ochtend"></div>
+<div class="mp-rij">
+<div class="p-field" style="flex:1 1 220px"><label for="in-verv">Vervoer</label><input id="in-verv" type="text" value="{{fi.vervoer}}" onChange="{{opi.vervoer}}" maxlength="200" placeholder="Bijvoorbeeld: fiets, ov, rijbewijs B"></div>
+<div class="p-field" style="flex:1 1 220px"><label for="in-dig">Digitaal</label><select id="in-dig" value="{{fi.digitaal}}" onChange="{{opi.digitaal}}"><option value="">Nog niet bekend</option><sc-for list="{{DIGITAAL}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select></div>
+</div>
+<div class="p-field"><label for="in-leren">Wat helpt bij leren en werken?</label><textarea id="in-leren" rows="2" value="{{fi.ondersteuning}}" onChange="{{opi.ondersteuning}}" maxlength="600" placeholder="Wat je ziet, niet waarom. Bijvoorbeeld: voordoen werkt beter dan lezen."></textarea></div>
+<div><button type="submit" class="p-btn p-btn-primary" disabled="{{busyAttr}}">Intake opslaan</button></div>
+</form>
+
+<section class="p-card mp-form" style="margin-top:16px" aria-labelledby="lt-kop">
+<div class="mp-kop" style="margin:0"><h2 class="p-h2" id="lt-kop">Leerbaarheidstest</h2><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{lt.start}}">Test samen afnemen</button></div>
+<p class="mp-uitleg">Ongeveer 15 minuten. Drie opdrachten: eerst zelf proberen, dan uitleg, dan nog een keer, dan toepassen. Zo zie je hoe iemand nieuwe taken leert. Geen intelligentietest, geen oordeel over inzetbaarheid: een momentopname in het Nederlands. Bespreek de uitkomst altijd na.</p>
+<sc-if value="{{lt.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Nog niet afgenomen.</div></sc-if>
+<ul class="p-list"><sc-for list="{{lt.items}}" as="t" hint-placeholder-count="1"><li class="p-row mp-item">
+<div class="mp-itemtekst"><p class="mp-meta">{{t.datum}} · afgenomen door {{t.door}}</p><p style="margin:6px 0 0;font-weight:700">{{t.profiel}}</p><p class="mp-uitleg" style="margin:4px 0 0">{{t.advies}}</p>
+<ul class="lt-opdr"><sc-for list="{{t.taken}}" as="o" hint-placeholder-count="3"><li><span class="p-pill {{o.cls}}">{{o.label}}</span> <b>{{o.titel}}</b> <span>{{o.score}}</span></li></sc-for></ul>
+<sc-if value="{{t.nabespreking}}" hint-placeholder-val="{{ false }}"><p class="mp-tekst" style="margin-top:8px"><b>Nabespreking:</b> {{t.nabespreking}}</p></sc-if></div>
+<div class="mp-acts"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{t.weg}}" aria-label="{{t.wegLabel}}">Verwijderen</button></div>
+</li></sc-for></ul>
+</section>
+</sc-if>
+
 <sc-if value="{{tab.gegevens}}" hint-placeholder-val="{{ true }}">
 <form class="p-card mp-form" onSubmit="{{opslaanGegevens}}" novalidate>
 <div class="mp-let" role="note"><strong>Let op:</strong> vul geen BSN, medische gegevens of de reden van een uitkering in.</div>
 <div class="p-field"><label for="mg-naam">Naam (verplicht)</label><input id="mg-naam" type="text" value="{{fg.naam}}" onChange="{{opg.naam}}" maxlength="120" autocomplete="off"></div>
 <div class="p-field"><label for="mg-status">Status</label><select id="mg-status" value="{{fg.status}}" onChange="{{opg.status}}"><option value="intake">Intake</option><option value="actief">Actief</option><option value="afgerond">Afgerond</option><option value="gestopt">Gestopt</option></select></div>
-<div class="p-field"><label for="mg-fase">Fase <span class="mp-opt">(niet verplicht)</span></label><input id="mg-fase" type="text" value="{{fg.fase}}" onChange="{{opg.fase}}" maxlength="120"></div>
+<div class="p-field"><label for="mg-fase">Fase</label><select id="mg-fase" value="{{fg.fase}}" onChange="{{opg.fase}}"><option value="">Nog niet gekozen</option><sc-for list="{{FASENLIJST}}" as="x" hint-placeholder-count="5"><option value="{{x}}">{{x}}</option></sc-for></select></div>
 <div class="p-field"><label for="mg-focus">Focus <span class="mp-opt">(niet verplicht)</span></label><input id="mg-focus" type="text" value="{{fg.focus}}" onChange="{{opg.focus}}" maxlength="200"></div>
 <div class="p-field"><label for="mg-werk">Functie of werkplek <span class="mp-opt">(niet verplicht)</span></label><input id="mg-werk" type="text" value="{{fg.werk}}" onChange="{{opg.werk}}" maxlength="160"></div>
 <div class="p-field"><label for="mg-start">Startdatum <span class="mp-opt">(niet verplicht)</span></label><input id="mg-start" type="date" value="{{fg.start}}" onChange="{{opg.start}}"></div>
@@ -864,6 +952,86 @@ input,select,textarea,button{font:inherit}
 </sc-if>
 </main>
 </div>
+<sc-if value="{{lt.open}}" hint-placeholder-val="{{ false }}">
+<div class="lt-scherm" role="dialog" aria-modal="true" aria-labelledby="lt-titel">
+<div class="lt-boven">
+<span class="lt-merk">Verbind<span style="color:#F0862B">&amp;</span>GO · Leerbaarheidstest</span>
+<div class="lt-voortgang" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{lt.pct}}" aria-label="Voortgang"><i style="width:{{lt.pct}}%"></i></div>
+<button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{lt.stop}}">Stoppen</button>
+</div>
+<div class="lt-midden">
+
+<sc-if value="{{lt.s.start}}" hint-placeholder-val="{{ true }}">
+<div class="lt-kaart">
+<h1 class="lt-h" id="lt-titel" tabindex="-1">Welkom, {{lt.voornaam}}</h1>
+<p class="lt-groot">Je doet 3 korte opdrachten over werk.</p>
+<ol class="lt-uitleg"><li>Eerst probeer je het zelf.</li><li>Dan krijg je uitleg.</li><li>Dan probeer je het nog een keer.</li></ol>
+<p class="lt-groot">Fout is niet erg. Je leert juist van de uitleg.</p>
+<p class="lt-voorbeg"><b>Voor de begeleider:</b> lees de vragen voor als dat helpt (knop "Lees voor"). Leg de antwoorden niet uit tijdens de vragen. Een hint kan één keer per opdracht en telt mee.</p>
+<button type="button" class="lt-knop" onClick="{{lt.verder}}">Beginnen</button>
+</div>
+</sc-if>
+
+<sc-if value="{{lt.s.intro}}" hint-placeholder-val="{{ false }}">
+<div class="lt-kaart">
+<p class="lt-label">Opdracht {{lt.taakNr}} van 3</p>
+<h1 class="lt-h" id="lt-titel" tabindex="-1">{{lt.taakTitel}}</h1>
+<p class="lt-groot">{{lt.taakIntro}}</p>
+<p class="lt-sub">Eerst probeer je het zelf. Daarna krijg je uitleg.</p>
+<button type="button" class="lt-knop" onClick="{{lt.verder}}">Verder</button>
+</div>
+</sc-if>
+
+<sc-if value="{{lt.s.vraag}}" hint-placeholder-val="{{ false }}">
+<div class="lt-kaart">
+<p class="lt-label">{{lt.faseLabel}} · vraag {{lt.vraagNr}} van {{lt.vraagTot}}</p>
+<sc-if value="{{lt.vraag.img}}" hint-placeholder-val="{{ false }}"><img class="lt-img" src="{{lt.vraag.img}}" alt="{{lt.vraag.alt}}" width="200" height="200"></sc-if>
+<h1 class="lt-h lt-vraag" id="lt-titel" tabindex="-1">{{lt.vraag.vraag}}</h1>
+<div class="lt-opties" role="group" aria-label="Antwoorden"><sc-for list="{{lt.vraag.opties}}" as="o" hint-placeholder-count="3"><button type="button" class="lt-optie" aria-pressed="{{o.sel}}" onClick="{{o.kies}}"><span class="lt-letter" aria-hidden="true">{{o.letter}}</span>{{o.tekst}}</button></sc-for></div>
+<sc-if value="{{lt.hintZichtbaar}}" hint-placeholder-val="{{ false }}"><div class="lt-hint" role="note"><b>Hint:</b> {{lt.hint}}</div></sc-if>
+<div class="lt-acties">
+<button type="button" class="p-btn p-btn-ghost" onClick="{{lt.voorlees}}" disabled="{{lt.geenStem}}">Lees voor</button>
+<sc-if value="{{lt.hintMag}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost" onClick="{{lt.neemHint}}">Hint (1 keer)</button></sc-if>
+<button type="button" class="lt-knop" onClick="{{lt.verder}}" disabled="{{lt.nogNietGekozen}}">Volgende</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{lt.s.uitleg}}" hint-placeholder-val="{{ false }}">
+<div class="lt-kaart">
+<p class="lt-label">Uitleg · {{lt.taakTitel}}</p>
+<h1 class="lt-h" id="lt-titel" tabindex="-1">Zo werkt het</h1>
+<p class="lt-groot">{{lt.uitlegTekst}}</p>
+<sc-if value="{{lt.uitlegImgs.length}}" hint-placeholder-val="{{ false }}"><div class="lt-borden"><sc-for list="{{lt.uitlegImgs}}" as="u" hint-placeholder-count="4"><figure><img src="{{u.img}}" alt="" width="110" height="110"><figcaption>{{u.tekst}}</figcaption></figure></sc-for></div></sc-if>
+<sc-if value="{{lt.uitlegLijst.length}}" hint-placeholder-val="{{ false }}"><ul class="lt-lijst"><sc-for list="{{lt.uitlegLijst}}" as="u" hint-placeholder-count="4"><li><i style="{{u.stijl}}">{{u.nr}}</i><span>{{u.tekst}}</span></li></sc-for></ul></sc-if>
+<div class="lt-acties"><button type="button" class="p-btn p-btn-ghost" onClick="{{lt.voorlees}}" disabled="{{lt.geenStem}}">Lees voor</button><button type="button" class="lt-knop" onClick="{{lt.verder}}">Ik heb het gelezen</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{lt.s.klaar}}" hint-placeholder-val="{{ false }}">
+<div class="lt-kaart lt-breed">
+<p class="lt-label">Klaar</p>
+<h1 class="lt-h" id="lt-titel" tabindex="-1">Goed gedaan!</h1>
+<p class="lt-groot">{{lt.res.profA2}}</p>
+<div class="lt-beg">
+<p class="lt-label" style="margin:0 0 6px">Voor de begeleider</p>
+<p style="margin:0;font-weight:700;font-size:18px">{{lt.res.profLabel}}</p>
+<p class="mp-uitleg" style="margin:6px 0 12px">{{lt.res.advies}}</p>
+<ul class="lt-opdr"><sc-for list="{{lt.res.tasks}}" as="o" hint-placeholder-count="3"><li><span class="p-pill {{o.cls}}">{{o.label}}</span> <b>{{o.titel}}</b> <span>{{o.score}}</span></li></sc-for></ul>
+<p class="mp-uitleg" style="margin:12px 0 0">Momentopname in het Nederlands. Bij een laag taalniveau kan de uitkomst lager uitvallen. Vergelijk met wat je op de werkplek ziet.</p>
+<div class="p-field" style="margin-top:14px"><label for="lt-nab">Nabespreking <span class="mp-opt">(wat zagen jullie samen?)</span></label><textarea id="lt-nab" rows="3" value="{{lt.nabespreking}}" onChange="{{lt.opNab}}" maxlength="1500"></textarea></div>
+<fieldset class="mp-delen" style="margin-top:10px"><legend>Delen <span class="mp-opt">(alleen na afspraak met de deelnemer)</span></legend>
+<label class="mp-check"><input type="checkbox" checked="{{lt.wg}}" onChange="{{lt.opWg}}"> Werkgever mag de uitkomst zien</label>
+<label class="mp-check"><input type="checkbox" checked="{{lt.gm}}" onChange="{{lt.opGm}}"> Gemeente mag de uitkomst zien</label>
+</fieldset>
+<div class="lt-acties"><button type="button" class="lt-knop" onClick="{{lt.opslaan}}" disabled="{{busyAttr}}">Uitkomst opslaan</button></div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
 </sc-if>
 </div>
 </x-dc>
@@ -886,6 +1054,76 @@ const LEEG_AF = () => ({ id: null, titel: '', datum: vandaagISO(), van: '10:00',
 const pad = n => String(n).padStart(2, '0');
 const lokaalDatum = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const lokaalTijd = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+const bord = (t, w) => { let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">';
+if (t === 'gebod') s += '<circle cx="60" cy="60" r="56" fill="#1E5BB8"/>';
+if (t === 'verbod') s += '<circle cx="60" cy="60" r="51" fill="#FFFFFF" stroke="#C8102E" stroke-width="10"/>';
+if (t === 'let') s += '<path d="M60 8 114 108H6z" fill="#F2C200" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>';
+if (t === 'hulp') s += '<rect x="4" y="4" width="112" height="112" rx="8" fill="#138A4A"/>';
+const col = t === 'gebod' || t === 'hulp' ? '#FFFFFF' : '#111111'; const big = w === '+';
+s += '<text x="60" y="' + (big ? 84 : t === 'let' ? 90 : 66) + '" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="' + (big ? 72 : w.length > 7 ? 12 : w.length > 5 ? 14 : 17) + '" text-anchor="middle" fill="' + col + '">' + w + '</text>';
+if (t === 'verbod') s += '<path d="M24 24 96 96" stroke="#C8102E" stroke-width="10"/>';
+return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s + '</svg>'); };
+const LT = [
+{ id: 'borden', titel: 'Veiligheidsborden', intro: 'Op het werk hangen veel borden. Wat betekenen ze?',
+uitleg: 'Aan de vorm en de kleur zie je wat een bord betekent. Het woord of plaatje op het bord zegt waar het over gaat.',
+uitlegImgs: [[bord('gebod', 'MOET'), 'Blauw en rond: dit moet je doen'], [bord('verbod', 'NIET'), 'Rood met een streep: dit mag niet'], [bord('let', 'LET OP'), 'Gele driehoek: let op, gevaar'], [bord('hulp', '+'), 'Groen vierkant: hulp of uitgang']],
+hint: 'Kijk naar de kleur. Blauw = moet. Rood met streep = mag niet. Geel = let op. Groen = hulp.',
+voor: [{ img: bord('gebod', 'HELM'), alt: 'Blauw rond bord met het woord helm', vraag: 'Wat betekent dit bord?', opties: ['Je moet een helm dragen', 'Helmen zijn hier verboden', 'Hier kun je een helm lenen'], goed: 0 },
+{ img: bord('verbod', 'ROKEN'), alt: 'Wit rond bord met rode rand, rode streep en het woord roken', vraag: 'Wat betekent dit bord?', opties: ['Hier is een rookplek', 'Roken mag hier niet', 'Je moet hier roken'], goed: 1 },
+{ img: bord('let', 'HEFTRUCK'), alt: 'Gele driehoek met het woord heftruck', vraag: 'Wat betekent dit bord?', opties: ['Let op: hier rijden heftrucks', 'Je moet een heftruck rijden', 'Hier staan heftrucks te koop'], goed: 0 }],
+na: [{ img: bord('gebod', 'SCHOENEN'), alt: 'Blauw rond bord met het woord schoenen', vraag: 'Wat betekent dit bord?', opties: ['Schoenen uit', 'Je moet veiligheidsschoenen dragen', 'Hier staan schoenen'], goed: 1 },
+{ img: bord('verbod', 'BELLEN'), alt: 'Wit rond bord met rode rand, rode streep en het woord bellen', vraag: 'Wat betekent dit bord?', opties: ['Bellen mag hier niet', 'Hier moet je bellen', 'Hier is een telefoon'], goed: 0 },
+{ img: bord('hulp', '+'), alt: 'Groen vierkant bord met een wit plusteken', vraag: 'Wat betekent dit bord?', opties: ['Hier mag je niet komen', 'Hier is eerste hulp', 'Let op: gevaar'], goed: 1 }],
+toep: [{ img: bord('let', 'STROOM'), alt: 'Gele driehoek met het woord stroom', vraag: 'Je ziet dit bord op een kast. Wat doe je?', opties: ['Ik let goed op: er is gevaar van elektriciteit', 'Ik zet de stroom uit', 'Ik mag de kast nooit zien'], goed: 0 },
+{ img: bord('gebod', 'BRIL'), alt: 'Blauw rond bord met het woord bril', vraag: 'Dit bord hangt bij de deur van de werkplaats. Je gaat naar binnen. Wat doe je?', opties: ['Ik zet een veiligheidsbril op', 'Ik zet mijn bril af', 'Niets, het is alleen informatie'], goed: 0 }] },
+{ id: 'volgorde', titel: 'Een werkkaart volgen', intro: 'Je gaat een vloer dweilen. Wat doe je, en in welke volgorde?',
+uitleg: 'Dit is de werkkaart voor dweilen. Lees hem goed. Daarna krijg je vragen.',
+uitlegLijst: [['1', 'Zet het bord "Pas op: natte vloer" neer.'], ['2', 'Vul de emmer: eerst water, dan het middel. 1 dop op 5 liter water.'], ['3', 'Dweil van achter naar voren: je werkt naar de deur toe.'], ['4', 'Gooi de emmer leeg en spoel de mop uit.'], ['5', 'Haal het bord pas weg als de vloer droog is.']],
+hint: 'Denk aan de werkkaart: eerst water, dan middel. Je werkt naar de deur toe. 1 dop op 5 liter.',
+voor: [{ vraag: 'Wat doe je als eerste?', opties: ['Het bord "Pas op: natte vloer" neerzetten', 'Meteen beginnen met dweilen', 'De emmer leeggooien'], goed: 0 },
+{ vraag: 'Je maakt schoonmaakwater. Wat doe je?', opties: ['Eerst het middel, dan het water', 'Eerst het water, dan het middel', 'Dat maakt niet uit'], goed: 1 },
+{ vraag: 'Waar begin je met dweilen?', opties: ['Bij de deur', 'In het midden', 'Achter in de ruimte, ver van de deur'], goed: 2 }],
+na: [{ vraag: 'Wat doe je bij stap 2?', opties: ['Eerst water, dan het middel', 'Eerst het middel, dan water', 'Alleen water'], goed: 0 },
+{ vraag: 'Hoeveel doppen middel doe je in 10 liter water?', opties: ['1 dop', '2 doppen', '5 doppen'], goed: 1 },
+{ vraag: 'Wanneer haal je het bord weg?', opties: ['Meteen na het dweilen', 'Als de vloer droog is', 'De volgende dag'], goed: 1 }],
+toep: [{ vraag: 'Je moet een trap dweilen. Waar begin je?', opties: ['Boven, en dan naar beneden', 'Beneden, en dan naar boven', 'In het midden'], goed: 0 },
+{ vraag: 'Een collega doet eerst het middel in de emmer. Wat zeg je?', opties: ['"Eerst water, dan het middel."', 'Niets', '"Doe er meer middel in."'], goed: 0 }] },
+{ id: 'kleur', titel: 'Kleuren in de schoonmaak', intro: 'In de schoonmaak gebruik je doeken in verschillende kleuren. Welke kleur gebruik je waar?',
+uitleg: 'Op veel werkplekken heeft elke kleur een eigen plek. Zo neem je geen bacteriën mee van de wc naar de keuken.',
+uitlegLijst: [['#C8102E', 'Rood: wc en urinoir.'], ['#E0B000', 'Geel: wastafel, douche en tegels in het sanitair.'], ['#1E5BB8', 'Blauw: kantoor, tafels, deuren en meubels.'], ['#138A4A', 'Groen: keuken en alles waar eten is.']],
+hint: 'Rood = wc. Geel = de rest van het sanitair. Blauw = kantoor en meubels. Groen = keuken en eten.',
+voor: [{ vraag: 'Welke kleur doek gebruik je voor de wc?', opties: ['Rood', 'Groen', 'Blauw'], goed: 0 },
+{ vraag: 'Welke kleur doek gebruik je in de keuken?', opties: ['Rood', 'Groen', 'Geel'], goed: 1 },
+{ vraag: 'Welke kleur doek gebruik je voor een bureau?', opties: ['Blauw', 'Rood', 'Geel'], goed: 0 }],
+na: [{ vraag: 'Je maakt een douche schoon. Welke kleur?', opties: ['Rood', 'Geel', 'Groen'], goed: 1 },
+{ vraag: 'Je maakt een deurklink op de gang schoon. Welke kleur?', opties: ['Groen', 'Rood', 'Blauw'], goed: 2 },
+{ vraag: 'Je maakt de koelkast in de kantine schoon. Welke kleur?', opties: ['Groen', 'Blauw', 'Geel'], goed: 0 }],
+toep: [{ vraag: 'Je hebt de wc schoongemaakt met de rode doek. Nu doe je de wastafel ernaast. Wat doe je?', opties: ['Ik pak een gele doek', 'Ik gebruik de rode doek verder', 'Ik pak een groene doek'], goed: 0 },
+{ vraag: 'In de pantry staat een aanrecht met een koffiemachine. Welke kleur?', opties: ['Groen', 'Blauw', 'Rood'], goed: 0 }] }];
+const LT_STAP = []; LT.forEach((o, t) => ['voor', 'uitleg', 'na', 'toep'].forEach(f => LT_STAP.push({ t, f })));
+const LT_PROF = {
+snel: ['Leert nieuwe taken snel na een korte uitleg', 'Geef een korte uitleg en laat het meteen zelf doen. Controleer na een paar keer.', .75, 'Jij leert snel van uitleg.'],
+herhaling: ['Leert nieuwe taken goed met uitleg, een voorbeeld en herhaling', 'Leg uit, doe het één keer voor en laat het een paar keer oefenen. Gebruik een werkkaart met plaatjes.', 1, 'Jij leert goed met uitleg, een voorbeeld en oefenen.'],
+stapjes: ['Leert nieuwe taken het best in kleine stappen, met voordoen en veel oefenen', 'Doe het voor, één stap tegelijk, en laat het direct nadoen. Herhaal vaak, op de werkplek zelf en met plaatjes.', 1.4, 'Jij leert het best als iemand het voordoet, stap voor stap.'] };
+const ltRes = (lt) => { let tot = 0; const tasks = LT.map(o => { const c = (f) => o[f].filter((q, i) => (lt.ans || {})[o.id + '.' + f + i] === q.goed).length; const v = c('voor'), n = c('na'), t = c('toep'), h = !!(lt.hints || {})[o.id];
+tot += n + t * 1.5 - (h ? .5 : 0);
+const [label, cls] = v >= 2 && n === 3 ? ['Kende dit grotendeels al', 'p-info'] : n === 3 && t === 2 && !h ? ['Leerde dit snel na uitleg en paste het toe', 'p-ok'] : n >= 2 && t >= 1 ? [h ? 'Leerde dit na uitleg, met een hint' : 'Leerde dit na uitleg; toepassen lukte deels', 'p-info'] : ['Heeft voordoen en herhaling nodig', 'p-warn'];
+return { titel: o.titel, score: 'Eerst ' + v + '/3 · na uitleg ' + n + '/3 · toepassen ' + t + '/2' + (h ? ' · hint gebruikt' : ''), label, cls }; });
+const pct = Math.max(0, tot) / (LT.length * 6); const prof = pct >= .8 ? 'snel' : pct >= .5 ? 'herhaling' : 'stapjes';
+return { tasks, prof, pct: Math.round(pct * 100), profLabel: LT_PROF[prof][0], advies: LT_PROF[prof][1], profA2: LT_PROF[prof][3] }; };
+
+const OPDR = [{ id: 'gemeente', naam: 'Gemeente' }, { id: 'werkgever', naam: 'Werkgever' }, { id: 'zelf', naam: 'Eigen aanmelding' }, { id: 'anders', naam: 'Anders' }];
+const SITUATIES = [{ id: 'werkt', naam: 'Werkt al' }, { id: 'zoekt werk', naam: 'Zoekt werk' }, { id: 'werkervaringsplek', naam: 'Werkervaringsplek of proefplaatsing' }, { id: 'nog niet beschikbaar', naam: 'Nog niet beschikbaar voor werk' }];
+const NIVEAUS = [{ id: 'onder A1', naam: 'Nog geen A1' }, { id: 'A1', naam: 'A1' }, { id: 'A2', naam: 'A2' }, { id: 'B1', naam: 'B1' }, { id: 'B2+', naam: 'B2 of hoger' }];
+const DIGITAAL = ['Zelfstandig (telefoon, e-mail, apps)', 'Met hulp', 'Nog niet'];
+const LEEG_INTAKE = { telefoon: '', email: '', opdrachtgever: '', situatie: '', taal: '', opleiding: '', werkervaring: '', interesses: '', beschikbaarheid: '', vervoer: '', digitaal: '', ondersteuning: '' };
+const LT_FASE = { voor: 'Zelf proberen', na: 'Nog een keer', toep: 'Toepassen' };
+const LT_STAPPEN = (() => { const r = [{ soort: 'start' }]; LT.forEach((o, t) => { r.push({ soort: 'intro', t });
+  o.voor.forEach((q, i) => r.push({ soort: 'vraag', t, f: 'voor', i })); r.push({ soort: 'uitleg', t });
+  o.na.forEach((q, i) => r.push({ soort: 'vraag', t, f: 'na', i })); o.toep.forEach((q, i) => r.push({ soort: 'vraag', t, f: 'toep', i })); }); r.push({ soort: 'klaar' }); return r; })();
+const husselen = n => { const a = [...Array(n).keys()]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const nlStem = () => { try { return (window.speechSynthesis && window.speechSynthesis.getVoices().find(v => /^nl/i.test(v.lang))) || null; } catch (e) { return null; } };
+const voorlezen = tekst => { try { const st = nlStem(); if (!st) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(tekst); u.voice = st; u.lang = st.lang; u.rate = 0.9; window.speechSynthesis.speak(u); } catch (e) {} };
 const lesTekst = n => n === 1 ? '1 les' : n + ' lessen';
 const MOD_STATUS = { nog_starten: 'Nog starten', bezig: 'Bezig', afgerond: 'Afgerond', gestopt: 'Gestopt' };
 const ICON = {
@@ -920,12 +1158,12 @@ const KORTFMT = new Intl.DateTimeFormat('nl-NL', { weekday: 'short', day: 'numer
 const TIJDFMT = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit' });
 const DATUMFMT = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 function groet() { const h = new Date().getHours(); return h < 12 ? 'Goedemorgen' : h < 18 ? 'Goedemiddag' : 'Goedenavond'; }
-const LEEG = { naam: '', status: 'intake', fase: '', focus: '', werk: '', start: '' };
-const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten: [], dm: [], doelen: [], evals: [], afspraken: [] };
+const LEEG = { naam: '', status: 'intake', fase: 'Kennismaken', focus: '', werk: '', start: '', telefoon: '', email: '', opdrachtgever: '' };
+const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten: [], dm: [], doelen: [], evals: [], afspraken: [], leertesten: [] };
 function vanDeelnemer(d) { return { naam: d.naam || '', status: d.status || 'intake', fase: d.fase || '', focus: d.focus || '', werk: d.functie_werkplek || '', start: d.startdatum || '' }; }
 
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null }; this._stil = 0; }
+constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null }; this._stil = 0; }
 componentDidMount() { this.start(); }
 uit(melding) {
   clearTimeout(this._stil);
@@ -994,24 +1232,27 @@ async laadCatalogus() {
 async laadDeelnemer(id) {
   const sb = client(); const me = this.state.me;
   const isBeh = me.rol === 'beheerder';
-  const [d, orgs, tw, dm, dl, ev, af] = await Promise.all([
+  const [d, orgs, tw, dm, dl, ev, af, ik, lts] = await Promise.all([
     sb.from('deelnemers').select('id, naam, status, fase, focus, functie_werkplek, startdatum, werkgever_org_id, gemeente_org_id').eq('id', id).maybeSingle(),
     sb.from('organisaties').select('id, naam, soort, plaats').in('soort', ['werkgever', 'gemeente']).order('naam'),
     sb.from('toewijzingen').select('profiel_id, rol, hoofd, created_at').eq('deelnemer_id', id).eq('rol', 'begeleider').order('created_at'),
     sb.from('deelnemer_modules').select('module_id, status, oefenniveau').eq('deelnemer_id', id).order('created_at'),
     sb.from('doelen').select('id, titel, toelichting, status, gedeeld_werkgever, gedeeld_gemeente, created_at').eq('deelnemer_id', id).order('created_at'),
     sb.from('evaluaties').select('id, datum, soort, tekst, gedeeld_werkgever, gedeeld_gemeente, auteur_id, created_at').eq('deelnemer_id', id).order('datum', { ascending: false }),
-    sb.from('afspraken').select('id, titel, start, einde, locatie, online, status, toelichting, wijziging_verzoek, gedeeld_werkgever').eq('deelnemer_id', id).order('start')
+    sb.from('afspraken').select('id, titel, start, einde, locatie, online, status, toelichting, wijziging_verzoek, gedeeld_werkgever').eq('deelnemer_id', id).order('start'),
+    sb.rpc('deelnemer_intake', { p_deelnemer: id }),
+    sb.from('leertesten').select('id, afgenomen_op, afgenomen_door, uitkomst, profiel, score, nabespreking').eq('deelnemer_id', id).order('afgenomen_op', { ascending: false })
   ]);
-  const err = d.error || orgs.error || tw.error || dm.error || dl.error || ev.error || af.error;
+  const err = d.error || orgs.error || tw.error || dm.error || dl.error || ev.error || af.error || ik.error || lts.error;
   if (err || !d.data) { this.setState({ melding: { soort: 'fout', tekst: err ? foutTekst(err) : 'Deze deelnemer is niet (meer) zichtbaar voor jou.' }, view: 'lijst' }); return; }
-  const ids = [...new Set((tw.data || []).map(t => t.profiel_id).concat((ev.data || []).map(e => e.auteur_id).filter(Boolean)))];
+  const ids = [...new Set((tw.data || []).map(t => t.profiel_id).concat((ev.data || []).map(e => e.auteur_id).filter(Boolean)).concat((lts.data || []).map(e => e.afgenomen_door).filter(Boolean)))];
   const namen = {};
   if (ids.length) { const p = await sb.from('profielen').select('id, naam').in('id', ids); (p.data || []).forEach(x => { namen[x.id] = x.naam; }); }
   let kandidaten = [];
   if (isBeh) { const k = await sb.rpc('begeleiders_lijst'); kandidaten = (k.data || []); kandidaten.forEach(x => { namen[x.id] = namen[x.id] || x.naam; }); }
   await this.laadCatalogus();
-  this.setState({ dt: { laden: false, d: d.data, orgs: orgs.data || [], tw: tw.data || [], namen, kandidaten, dm: dm.data || [], doelen: dl.data || [], evals: ev.data || [], afspraken: af.data || [] },
+  this.setState({ dt: { laden: false, d: d.data, orgs: orgs.data || [], tw: tw.data || [], namen, kandidaten, dm: dm.data || [], doelen: dl.data || [], evals: ev.data || [], afspraken: af.data || [], leertesten: lts.data || [] },
+    fi: (() => { const r = (ik.data || [])[0] || {}; const o = {}; Object.keys(LEEG_INTAKE).forEach(k => { o[k] = r[k] || ''; }); return o; })(),
     fg: vanDeelnemer(d.data), fk: { wg: d.data.werkgever_org_id || '', gm: d.data.gemeente_org_id || '' } });
 }
 open(id, tabNaam) {
@@ -1096,8 +1337,8 @@ const nav = begeleidend ? [['dash', 'Overzicht', ICON.dash], ['lijst', 'Deelneme
 const isBeheerder = me.rol === 'beheerder';
 const dt = st.dt || LEEG_DT, dd = dt.d;
 const dtv = dd ? (() => { const r = rij(dd); return { naam: dd.naam, statusNaam: r.statusNaam, cls: r.cls, sub: r.sub, laden: dt.laden }; })() : { naam: 'Deelnemer', statusNaam: '', cls: 'p-mute', sub: '', laden: true };
-const tabs = [['traject', 'Traject'], ['agenda', 'Agenda'], ['trainingen', 'Trainingen'], ['koppelingen', 'Koppelingen'], ['gegevens', 'Gegevens']].map(([id, label]) => ({ label, sel: st.tab === id ? 'true' : 'false', go: () => this.setState({ tab: id, melding: null, fd: null, fe: null, fa: null }) }));
-const tab = { traject: !dt.laden && st.tab === 'traject', agenda: !dt.laden && st.tab === 'agenda', gegevens: !dt.laden && st.tab === 'gegevens', koppelingen: !dt.laden && st.tab === 'koppelingen', trainingen: !dt.laden && st.tab === 'trainingen' };
+const tabs = [['traject', 'Traject'], ['agenda', 'Agenda'], ['intake', 'Intake'], ['trainingen', 'Trainingen'], ['koppelingen', 'Koppelingen'], ['gegevens', 'Gegevens']].map(([id, label]) => ({ label, sel: st.tab === id ? 'true' : 'false', go: () => this.setState({ tab: id, melding: null, fd: null, fe: null, fa: null }) }));
+const tab = { intake: !dt.laden && st.tab === 'intake', traject: !dt.laden && st.tab === 'traject', agenda: !dt.laden && st.tab === 'agenda', gegevens: !dt.laden && st.tab === 'gegevens', koppelingen: !dt.laden && st.tab === 'koppelingen', trainingen: !dt.laden && st.tab === 'trainingen' };
 const orgLabel = o => o.plaats ? o.naam + ' (' + o.plaats + ')' : o.naam;
 const orgs = { werkgevers: dt.orgs.filter(o => o.soort === 'werkgever').map(o => ({ id: o.id, label: orgLabel(o) })), gemeenten: dt.orgs.filter(o => o.soort === 'gemeente').map(o => ({ id: o.id, label: orgLabel(o) })) };
 const gekoppeld = dt.tw.map(t => t.profiel_id);
@@ -1232,6 +1473,48 @@ const ag = { isMaand: st.agModus === 'maand', isLijst: st.agModus === 'lijst', m
     this.agDoe(() => client().from('afspraken').insert({ deelnemer_id: f.deelnemer, titel: f.titel.trim(), start: start.toISOString(), einde: einde ? einde.toISOString() : null, online: !!f.online, locatie: f.online ? null : (f.locatie.trim() || null), status: 'gepland' }), 'Afspraak opgeslagen.').then(ok => { if (ok) this.setState({ fn: null }); }); },
   meldingen, geenMeldingen: !meldingen.length, tel: { week: telWeek, vandaag: telVandaag, open: meldingen.filter(m => m.prio === 0 || m.prio === 3).length + voorbij.length },
   lijstDagen, lijstGeen: !lijstDagen.length, komendP: st.agEerder ? 'false' : 'true', eerderP: st.agEerder ? 'true' : 'false', toonKomend: () => this.setState({ agEerder: false }), toonEerder: () => this.setState({ agEerder: true }) };
+/* ---- Intake ---- */
+const fi = st.fi || LEEG_INTAKE;
+const LT_PROF_NAAM = k => (LT_PROF[k] || ['Onbekend', ''])[0];
+const ltItems = dt.leertesten.map(x => ({ datum: x.afgenomen_op ? DATUMFMT.format(new Date(x.afgenomen_op)) : 'vandaag', door: x.afgenomen_door ? (x.afgenomen_door === me.id ? 'jou' : (dt.namen[x.afgenomen_door] || 'begeleider')) : 'onbekend',
+  profiel: LT_PROF_NAAM(x.profiel), advies: (LT_PROF[x.profiel] || [])[1] || '', nabespreking: x.nabespreking || '',
+  taken: ((x.uitkomst && x.uitkomst.tasks) || []).map(o => ({ titel: o.titel, label: o.label, cls: o.cls, score: o.score })), wegLabel: 'Verwijder leerbaarheidstest van ' + String(x.afgenomen_op || '').slice(0, 10),
+  weg: () => { if (!window.confirm('Deze uitkomst van de leerbaarheidstest verwijderen?')) return; this.doe(() => client().from('leertesten').delete().eq('id', x.id), 'Uitkomst verwijderd.'); } }));
+/* ---- Leerbaarheidstest (samen afnemen) ---- */
+const L = st.lt;
+const stap = L ? LT_STAPPEN[L.stap] : null;
+const taak = stap && stap.t != null ? LT[stap.t] : null;
+const sleutel = stap && stap.soort === 'vraag' ? taak.id + '.' + stap.f + stap.i : null;
+const vraagObj = sleutel ? taak[stap.f][stap.i] : null;
+const ltZet = patch => this.setState({ lt: Object.assign({}, this.state.lt, patch) });
+const focusTitel = () => setTimeout(() => { const h = document.getElementById('lt-titel'); if (h) h.focus({ preventScroll: true }); }, 60);
+let vraagV = null;
+if (vraagObj) { const volg = L.volgorde[sleutel] || vraagObj.opties.map((_, i) => i);
+  vraagV = { vraag: vraagObj.vraag, img: vraagObj.img || '', alt: vraagObj.alt || '', opties: volg.map((orig, pos) => ({ letter: 'ABC'[pos], tekst: vraagObj.opties[orig], sel: L.ans[sleutel] === orig ? 'true' : 'false', kies: () => ltZet({ ans: Object.assign({}, this.state.lt.ans, { [sleutel]: orig }) }) })) }; }
+const ltRes2 = L && stap && stap.soort === 'klaar' ? ltRes({ ans: L.ans, hints: L.hints }) : null;
+const vraagIdx = L ? LT_STAPPEN.slice(0, L.stap + 1).filter(x => x.soort === 'vraag' && x.t === (stap && stap.t)).length : 0;
+const ltV = L ? {
+  open: true, pct: Math.round(L.stap / (LT_STAPPEN.length - 1) * 100), voornaam: (dd && dd.naam || '').split(/\s+/)[0],
+  s: { start: stap.soort === 'start', intro: stap.soort === 'intro', vraag: stap.soort === 'vraag', uitleg: stap.soort === 'uitleg', klaar: stap.soort === 'klaar' },
+  taakNr: stap.t != null ? stap.t + 1 : '', taakTitel: taak ? taak.titel : '', taakIntro: taak ? taak.intro : '',
+  faseLabel: stap.f ? taak.titel + ' · ' + LT_FASE[stap.f] : '', vraagNr: vraagIdx, vraagTot: taak ? taak.voor.length + taak.na.length + taak.toep.length : 0,
+  vraag: vraagV || { vraag: '', img: '', alt: '', opties: [] }, nogNietGekozen: vraagObj && L.ans[sleutel] == null ? 'disabled' : undefined,
+  hint: taak ? taak.hint : '', hintMag: !!(stap.f && stap.f !== 'voor' && !L.hints[taak.id]), hintZichtbaar: !!(stap.f && stap.f !== 'voor' && L.hints[taak.id]),
+  neemHint: () => ltZet({ hints: Object.assign({}, this.state.lt.hints, { [taak.id]: true }) }),
+  uitlegTekst: taak ? taak.uitleg : '', uitlegImgs: taak && taak.uitlegImgs ? taak.uitlegImgs.map(([img, tekst]) => ({ img, tekst })) : [],
+  uitlegLijst: taak && taak.uitlegLijst ? taak.uitlegLijst.map(([nr, tekst]) => /^#/.test(nr) ? { nr: '', tekst, stijl: 'background:' + nr } : { nr, tekst, stijl: '' }) : [],
+  geenStem: nlStem() ? undefined : 'disabled',
+  voorlees: () => { if (stap.soort === 'vraag') voorlezen(vraagObj.vraag + ' ' + (L.volgorde[sleutel] || []).map((o, p) => 'ABC'[p] + ': ' + vraagObj.opties[o]).join('. ')); else if (stap.soort === 'uitleg') voorlezen(taak.uitleg + ' ' + (taak.uitlegImgs || []).map(x => x[1]).join('. ') + ' ' + (taak.uitlegLijst || []).map(x => x[1]).join(' ')); },
+  verder: () => { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (stap.soort === 'vraag' && L.ans[sleutel] == null) return; ltZet({ stap: Math.min(L.stap + 1, LT_STAPPEN.length - 1) }); focusTitel(); },
+  stop: () => { if (stap.soort !== 'start' && !window.confirm('Stoppen met de test? De antwoorden worden niet bewaard.')) return; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} this.setState({ lt: null }); },
+  res: ltRes2 || { profA2: '', profLabel: '', advies: '', tasks: [] },
+  nabespreking: L.nab, opNab: e => ltZet({ nab: e.target.value }), wg: L.wg, gm: L.gm, opWg: e => ltZet({ wg: e.target.checked }), opGm: e => ltZet({ gm: e.target.checked }),
+  opslaan: () => { const r = ltRes({ ans: L.ans, hints: L.hints });
+    this.doe(() => client().from('leertesten').insert({ deelnemer_id: sel, samen: true, versie: 'v1-2026-12', antwoorden: { ans: L.ans, hints: L.hints }, uitkomst: { tasks: r.tasks, pct: r.pct }, profiel: r.prof, score: r.pct, nabespreking: (L.nab || '').trim() || null, gedeeld_werkgever: !!L.wg, gedeeld_gemeente: !!L.gm }), 'Uitkomst van de leerbaarheidstest opgeslagen.').then(ok => { if (ok) this.setState({ lt: null, tab: 'intake' }); }); }
+} : { open: false };
+const lt = Object.assign({}, ltV, { items: ltItems, geen: !ltItems.length,
+  start: () => { const volgorde = {}; LT.forEach(o => ['voor', 'na', 'toep'].forEach(f => o[f].forEach((q, i) => { volgorde[o.id + '.' + f + i] = husselen(q.opties.length); })));
+    this.setState({ lt: { stap: 0, ans: {}, hints: {}, volgorde, nab: '', wg: false, gm: false }, melding: null }); try { window.speechSynthesis && window.speechSynthesis.getVoices(); } catch (e) {} focusTitel(); } });
 return {
   s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
   vandaag: DAGFMT.format(new Date()), groet: groet(),
@@ -1239,10 +1522,15 @@ return {
   afspr: { geen: !afsprItems.length, items: afsprItems }, tel,
   lijst: { top: alle.slice(0, 5), meer: alle.length > 5, n: alle.length, geen: !alle.length, gefilterd, geenGevonden: !gefilterd.length, leegTekst: z ? 'Geen deelnemer gevonden met deze naam.' : 'Je hebt nog geen deelnemers.' },
   zoek: st.zoek, opZoek: e => this.setState({ zoek: e.target.value }),
-  f: st.f, op: { naam: veld('naam'), status: veld('status'), fase: veld('fase'), focus: veld('focus'), werk: veld('werk'), start: veld('start') },
+  f: st.f, op: { naam: veld('naam'), status: veld('status'), fase: veld('fase'), focus: veld('focus'), werk: veld('werk'), start: veld('start'), telefoon: veld('telefoon'), email: veld('email'), opdrachtgever: veld('opdrachtgever') },
   busyAttr: st.busy ? 'disabled' : undefined, busyAria: st.busy ? 'true' : undefined, opslaanLabel: st.busy ? 'Bezig met opslaan…' : 'Deelnemer opslaan',
   naarNieuw: () => this.naar('nieuw'), naarLijst: () => this.naar('lijst'),
   isBeheerder, dt: dtv, tabs, tab, orgs,
+  fi, opi: velden('fi', Object.keys(LEEG_INTAKE)), OPDR, SITUATIES, NIVEAUS, DIGITAAL, lt, FASENLIJST: FASEN.map(f => f[0]),
+  opslaanIntake: (e) => { if (e && e.preventDefault) e.preventDefault(); const f = this.state.fi;
+    if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) { this.setState({ melding: { soort: 'fout', tekst: 'Het e-mailadres klopt niet. Kijk het nog even na.' } }); return; }
+    const rij = {}; Object.keys(LEEG_INTAKE).forEach(k => { const v = (f[k] || '').trim(); rij[k] = v ? (k === 'email' ? v.toLowerCase() : v) : null; });
+    this.doe(() => client().from('deelnemers').update(rij).eq('id', sel), 'Intake opgeslagen.'); },
   fasen, doel, fd, opd: velden('fd', ['titel', 'toelichting', 'status', 'wg', 'gm']), ev, fe, ope: velden('fe', ['datum', 'soort', 'tekst', 'wg', 'gm']), evSoorten: EV_SOORTEN,
   fn, opn: velden('fn', ['deelnemer', 'titel', 'van', 'tot', 'online', 'locatie']),
   afs, fa, opa: velden('fa', ['titel', 'datum', 'van', 'tot', 'online', 'locatie', 'status', 'toelichting', 'wg']), afSoorten: AF_SOORTEN, ag,
@@ -1270,8 +1558,9 @@ return {
     if (this.state.busy) return;
     const f = this.state.f;
     if (!f.naam.trim()) { this.setState({ melding: { soort: 'fout', tekst: 'Vul de naam van de deelnemer in.' } }); const el = document.getElementById('mp-naam'); if (el) el.focus(); return; }
+    if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) { this.setState({ melding: { soort: 'fout', tekst: 'Het e-mailadres klopt niet. Kijk het nog even na.' } }); return; }
     this.setState({ busy: true, melding: null });
-    const { error } = await client().rpc('nieuwe_deelnemer', { p_naam: f.naam, p_status: f.status || 'intake', p_fase: f.fase || null, p_focus: f.focus || null, p_functie_werkplek: f.werk || null, p_startdatum: f.start || null });
+    const { error } = await client().rpc('nieuwe_deelnemer', { p_naam: f.naam, p_status: f.status || 'intake', p_fase: f.fase || null, p_focus: f.focus || null, p_functie_werkplek: f.werk || null, p_startdatum: f.start || null, p_telefoon: f.telefoon || null, p_email: f.email || null, p_opdrachtgever: f.opdrachtgever || null });
     if (error) { this.setState({ busy: false, melding: { soort: 'fout', tekst: foutTekst(error) } }); return; }
     await this.laad();
     this.naar('lijst');
