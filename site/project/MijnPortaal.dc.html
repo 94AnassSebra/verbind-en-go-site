@@ -374,13 +374,40 @@ input,select,textarea,button{font:inherit}
 .mp-tellers strong{font:800 34px/1 'Outfit',system-ui,sans-serif;letter-spacing:-0.03em;color:#FFFFFF}
 .mp-tellers span{font-size:13px;color:#D6EAE5}
 .mp-kop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.mp-form{display:flex;flex-direction:column;gap:16px;max-width:620px}
+.mp-form{display:flex;flex-direction:column;gap:16px;max-width:820px}
 .mp-let{padding:12px 16px;border-radius:14px;background:#FBE3CC;color:#5C2A0E;line-height:1.5}
 .mp-opt{font-weight:400;color:#4F6260}
 .mp-drow{justify-content:space-between}
 .p-main:focus{outline:none}
 #mp-titel:focus{outline:none}
 .mp-terug{font-size:15px}
+.mp-fasen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.mp-fasen button{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:16px;border:1.5px solid #EAE2D6;background:#FFFFFF;color:#1B2A2A;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.mp-fasen button:hover{border-color:#1F5D5A}
+.mp-fasen .klaar button{background:#F2F8F6;border-color:#CFE3DD}
+.mp-fasen .nu button{background:#1F5D5A;border-color:#1F5D5A;color:#FFFFFF}
+.mp-fnr{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#F4EFE7;color:#1F5D5A}
+.mp-fasen .klaar .mp-fnr{background:#1F7A4D;color:#FFFFFF}
+.mp-fasen .nu .mp-fnr{background:#F0862B;color:#FFFFFF}
+.mp-fnaam{font-weight:700;line-height:1.25}
+.mp-fuitleg{font-size:13px;line-height:1.4;color:#4F6260}
+.mp-fasen .nu .mp-fuitleg{color:#D6EAE5}
+.mp-sub{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:16px;background:#FAF7F2;border:1px solid #EAE2D6}
+.mp-subtitel{margin:0;font-weight:700;color:#1F5D5A}
+.mp-delen{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.mp-delen legend{font-weight:600;padding:0;margin-bottom:4px}
+.mp-item{flex-wrap:wrap;gap:10px 14px;align-items:flex-start;justify-content:space-between}
+.mp-itemtekst{flex:1 1 320px;min-width:0}
+.mp-labels{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.mp-labels:empty{display:none}
+.mp-meta{margin:0;font-size:13.5px;font-weight:600;color:#1F5D5A}
+.mp-tekst{margin:6px 0 0;line-height:1.55;white-space:pre-wrap}
+.mp-verzoek{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#FBE3CC;color:#5C2A0E;line-height:1.5;font-size:14.5px}
+.mp-dag{margin-top:18px}
+.mp-dagkop{margin:0 0 8px;font:700 15px/1.3 'Figtree',system-ui,sans-serif;color:#1F5D5A}
+.mp-dagkop::first-letter{text-transform:uppercase}
+.p-field textarea{resize:vertical;min-height:90px;line-height:1.5}
+
 .mp-subkop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 18px;color:#4F6260}
 .mp-uitleg{margin:0;font-size:14.5px;line-height:1.55;color:#4F6260}
 .mp-rij{display:flex;flex-wrap:wrap;gap:12px}
@@ -447,7 +474,7 @@ input,select,textarea,button{font:inherit}
 <section class="p-card" aria-labelledby="mp-afspr">
 <h2 class="p-label" id="mp-afspr" style="margin:0 0 12px">Komende afspraken (14 dagen)</h2>
 <sc-if value="{{afspr.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Geen afspraken in de komende twee weken.</div></sc-if>
-<ul class="p-list"><sc-for list="{{afspr.items}}" as="a" hint-placeholder-count="2"><li class="p-row"><div><p style="margin:0;font-weight:600">{{a.wanneer}} · {{a.titel}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{a.deelnemer}} · {{a.waar}}</p></div><span class="p-pill {{a.cls}}">{{a.statusNaam}}</span></li></sc-for></ul>
+<ul class="p-list"><sc-for list="{{afspr.items}}" as="a" hint-placeholder-count="2"><li class="p-row"><div><p style="margin:0;font-weight:600">{{a.wanneer}} · {{a.titel}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260"><button type="button" class="p-linkbtn" onClick="{{a.open}}">{{a.deelnemer}}</button> · {{a.waar}}</p></div><span class="p-pill {{a.cls}}">{{a.statusNaam}}</span></li></sc-for></ul>
 </section>
 <section class="p-card p-dark" aria-labelledby="mp-tel">
 <h2 class="p-label" id="mp-tel" style="margin:0 0 12px">Mijn deelnemers</h2>
@@ -507,6 +534,96 @@ input,select,textarea,button{font:inherit}
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.sel}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
 </div>
 <sc-if value="{{dt.laden}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Even geduld…</div></sc-if>
+
+<sc-if value="{{tab.traject}}" hint-placeholder-val="{{ true }}">
+<section class="p-card mp-form" aria-labelledby="tj-fase">
+<h2 class="p-h2" id="tj-fase">Waar staat de deelnemer in het traject?</h2>
+<ol class="mp-fasen"><sc-for list="{{fasen}}" as="f" hint-placeholder-count="5"><li class="{{f.cls}}"><button type="button" onClick="{{f.kies}}" aria-pressed="{{f.sel}}" disabled="{{busyAttr}}"><span class="mp-fnr" aria-hidden="true">{{f.nr}}</span><span class="mp-fnaam">{{f.naam}}</span><span class="mp-fuitleg">{{f.uitleg}}</span></button></li></sc-for></ol>
+<p class="mp-uitleg">Kies de stap waar de deelnemer nu is. Niet elke deelnemer doorloopt alle stappen: wie al werkt, slaat oriënteren over.</p>
+</section>
+
+<section class="p-card mp-form" style="margin-top:16px" aria-labelledby="tj-doelen">
+<div class="mp-kop" style="margin:0"><h2 class="p-h2" id="tj-doelen">Doelen</h2><sc-if value="{{doel.geenForm}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{doel.nieuw}}">Nieuw doel</button></sc-if></div>
+<p class="mp-uitleg">Schrijf een doel zo dat je kunt zien of het lukt. Bijvoorbeeld: "Ik vraag na als ik een instructie niet begrijp."</p>
+<sc-if value="{{doel.form}}" hint-placeholder-val="{{ false }}">
+<form class="mp-sub" onSubmit="{{doel.opslaan}}" novalidate aria-label="{{doel.formTitel}}">
+<p class="mp-subtitel">{{doel.formTitel}}</p>
+<div class="p-field"><label for="dl-titel">Doel (verplicht)</label><input id="dl-titel" type="text" value="{{fd.titel}}" onChange="{{opd.titel}}" maxlength="200"></div>
+<div class="p-field"><label for="dl-toel">Toelichting <span class="mp-opt">(niet verplicht)</span></label><textarea id="dl-toel" rows="3" value="{{fd.toelichting}}" onChange="{{opd.toelichting}}" maxlength="1000"></textarea></div>
+<div class="p-field"><label for="dl-status">Status</label><select id="dl-status" value="{{fd.status}}" onChange="{{opd.status}}"><option value="open">Nog niet begonnen</option><option value="in_uitvoering">Mee bezig</option><option value="behaald">Behaald</option><option value="gestopt">Gestopt</option></select></div>
+<fieldset class="mp-delen"><legend>Delen <span class="mp-opt">(alleen na afspraak met de deelnemer)</span></legend>
+<label class="mp-check"><input type="checkbox" checked="{{fd.wg}}" onChange="{{opd.wg}}"> Werkgever mag dit doel zien</label>
+<label class="mp-check"><input type="checkbox" checked="{{fd.gm}}" onChange="{{opd.gm}}"> Gemeente mag dit doel zien</label>
+</fieldset>
+<div class="mp-acts"><button type="submit" class="p-btn p-btn-primary p-btn-sm" disabled="{{busyAttr}}">Doel opslaan</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{doel.annuleer}}">Annuleren</button></div>
+</form>
+</sc-if>
+<sc-if value="{{doel.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Nog geen doelen. Spreek samen met de deelnemer 1 tot 3 doelen af.</div></sc-if>
+<ul class="p-list"><sc-for list="{{doel.items}}" as="g" hint-placeholder-count="2"><li class="p-row mp-item">
+<div class="mp-itemtekst"><p style="margin:0;font-weight:600">{{g.titel}}</p><sc-if value="{{g.toelichting}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" style="margin:4px 0 0">{{g.toelichting}}</p></sc-if>
+<p class="mp-labels"><span class="p-pill {{g.cls}}">{{g.statusNaam}}</span><sc-if value="{{g.wg}}" hint-placeholder-val="{{ false }}"><span class="p-pill p-mute">Gedeeld met werkgever</span></sc-if><sc-if value="{{g.gm}}" hint-placeholder-val="{{ false }}"><span class="p-pill p-mute">Gedeeld met gemeente</span></sc-if></p></div>
+<div class="mp-acts"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{g.bewerk}}" aria-label="{{g.bewerkLabel}}">Bewerken</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{g.weg}}" aria-label="{{g.wegLabel}}">Verwijderen</button></div>
+</li></sc-for></ul>
+</section>
+
+<section class="p-card mp-form" style="margin-top:16px" aria-labelledby="tj-eval">
+<div class="mp-kop" style="margin:0"><h2 class="p-h2" id="tj-eval">Evaluaties en observaties</h2><sc-if value="{{ev.geenForm}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{ev.nieuw}}">Nieuwe evaluatie</button></sc-if></div>
+<sc-if value="{{ev.form}}" hint-placeholder-val="{{ false }}">
+<form class="mp-sub" onSubmit="{{ev.opslaan}}" novalidate aria-label="{{ev.formTitel}}">
+<p class="mp-subtitel">{{ev.formTitel}}</p>
+<div class="mp-let" role="note">Schrijf op wat je ziet en hoort, niet waarom. Geen medische informatie, geen BSN en geen reden van uitkering.</div>
+<div class="mp-rij">
+<div class="p-field" style="flex:1 1 170px"><label for="ev-datum">Datum</label><input id="ev-datum" type="date" value="{{fe.datum}}" onChange="{{ope.datum}}"></div>
+<div class="p-field" style="flex:2 1 220px"><label for="ev-soort">Soort</label><select id="ev-soort" value="{{fe.soort}}" onChange="{{ope.soort}}"><sc-for list="{{evSoorten}}" as="s" hint-placeholder-count="4"><option value="{{s}}">{{s}}</option></sc-for></select></div>
+</div>
+<div class="p-field"><label for="ev-tekst">Wat zag of hoorde je? (verplicht)</label><textarea id="ev-tekst" rows="5" value="{{fe.tekst}}" onChange="{{ope.tekst}}" maxlength="4000"></textarea></div>
+<fieldset class="mp-delen"><legend>Delen <span class="mp-opt">(alleen na afspraak met de deelnemer)</span></legend>
+<label class="mp-check"><input type="checkbox" checked="{{fe.wg}}" onChange="{{ope.wg}}"> Werkgever mag dit zien</label>
+<label class="mp-check"><input type="checkbox" checked="{{fe.gm}}" onChange="{{ope.gm}}"> Gemeente mag dit zien</label>
+</fieldset>
+<div class="mp-acts"><button type="submit" class="p-btn p-btn-primary p-btn-sm" disabled="{{busyAttr}}">Evaluatie opslaan</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{ev.annuleer}}">Annuleren</button></div>
+</form>
+</sc-if>
+<sc-if value="{{ev.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Nog geen evaluaties of observaties.</div></sc-if>
+<ul class="p-list"><sc-for list="{{ev.items}}" as="e" hint-placeholder-count="2"><li class="p-row mp-item">
+<div class="mp-itemtekst"><p class="mp-meta">{{e.datum}} · {{e.soort}} · {{e.auteur}}</p><p class="mp-tekst">{{e.tekst}}</p>
+<p class="mp-labels"><sc-if value="{{e.wg}}" hint-placeholder-val="{{ false }}"><span class="p-pill p-mute">Gedeeld met werkgever</span></sc-if><sc-if value="{{e.gm}}" hint-placeholder-val="{{ false }}"><span class="p-pill p-mute">Gedeeld met gemeente</span></sc-if></p></div>
+<div class="mp-acts"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{e.bewerk}}" aria-label="{{e.bewerkLabel}}">Bewerken</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{e.weg}}" aria-label="{{e.wegLabel}}">Verwijderen</button></div>
+</li></sc-for></ul>
+</section>
+</sc-if>
+
+<sc-if value="{{tab.agenda}}" hint-placeholder-val="{{ false }}">
+<section class="p-card mp-form" aria-labelledby="ag-kop">
+<div class="mp-kop" style="margin:0"><h2 class="p-h2" id="ag-kop">Afspraken</h2><sc-if value="{{afs.geenForm}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{afs.nieuw}}">Nieuwe afspraak</button></sc-if></div>
+<sc-if value="{{afs.form}}" hint-placeholder-val="{{ false }}">
+<form class="mp-sub" onSubmit="{{afs.opslaan}}" novalidate aria-label="{{afs.formTitel}}">
+<p class="mp-subtitel">{{afs.formTitel}}</p>
+<div class="p-field"><label for="af-titel">Wat voor afspraak? (verplicht)</label><input id="af-titel" type="text" list="af-soorten" value="{{fa.titel}}" onChange="{{opa.titel}}" maxlength="160" placeholder="Bijvoorbeeld: werkplekbezoek"><datalist id="af-soorten"><sc-for list="{{afSoorten}}" as="s" hint-placeholder-count="4"><option value="{{s}}"></option></sc-for></datalist></div>
+<div class="mp-rij">
+<div class="p-field" style="flex:2 1 170px"><label for="af-datum">Datum (verplicht)</label><input id="af-datum" type="date" value="{{fa.datum}}" onChange="{{opa.datum}}"></div>
+<div class="p-field" style="flex:1 1 120px"><label for="af-van">Van (verplicht)</label><input id="af-van" type="time" value="{{fa.van}}" onChange="{{opa.van}}" step="300"></div>
+<div class="p-field" style="flex:1 1 120px"><label for="af-tot">Tot</label><input id="af-tot" type="time" value="{{fa.tot}}" onChange="{{opa.tot}}" step="300"></div>
+</div>
+<label class="mp-check"><input type="checkbox" checked="{{fa.online}}" onChange="{{opa.online}}"> Online afspraak (video of telefoon)</label>
+<sc-if value="{{afs.toonLocatie}}" hint-placeholder-val="{{ true }}"><div class="p-field"><label for="af-loc">Plaats <span class="mp-opt">(bijvoorbeeld het adres van de werkgever)</span></label><input id="af-loc" type="text" value="{{fa.locatie}}" onChange="{{opa.locatie}}" maxlength="200"></div></sc-if>
+<div class="p-field"><label for="af-status">Status</label><select id="af-status" value="{{fa.status}}" onChange="{{opa.status}}"><option value="gepland">Gepland</option><option value="bevestigd">Bevestigd</option><option value="afgerond">Afgerond</option><option value="geannuleerd">Geannuleerd</option></select></div>
+<div class="p-field"><label for="af-toel">Toelichting voor de deelnemer <span class="mp-opt">(niet verplicht)</span></label><textarea id="af-toel" rows="3" value="{{fa.toelichting}}" onChange="{{opa.toelichting}}" maxlength="1000" placeholder="Bijvoorbeeld: neem je werkschoenen mee."></textarea></div>
+<label class="mp-check"><input type="checkbox" checked="{{fa.wg}}" onChange="{{opa.wg}}"> Werkgever mag deze afspraak zien</label>
+<div class="mp-acts"><button type="submit" class="p-btn p-btn-primary p-btn-sm" disabled="{{busyAttr}}">Afspraak opslaan</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{afs.annuleer}}">Annuleren</button></div>
+</form>
+</sc-if>
+<div class="p-tabs" role="group" aria-label="Welke afspraken" style="margin:4px 0 0"><button type="button" aria-pressed="{{afs.komendP}}" onClick="{{afs.toonKomend}}">Komend ({{afs.nKomend}})</button><button type="button" aria-pressed="{{afs.eerderP}}" onClick="{{afs.toonEerder}}">Eerder ({{afs.nEerder}})</button></div>
+<sc-if value="{{afs.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">{{afs.leegTekst}}</div></sc-if>
+<ul class="p-list"><sc-for list="{{afs.items}}" as="a" hint-placeholder-count="2"><li class="p-row mp-item">
+<div class="mp-itemtekst"><p style="margin:0;font-weight:600">{{a.wanneer}} · {{a.titel}}</p><p class="mp-uitleg" style="margin:2px 0 0">{{a.waar}}</p>
+<sc-if value="{{a.toelichting}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" style="margin:4px 0 0">{{a.toelichting}}</p></sc-if>
+<sc-if value="{{a.verzoek}}" hint-placeholder-val="{{ false }}"><div class="mp-verzoek"><strong>Wijziging gevraagd door de deelnemer:</strong> {{a.verzoekTekst}}</div></sc-if>
+<p class="mp-labels"><span class="p-pill {{a.cls}}">{{a.statusNaam}}</span><sc-if value="{{a.wg}}" hint-placeholder-val="{{ false }}"><span class="p-pill p-mute">Werkgever ziet dit</span></sc-if></p></div>
+<div class="mp-acts"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{a.bewerk}}" aria-label="{{a.bewerkLabel}}">Bewerken</button><sc-if value="{{a.verzoek}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{a.afhandelen}}">Verzoek afgehandeld</button></sc-if><sc-if value="{{a.kanAnnuleren}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{a.annuleren}}" aria-label="{{a.annuleerLabel}}">Afzeggen</button></sc-if></div>
+</li></sc-for></ul>
+</section>
+</sc-if>
 
 <sc-if value="{{tab.gegevens}}" hint-placeholder-val="{{ true }}">
 <form class="p-card mp-form" onSubmit="{{opslaanGegevens}}" novalidate>
@@ -594,6 +711,23 @@ input,select,textarea,button{font:inherit}
 </sc-for>
 </sc-if>
 
+<sc-if value="{{v.agenda}}" hint-placeholder-val="{{ false }}">
+<p class="p-label" style="margin:0 0 8px">Agenda</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Mijn agenda</h1>
+<p style="margin:0 0 16px;color:#4F6260;line-height:1.6;max-width:66ch">Alle afspraken met jouw deelnemers. Een nieuwe afspraak maak je bij de deelnemer, op het tabblad Agenda.</p>
+<div class="p-tabs" role="group" aria-label="Periode"><button type="button" aria-pressed="{{ag.komendP}}" onClick="{{ag.toonKomend}}">Komende 8 weken</button><button type="button" aria-pressed="{{ag.eerderP}}" onClick="{{ag.toonEerder}}">Afgelopen 4 weken</button></div>
+<sc-if value="{{ag.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Geen afspraken in deze periode.</div></sc-if>
+<sc-for list="{{ag.dagen}}" as="d" hint-placeholder-count="2">
+<section class="mp-dag" aria-label="{{d.label}}">
+<h2 class="mp-dagkop">{{d.label}}</h2>
+<ul class="p-list"><sc-for list="{{d.items}}" as="a" hint-placeholder-count="2"><li class="p-row mp-item">
+<div class="mp-itemtekst"><p style="margin:0;font-weight:600">{{a.tijd}} · {{a.titel}}</p><p class="mp-uitleg" style="margin:2px 0 0"><button type="button" class="p-linkbtn" onClick="{{a.open}}">{{a.deelnemer}}</button> · {{a.waar}}</p></div>
+<span class="p-pill {{a.cls}}">{{a.statusNaam}}</span>
+</li></sc-for></ul>
+</section>
+</sc-for>
+</sc-if>
+
 <sc-if value="{{v.binnenkort}}" hint-placeholder-val="{{ false }}">
 <p class="p-label" style="margin:0 0 8px">Mijn overzicht</p>
 <h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Hallo {{me.voornaam}}</h1>
@@ -612,11 +746,23 @@ const ROLNAAM = { deelnemer: 'Deelnemer', begeleider: 'Begeleider', werkgever: '
 const STATUS = { intake: ['Intake', 'p-info'], actief: ['Actief', 'p-ok'], afgerond: ['Afgerond', 'p-mute'], gestopt: ['Gestopt', 'p-mute'] };
 const AFSPR = { gepland: ['Gepland', 'p-info'], bevestigd: ['Bevestigd', 'p-ok'], wijziging_aangevraagd: ['Wijziging gevraagd', 'p-warn'], afgerond: ['Afgerond', 'p-mute'], geannuleerd: ['Geannuleerd', 'p-err'] };
 const STIL_MIN = 30;
+const FASEN = [['Kennismaken', 'Intake, startpunt en nulmeting'], ['Leren en oefenen', 'Taal, vaktaal en werknemersvaardigheden'], ['Oriënteren en werkervaring', 'Alleen als iemand nog niet werkt'], ['Starten op het werk', 'Eerste maanden met begeleiding'], ['Nazorg', 'Contact na de start of afronding']];
+const DOEL = { open: ['Nog niet begonnen', 'p-mute'], in_uitvoering: ['Mee bezig', 'p-info'], behaald: ['Behaald', 'p-ok'], gestopt: ['Gestopt', 'p-mute'] };
+const EV_SOORTEN = ['Evaluatiegesprek', 'Observatie', 'Werkplekbezoek', 'Driegesprek', 'Tussenevaluatie', 'Eindevaluatie'];
+const AF_SOORTEN = ['Kennismaking', 'Intakegesprek', 'Nulmeting', 'Les werktaal', 'Les vaktaal', 'Werkplekbezoek', 'Driegesprek', 'Evaluatiegesprek', 'Nazorggesprek'];
+const LEEG_DOEL = { id: null, titel: '', toelichting: '', status: 'open', wg: false, gm: false };
+const vandaagISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const LEEG_EV = () => ({ id: null, datum: vandaagISO(), soort: 'Evaluatiegesprek', tekst: '', wg: false, gm: false });
+const LEEG_AF = () => ({ id: null, titel: '', datum: vandaagISO(), van: '10:00', tot: '11:00', online: false, locatie: '', status: 'gepland', toelichting: '', wg: false });
+const pad = n => String(n).padStart(2, '0');
+const lokaalDatum = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const lokaalTijd = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
 const lesTekst = n => n === 1 ? '1 les' : n + ' lessen';
 const MOD_STATUS = { nog_starten: 'Nog starten', bezig: 'Bezig', afgerond: 'Afgerond', gestopt: 'Gestopt' };
 const ICON = {
   dash: 'M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-4H4v4Zm10-16v4h6V4h-6Z',
   lijst: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm13 9v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8',
+  agenda: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
   trainingen: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z'
 };
 let SB = null;
@@ -646,11 +792,11 @@ const TIJDFMT = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-d
 const DATUMFMT = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 function groet() { const h = new Date().getHours(); return h < 12 ? 'Goedemorgen' : h < 18 ? 'Goedemiddag' : 'Goedenavond'; }
 const LEEG = { naam: '', status: 'intake', fase: '', focus: '', werk: '', start: '' };
-const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten: [], dm: [] };
+const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten: [], dm: [], doelen: [], evals: [], afspraken: [] };
 function vanDeelnemer(d) { return { naam: d.naam || '', status: d.status || 'intake', fase: d.fase || '', focus: d.focus || '', werk: d.functie_werkplek || '', start: d.startdatum || '' }; }
 
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [] }; this._stil = 0; }
+constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [] }; this._stil = 0; }
 componentDidMount() { this.start(); }
 uit(melding) {
   clearTimeout(this._stil);
@@ -719,25 +865,28 @@ async laadCatalogus() {
 async laadDeelnemer(id) {
   const sb = client(); const me = this.state.me;
   const isBeh = me.rol === 'beheerder';
-  const [d, orgs, tw, dm] = await Promise.all([
+  const [d, orgs, tw, dm, dl, ev, af] = await Promise.all([
     sb.from('deelnemers').select('id, naam, status, fase, focus, functie_werkplek, startdatum, werkgever_org_id, gemeente_org_id').eq('id', id).maybeSingle(),
     sb.from('organisaties').select('id, naam, soort, plaats').in('soort', ['werkgever', 'gemeente']).order('naam'),
     sb.from('toewijzingen').select('profiel_id, rol, hoofd, created_at').eq('deelnemer_id', id).eq('rol', 'begeleider').order('created_at'),
-    sb.from('deelnemer_modules').select('module_id, status, oefenniveau').eq('deelnemer_id', id).order('created_at')
+    sb.from('deelnemer_modules').select('module_id, status, oefenniveau').eq('deelnemer_id', id).order('created_at'),
+    sb.from('doelen').select('id, titel, toelichting, status, gedeeld_werkgever, gedeeld_gemeente, created_at').eq('deelnemer_id', id).order('created_at'),
+    sb.from('evaluaties').select('id, datum, soort, tekst, gedeeld_werkgever, gedeeld_gemeente, auteur_id, created_at').eq('deelnemer_id', id).order('datum', { ascending: false }),
+    sb.from('afspraken').select('id, titel, start, einde, locatie, online, status, toelichting, wijziging_verzoek, gedeeld_werkgever').eq('deelnemer_id', id).order('start')
   ]);
-  const err = d.error || orgs.error || tw.error || dm.error;
+  const err = d.error || orgs.error || tw.error || dm.error || dl.error || ev.error || af.error;
   if (err || !d.data) { this.setState({ melding: { soort: 'fout', tekst: err ? foutTekst(err) : 'Deze deelnemer is niet (meer) zichtbaar voor jou.' }, view: 'lijst' }); return; }
-  const ids = (tw.data || []).map(t => t.profiel_id);
+  const ids = [...new Set((tw.data || []).map(t => t.profiel_id).concat((ev.data || []).map(e => e.auteur_id).filter(Boolean)))];
   const namen = {};
   if (ids.length) { const p = await sb.from('profielen').select('id, naam').in('id', ids); (p.data || []).forEach(x => { namen[x.id] = x.naam; }); }
   let kandidaten = [];
   if (isBeh) { const k = await sb.rpc('begeleiders_lijst'); kandidaten = (k.data || []); kandidaten.forEach(x => { namen[x.id] = namen[x.id] || x.naam; }); }
   await this.laadCatalogus();
-  this.setState({ dt: { laden: false, d: d.data, orgs: orgs.data || [], tw: tw.data || [], namen, kandidaten, dm: dm.data || [] },
+  this.setState({ dt: { laden: false, d: d.data, orgs: orgs.data || [], tw: tw.data || [], namen, kandidaten, dm: dm.data || [], doelen: dl.data || [], evals: ev.data || [], afspraken: af.data || [] },
     fg: vanDeelnemer(d.data), fk: { wg: d.data.werkgever_org_id || '', gm: d.data.gemeente_org_id || '' } });
 }
-open(id) {
-  this.setState({ view: 'deelnemer', sel: id, tab: 'gegevens', melding: null, dt: Object.assign({}, LEEG_DT), fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' } });
+open(id, tabNaam) {
+  this.setState({ view: 'deelnemer', sel: id, tab: tabNaam || 'traject', melding: null, fd: null, fe: null, fa: null, afsEerder: false, dt: Object.assign({}, LEEG_DT), fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' } });
   setTimeout(() => { const h = document.getElementById('mp-titel'); if (h) h.focus(); }, 60);
   this.laadDeelnemer(id);
 }
@@ -752,8 +901,19 @@ async doe(actie, okTekst) {
   this.setState({ busy: false });
   return true;
 }
+async laadAgenda() {
+  const sb = client(); const me = this.state.me;
+  const { data: tw } = await sb.from('toewijzingen').select('deelnemer_id').eq('profiel_id', me.id).eq('rol', 'begeleider');
+  const ids = (tw || []).map(t => t.deelnemer_id);
+  if (!ids.length) { this.setState({ agenda: [] }); return; }
+  const nu = new Date(); const van = new Date(nu.getTime() - 28 * 864e5); const tot = new Date(nu.getTime() + 56 * 864e5);
+  const { data, error } = await sb.from('afspraken').select('id, deelnemer_id, titel, start, einde, locatie, online, status').in('deelnemer_id', ids).gte('start', van.toISOString()).lte('start', tot.toISOString()).order('start').limit(300);
+  if (error) { this.setState({ melding: { soort: 'fout', tekst: foutTekst(error) } }); return; }
+  this.setState({ agenda: data || [] });
+}
 naar(view) {
   if (view === 'trainingen') this.laadCatalogus();
+  if (view === 'agenda') this.laadAgenda();
   if (view === 'lijst' || view === 'dash') this.laad();
   this.setState({ view, melding: null, busy: false, f: view === 'nieuw' ? Object.assign({}, LEEG) : this.state.f });
   setTimeout(() => { const h = document.getElementById('mp-titel'); if (h) h.focus({ preventScroll: false }); }, 60);
@@ -762,7 +922,7 @@ renderVals() {
 const st = this.state, me = st.me || { naam: '', voornaam: '', init: '', rol: '' };
 const s = { laden: st.scr === 'laden', uit: st.scr === 'uit', app: st.scr === 'app' };
 const begeleidend = BEGELEIDEND.includes(me.rol);
-const v = { dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort', deelnemer: st.view === 'deelnemer', trainingen: st.view === 'trainingen' };
+const v = { dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort', deelnemer: st.view === 'deelnemer', trainingen: st.view === 'trainingen', agenda: st.view === 'agenda' };
 const naamVan = {}; st.deelnemers.forEach(d => { naamVan[d.id] = d.naam; });
 const rij = d => {
   const [sn, cls] = STATUS[d.status] || [d.status, 'p-mute'];
@@ -774,14 +934,14 @@ const alle = st.deelnemers.map(rij);
 const z = (st.zoek || '').trim().toLowerCase();
 const gefilterd = z ? st.deelnemers.filter(d => d.naam.toLowerCase().includes(z)).map(rij) : alle;
 const tel = { intake: 0, actief: 0, klaar: 0 }; st.deelnemers.forEach(d => { if (d.status === 'intake') tel.intake++; else if (d.status === 'actief') tel.actief++; else tel.klaar++; });
-const afsprItems = st.afspraken.map(a => { const t = new Date(a.start); const [sn, cls] = AFSPR[a.status] || [a.status, 'p-mute']; return { wanneer: KORTFMT.format(t) + ' ' + TIJDFMT.format(t), titel: a.titel, deelnemer: naamVan[a.deelnemer_id] || '', waar: a.online ? 'Online' : (a.locatie || 'Locatie nog niet bekend'), statusNaam: sn, cls }; });
+const afsprItems = st.afspraken.map(a => { const t = new Date(a.start); const [sn, cls] = AFSPR[a.status] || [a.status, 'p-mute']; return { wanneer: KORTFMT.format(t) + ' ' + TIJDFMT.format(t), titel: a.titel, deelnemer: naamVan[a.deelnemer_id] || '', waar: a.online ? 'Online' : (a.locatie || 'Plaats nog niet bekend'), statusNaam: sn, cls, open: () => this.open(a.deelnemer_id, 'agenda') }; });
 const veld = k => e => this.setState({ f: Object.assign({}, this.state.f, { [k]: e.target.value }) });
-const nav = begeleidend ? [['dash', 'Overzicht', ICON.dash], ['lijst', 'Deelnemers', ICON.lijst], ['trainingen', 'Trainingen', ICON.trainingen]] : [['binnenkort', 'Overzicht', ICON.dash]];
+const nav = begeleidend ? [['dash', 'Overzicht', ICON.dash], ['lijst', 'Deelnemers', ICON.lijst], ['agenda', 'Agenda', ICON.agenda], ['trainingen', 'Trainingen', ICON.trainingen]] : [['binnenkort', 'Overzicht', ICON.dash]];
 const isBeheerder = me.rol === 'beheerder';
 const dt = st.dt || LEEG_DT, dd = dt.d;
 const dtv = dd ? (() => { const r = rij(dd); return { naam: dd.naam, statusNaam: r.statusNaam, cls: r.cls, sub: r.sub, laden: dt.laden }; })() : { naam: 'Deelnemer', statusNaam: '', cls: 'p-mute', sub: '', laden: true };
-const tabs = [['gegevens', 'Gegevens'], ['koppelingen', 'Koppelingen'], ['trainingen', 'Trainingen']].map(([id, label]) => ({ label, sel: st.tab === id ? 'true' : 'false', go: () => this.setState({ tab: id, melding: null }) }));
-const tab = { gegevens: !dt.laden && st.tab === 'gegevens', koppelingen: !dt.laden && st.tab === 'koppelingen', trainingen: !dt.laden && st.tab === 'trainingen' };
+const tabs = [['traject', 'Traject'], ['agenda', 'Agenda'], ['trainingen', 'Trainingen'], ['koppelingen', 'Koppelingen'], ['gegevens', 'Gegevens']].map(([id, label]) => ({ label, sel: st.tab === id ? 'true' : 'false', go: () => this.setState({ tab: id, melding: null, fd: null, fe: null, fa: null }) }));
+const tab = { traject: !dt.laden && st.tab === 'traject', agenda: !dt.laden && st.tab === 'agenda', gegevens: !dt.laden && st.tab === 'gegevens', koppelingen: !dt.laden && st.tab === 'koppelingen', trainingen: !dt.laden && st.tab === 'trainingen' };
 const orgLabel = o => o.plaats ? o.naam + ' (' + o.plaats + ')' : o.naam;
 const orgs = { werkgevers: dt.orgs.filter(o => o.soort === 'werkgever').map(o => ({ id: o.id, label: orgLabel(o) })), gemeenten: dt.orgs.filter(o => o.soort === 'gemeente').map(o => ({ id: o.id, label: orgLabel(o) })) };
 const gekoppeld = dt.tw.map(t => t.profiel_id);
@@ -800,6 +960,67 @@ const dmItems = dt.dm.map(x => { const m = modNaam[x.module_id] || { naam: x.mod
 const modKandidaten = st.cat.filter(m => !gekozen.includes(m.id)).map(m => ({ id: m.id, label: (m.groep === 'sector' ? 'Sector: ' : 'Basis: ') + m.naam }));
 const catGroepen = [['basis', 'Basis voor iedereen'], ['sector', 'Sector en vaktaal']].map(([g, naam]) => ({ naam, modules: st.cat.filter(m => m.groep === g).map(m => ({ naam: m.naam, voor: m.voor_wie || '', cert: m.certificaat || '', lesTekst: lesTekst(m.lessen.length), minuten: m.lessen.reduce((a, l) => a + (l.duur_minuten || 0), 0), lessen: m.lessen.map(l => ({ titel: l.titel, soort: l.soort || '', duur: l.duur_minuten || '' })) })) }));
 const zetIn = (sleutel) => k => e => { const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value; this.setState({ [sleutel]: Object.assign({}, this.state[sleutel], { [k]: val }) }); };
+const velden = (sleutel, lijst) => { const o = {}; lijst.forEach(k => { o[k] = zetIn(sleutel)(k); }); return o; };
+const sel = st.sel;
+const huidigeFase = dd ? (dd.fase || '') : '';
+const faseIdx = FASEN.findIndex(f => f[0] === huidigeFase);
+const fasen = FASEN.map(([naam, uitleg], i) => ({ naam, uitleg, nr: i + 1, sel: i === faseIdx ? 'true' : 'false', cls: i === faseIdx ? 'nu' : (faseIdx >= 0 && i < faseIdx ? 'klaar' : ''),
+  kies: () => this.doe(() => client().from('deelnemers').update({ fase: naam }).eq('id', sel), 'Fase gewijzigd naar "' + naam + '".') }));
+const doelItems = dt.doelen.map(g => { const [sn, cls] = DOEL[g.status] || [g.status, 'p-mute']; return { titel: g.titel, toelichting: g.toelichting || '', statusNaam: sn, cls, wg: g.gedeeld_werkgever, gm: g.gedeeld_gemeente,
+  bewerkLabel: 'Bewerk doel: ' + g.titel, wegLabel: 'Verwijder doel: ' + g.titel,
+  bewerk: () => { this.setState({ fd: { id: g.id, titel: g.titel, toelichting: g.toelichting || '', status: g.status, wg: g.gedeeld_werkgever, gm: g.gedeeld_gemeente }, melding: null }); setTimeout(() => { const el = document.getElementById('dl-titel'); if (el) el.focus(); }, 60); },
+  weg: () => { if (!window.confirm('Doel "' + g.titel + '" verwijderen?')) return; this.doe(() => client().from('doelen').delete().eq('id', g.id), 'Doel verwijderd.'); } }; });
+const fd = st.fd || LEEG_DOEL;
+const doel = { items: doelItems, geen: !doelItems.length && !st.fd, form: !!st.fd, geenForm: !st.fd, formTitel: st.fd && st.fd.id ? 'Doel bewerken' : 'Nieuw doel',
+  nieuw: () => { this.setState({ fd: Object.assign({}, LEEG_DOEL), melding: null }); setTimeout(() => { const el = document.getElementById('dl-titel'); if (el) el.focus(); }, 60); },
+  annuleer: () => this.setState({ fd: null }),
+  opslaan: (e) => { if (e && e.preventDefault) e.preventDefault(); const f = this.state.fd; if (!f.titel.trim()) { this.setState({ melding: { soort: 'fout', tekst: 'Schrijf het doel op.' } }); return; }
+    const rij = { titel: f.titel.trim(), toelichting: f.toelichting.trim() || null, status: f.status, gedeeld_werkgever: !!f.wg, gedeeld_gemeente: !!f.gm };
+    this.doe(() => f.id ? client().from('doelen').update(rij).eq('id', f.id) : client().from('doelen').insert(Object.assign({ deelnemer_id: sel }, rij)), 'Doel opgeslagen.').then(ok => { if (ok) this.setState({ fd: null }); }); } };
+const evItems = dt.evals.map(x => ({ datum: DATUMFMT.format(new Date(x.datum + 'T12:00:00')), soort: x.soort || 'Evaluatie', auteur: x.auteur_id ? (x.auteur_id === me.id ? 'jij' : (dt.namen[x.auteur_id] || 'begeleider')) : 'onbekend', tekst: x.tekst, wg: x.gedeeld_werkgever, gm: x.gedeeld_gemeente,
+  bewerkLabel: 'Bewerk evaluatie van ' + x.datum, wegLabel: 'Verwijder evaluatie van ' + x.datum,
+  bewerk: () => { this.setState({ fe: { id: x.id, datum: x.datum, soort: x.soort || 'Evaluatiegesprek', tekst: x.tekst, wg: x.gedeeld_werkgever, gm: x.gedeeld_gemeente }, melding: null }); setTimeout(() => { const el = document.getElementById('ev-tekst'); if (el) el.focus(); }, 60); },
+  weg: () => { if (!window.confirm('Deze evaluatie verwijderen?')) return; this.doe(() => client().from('evaluaties').delete().eq('id', x.id), 'Evaluatie verwijderd.'); } }));
+const fe = st.fe || LEEG_EV();
+const ev = { items: evItems, geen: !evItems.length && !st.fe, form: !!st.fe, geenForm: !st.fe, formTitel: st.fe && st.fe.id ? 'Evaluatie bewerken' : 'Nieuwe evaluatie',
+  nieuw: () => { this.setState({ fe: LEEG_EV(), melding: null }); setTimeout(() => { const el = document.getElementById('ev-tekst'); if (el) el.focus(); }, 60); },
+  annuleer: () => this.setState({ fe: null }),
+  opslaan: (e) => { if (e && e.preventDefault) e.preventDefault(); const f = this.state.fe; if (!f.tekst.trim()) { this.setState({ melding: { soort: 'fout', tekst: 'Schrijf op wat je zag of hoorde.' } }); return; } if (!f.datum) { this.setState({ melding: { soort: 'fout', tekst: 'Kies een datum.' } }); return; }
+    const rij = { datum: f.datum, soort: f.soort, tekst: f.tekst.trim(), gedeeld_werkgever: !!f.wg, gedeeld_gemeente: !!f.gm };
+    this.doe(() => f.id ? client().from('evaluaties').update(rij).eq('id', f.id) : client().from('evaluaties').insert(Object.assign({ deelnemer_id: sel }, rij)), 'Evaluatie opgeslagen.').then(ok => { if (ok) this.setState({ fe: null }); }); } };
+const nu = Date.now();
+const afAlle = dt.afspraken.map(a => ({ a, t: new Date(a.start) }));
+const komend = afAlle.filter(x => (x.a.einde ? new Date(x.a.einde) : x.t).getTime() >= nu - 3600e3).sort((p, q) => p.t - q.t);
+const eerder = afAlle.filter(x => (x.a.einde ? new Date(x.a.einde) : x.t).getTime() < nu - 3600e3).sort((p, q) => q.t - p.t);
+const afRij = ({ a, t }) => { const [sn, cls] = AFSPR[a.status] || [a.status, 'p-mute']; const eind = a.einde ? new Date(a.einde) : null;
+  return { wanneer: DAGFMT.format(t) + ', ' + TIJDFMT.format(t) + (eind ? '–' + TIJDFMT.format(eind) : ''), titel: a.titel, waar: a.online ? 'Online' : (a.locatie || 'Plaats nog niet bekend'), toelichting: a.toelichting || '',
+    verzoek: a.status === 'wijziging_aangevraagd', verzoekTekst: a.wijziging_verzoek || '(geen toelichting)', statusNaam: sn, cls, wg: a.gedeeld_werkgever, kanAnnuleren: ['gepland', 'bevestigd', 'wijziging_aangevraagd'].includes(a.status),
+    bewerkLabel: 'Bewerk afspraak ' + a.titel, annuleerLabel: 'Zeg afspraak ' + a.titel + ' af',
+    bewerk: () => { this.setState({ fa: { id: a.id, titel: a.titel, datum: lokaalDatum(t), van: lokaalTijd(t), tot: eind ? lokaalTijd(eind) : '', online: a.online, locatie: a.locatie || '', status: a.status === 'wijziging_aangevraagd' ? 'gepland' : a.status, toelichting: a.toelichting || '', wg: a.gedeeld_werkgever }, melding: null }); setTimeout(() => { const el = document.getElementById('af-titel'); if (el) el.focus(); }, 60); },
+    afhandelen: () => this.doe(() => client().from('afspraken').update({ status: 'gepland', wijziging_verzoek: null }).eq('id', a.id), 'Verzoek afgehandeld. De afspraak staat weer op gepland.'),
+    annuleren: () => { if (!window.confirm('Afspraak "' + a.titel + '" afzeggen? De afspraak blijft zichtbaar als geannuleerd.')) return; this.doe(() => client().from('afspraken').update({ status: 'geannuleerd' }).eq('id', a.id), 'Afspraak afgezegd.'); } }; };
+const afLijst = (st.afsEerder ? eerder : komend).map(afRij);
+const fa = st.fa || LEEG_AF();
+const afs = { items: afLijst, geen: !afLijst.length, leegTekst: st.afsEerder ? 'Nog geen eerdere afspraken.' : 'Geen komende afspraken.', nKomend: komend.length, nEerder: eerder.length,
+  komendP: st.afsEerder ? 'false' : 'true', eerderP: st.afsEerder ? 'true' : 'false', toonKomend: () => this.setState({ afsEerder: false }), toonEerder: () => this.setState({ afsEerder: true }),
+  form: !!st.fa, geenForm: !st.fa, formTitel: st.fa && st.fa.id ? 'Afspraak bewerken' : 'Nieuwe afspraak', toonLocatie: !fa.online,
+  nieuw: () => { this.setState({ fa: LEEG_AF(), melding: null }); setTimeout(() => { const el = document.getElementById('af-titel'); if (el) el.focus(); }, 60); },
+  annuleer: () => this.setState({ fa: null }),
+  opslaan: (e) => { if (e && e.preventDefault) e.preventDefault(); const f = this.state.fa;
+    if (!f.titel.trim()) { this.setState({ melding: { soort: 'fout', tekst: 'Vul in wat voor afspraak het is.' } }); return; }
+    if (!f.datum || !f.van) { this.setState({ melding: { soort: 'fout', tekst: 'Vul een datum en een begintijd in.' } }); return; }
+    const start = new Date(f.datum + 'T' + f.van); const einde = f.tot ? new Date(f.datum + 'T' + f.tot) : null;
+    if (isNaN(start.getTime())) { this.setState({ melding: { soort: 'fout', tekst: 'De datum of tijd klopt niet.' } }); return; }
+    if (einde && einde <= start) { this.setState({ melding: { soort: 'fout', tekst: 'De eindtijd moet na de begintijd liggen.' } }); return; }
+    const rij = { titel: f.titel.trim(), start: start.toISOString(), einde: einde ? einde.toISOString() : null, online: !!f.online, locatie: f.online ? null : (f.locatie.trim() || null), status: f.status, toelichting: f.toelichting.trim() || null, gedeeld_werkgever: !!f.wg, wijziging_verzoek: null };
+    this.doe(() => f.id ? client().from('afspraken').update(rij).eq('id', f.id) : client().from('afspraken').insert(Object.assign({ deelnemer_id: sel }, rij)), 'Afspraak opgeslagen.').then(ok => { if (ok) this.setState({ fa: null }); }); } };
+const agNu = Date.now();
+const agLijst = st.agenda.filter(a => st.agEerder ? new Date(a.start).getTime() < agNu : new Date(a.start).getTime() >= agNu - 3600e3).sort((p, q) => st.agEerder ? new Date(q.start) - new Date(p.start) : new Date(p.start) - new Date(q.start));
+const agPerDag = []; const agIdx = {};
+agLijst.forEach(a => { const t = new Date(a.start); const k = lokaalDatum(t); if (!(k in agIdx)) { agIdx[k] = agPerDag.length; agPerDag.push({ label: DAGFMT.format(t), items: [] }); }
+  const [sn, cls] = AFSPR[a.status] || [a.status, 'p-mute']; const eind = a.einde ? new Date(a.einde) : null;
+  agPerDag[agIdx[k]].items.push({ tijd: TIJDFMT.format(t) + (eind ? '–' + TIJDFMT.format(eind) : ''), titel: a.titel, deelnemer: naamVan[a.deelnemer_id] || 'Deelnemer', waar: a.online ? 'Online' : (a.locatie || 'Plaats nog niet bekend'), statusNaam: sn, cls, open: () => this.open(a.deelnemer_id, 'agenda') }); });
+const ag = { dagen: agPerDag, geen: !agPerDag.length, komendP: st.agEerder ? 'false' : 'true', eerderP: st.agEerder ? 'true' : 'false', toonKomend: () => this.setState({ agEerder: false }), toonEerder: () => this.setState({ agEerder: true }) };
 return {
   s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
   vandaag: DAGFMT.format(new Date()), groet: groet(),
@@ -811,6 +1032,8 @@ return {
   busyAttr: st.busy ? 'disabled' : undefined, busyAria: st.busy ? 'true' : undefined, opslaanLabel: st.busy ? 'Bezig met opslaan…' : 'Deelnemer opslaan',
   naarNieuw: () => this.naar('nieuw'), naarLijst: () => this.naar('lijst'),
   isBeheerder, dt: dtv, tabs, tab, orgs,
+  fasen, doel, fd, opd: velden('fd', ['titel', 'toelichting', 'status', 'wg', 'gm']), ev, fe, ope: velden('fe', ['datum', 'soort', 'tekst', 'wg', 'gm']), evSoorten: EV_SOORTEN,
+  afs, fa, opa: velden('fa', ['titel', 'datum', 'van', 'tot', 'online', 'locatie', 'status', 'toelichting', 'wg']), afSoorten: AF_SOORTEN, ag,
   fg: st.fg, opg: { naam: zetIn('fg')('naam'), status: zetIn('fg')('status'), fase: zetIn('fg')('fase'), focus: zetIn('fg')('focus'), werk: zetIn('fg')('werk'), start: zetIn('fg')('start') },
   fk: st.fk, opk: { wg: zetIn('fk')('wg'), gm: zetIn('fk')('gm') },
   fo: st.fo, opo: { naam: zetIn('fo')('naam'), plaats: zetIn('fo')('plaats'), soort: zetIn('fo')('soort') },
