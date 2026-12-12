@@ -12,3 +12,14 @@ Plak per sjabloon het **onderwerp** en de **HTML** in Supabase → Authenticatio
 | Reauthentication | `reauthentication.html` | Uw beveiligingscode |
 
 De teksten zijn op A2/B1-niveau en noemen geen persoonsgegevens behalve wat Supabase zelf invult.
+
+## Beveiligingsmeldingen (Security)
+
+Zet deze aan in Supabase en plak de tekst.
+
+| Supabase-melding | Bestand | Onderwerp |
+|---|---|---|
+| Password changed | `password_changed.html` | Uw wachtwoord is gewijzigd |
+| Email address changed | `email_changed.html` | Uw e-mailadres is gewijzigd |
+| MFA method added | `mfa_added.html` | Tweestapsverificatie toegevoegd |
+| MFA method removed | `mfa_removed.html` | Tweestapsverificatie verwijderd |
