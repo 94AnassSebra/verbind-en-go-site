@@ -23,3 +23,7 @@ Zet deze aan in Supabase en plak de tekst.
 | Email address changed | `email_changed.html` | Uw e-mailadres is gewijzigd |
 | MFA method added | `mfa_added.html` | Tweestapsverificatie toegevoegd |
 | MFA method removed | `mfa_removed.html` | Tweestapsverificatie verwijderd |
+| Sign-in method linked | `identity_linked.html` | Nieuwe manier van inloggen toegevoegd |
+| Sign-in method removed | `identity_unlinked.html` | Manier van inloggen verwijderd |
+
+Phone number changed: uit laten (het portaal gebruikt geen telefoonnummer om in te loggen).
