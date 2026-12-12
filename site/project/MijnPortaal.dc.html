@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Portaal — Verbind&amp;GO</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="vendor/supabase-2.120.0.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+*{box-sizing:border-box}
+a{color:#2A7A74}a:hover{color:#075A50}
+:focus-visible{outline:3px solid #F0862B;outline-offset:2px;border-radius:6px}
+input,select,textarea,button{font:inherit}
+.p-root{font-family:'Figtree',system-ui,sans-serif;color:#1B2A2A;background:#FAF7F2;min-height:100vh}
+.p-banner{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:10px max(16px,2.5vw);background:#FBE3CC;color:#5C2A0E;border-bottom:1px solid #F7B57E;font-size:14px}
+.p-seg{display:flex;flex-wrap:wrap;gap:4px;background:rgba(92,42,14,.08);padding:4px;border-radius:999px}
+.p-seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#5C2A0E;font-weight:500;cursor:pointer;transition:background .2s ease,color .2s ease}
+.p-seg button:hover{background:rgba(255,255,255,.5)}
+.p-seg button[aria-pressed="true"]{background:#1F5D5A;color:#FAF7F2}
+.p-shell{display:flex;flex-wrap:wrap;gap:0;max-width:1480px;margin:0 auto}
+.p-side{flex:1 1 240px;max-width:300px;min-width:0;padding:22px 18px;display:flex;flex-direction:column;gap:22px}
+.p-main{flex:999 1 560px;min-width:0;padding:22px max(16px,2.5vw) 64px}
+.p-nav{display:flex;flex-direction:column;gap:2px}
+.p-nav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;border-radius:18px;background:transparent;color:#3E4F4C;text-align:left;font-weight:500;cursor:pointer;transition:background .2s ease,color .2s ease}
+.p-nav button:hover{background:rgba(10,42,48,.06)}
+.p-nav button[aria-current="page"]{background:#1F5D5A;color:#FAF7F2}
+.p-nav svg{flex:none}
+.p-card{background:#FFFFFF;border:1px solid #EAE2D6;border-radius:16px;padding:22px}
+.p-dark{background:#1F5D5A;color:#FAF7F2;border-color:#1F5D5A}
+.p-label{font:500 11px/1.3 'Figtree',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2A7A74}
+.p-dark .p-label{color:#BFE0D8}
+.p-h1{margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);letter-spacing:-0.035em;line-height:1.02;color:#1F5D5A}
+.p-h2{margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.025em;color:#1F5D5A}
+.p-dark .p-h1,.p-dark .p-h2{color:#FAF7F2}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.p-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#1F5D5A;color:#FAF7F2;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s ease}
+.p-btn:hover{background:#2A7A74;transform:translateY(-1px)}
+.p-btn-primary{background:#F0862B;color:#08252A}.p-btn-primary:hover{background:#DB7620}
+.p-btn-ghost{background:transparent;border:1px solid #D7CFC2;color:#1F5D5A}.p-btn-ghost:hover{background:rgba(10,42,48,.06)}
+.p-dark .p-btn-ghost{border-color:rgba(234,244,241,.35);color:#FAF7F2}.p-dark .p-btn-ghost:hover{background:rgba(255,255,255,.08)}
+.p-btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+.p-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.p-ok{background:#E7F3F0;color:#1F5D5A}.p-warn{background:#FBE3CC;color:#7A3410}.p-info{background:#E1EEF5;color:#1B4A66}.p-mute{background:#F1EBE1;color:#3E4F4C}.p-err{background:#FDECEA;color:#7A1A12}
+.p-nc{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px dashed #C9652F;color:#7A3410;font:500 11px/1 'Figtree',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.p-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.p-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;background:#FFFFFF;border:1px solid #F1EBE1}
+.p-row.sel{cursor:pointer}.p-row.sel:hover{border-color:#2A7A74}
+.p-empty{padding:28px 20px;border:1.5px dashed #D7CFC2;border-radius:18px;text-align:center;color:#4F6260;line-height:1.55}
+.p-field{display:flex;flex-direction:column;gap:6px}
+.p-field label{font-weight:600;font-size:15px}
+.p-field input,.p-field select,.p-field textarea{min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid #D7CFC2;background:#FFFFFF;color:#1B2A2A;width:100%}
+.p-field textarea{min-height:110px;resize:vertical}
+.p-field input:focus-visible,.p-field select:focus-visible,.p-field textarea:focus-visible{outline:3px solid #2A7A74;outline-offset:1px;border-color:#2A7A74}
+.p-field .err{color:#B42318;font-weight:600;font-size:14px}
+.p-field.bad input,.p-field.bad select,.p-field.bad textarea{border-color:#B42318;border-width:2px}
+.p-check{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1.5px solid #EAE2D6;background:#FFFFFF;cursor:pointer;line-height:1.4}
+.p-check input{width:20px;height:20px;margin:1px 0 0;accent-color:#2A7A74;flex:none}
+.p-overlay{position:fixed;inset:0;z-index:100;background:rgba(6,26,30,.55);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.p-modal{width:min(100%,640px);max-height:92vh;overflow:auto;background:#FFFFFF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:18px;animation:p-in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes p-in{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:720px){.p-overlay{align-items:center}}
+.p-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:120;max-width:min(92vw,560px);display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:p-in .3s ease;line-height:1.45}
+.p-toast.ok{background:#1F5D5A;color:#FAF7F2}.p-toast.err{background:#7A1A12;color:#FFF}.p-toast.nc{background:#5C2A0E;color:#FBE3CC}
+.p-toast button{margin-left:auto;background:transparent;border:0;color:inherit;cursor:pointer;font-weight:600;min-height:32px}
+.p-week{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:8px;min-width:920px}
+.p-day{background:#FFFFFF;border:1px solid #F1EBE1;border-radius:14px;padding:10px;min-height:180px;display:flex;flex-direction:column;gap:8px}
+.p-day.today{border-color:#2A7A74;box-shadow:inset 0 0 0 1px #2A7A74}
+.p-appt{border-radius:10px;padding:8px 10px;background:#E7F3F0;color:#1B2A2A;font-size:13px;line-height:1.35;border-left:3px solid #2A7A74}
+.p-appt.shared{background:#FBE3CC;border-left-color:#F0862B}
+.p-timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid #EAE2D6;display:flex;flex-direction:column;gap:14px}
+.p-timeline li{position:relative}
+.p-timeline li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:#2A7A74}
+.p-tbl{width:100%;border-collapse:collapse;font-size:15px}
+.p-tbl th,.p-tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid #F1EBE1;vertical-align:middle}
+.p-tbl th{font-weight:600;color:#4F6260;font-size:13px}
+.p-tbl select{min-height:38px;padding:4px 10px;border-radius:10px;border:1.5px solid #D7CFC2;background:#FFFFFF}
+.p-lvl{display:inline-flex;gap:3px;align-items:center}
+.p-lvl i{width:18px;height:8px;border-radius:4px;background:#EAE2D6;display:block}
+.p-lvl i.on{background:#2A7A74}
+.p-lvl.start i.on{background:#B9B1A4}
+.p-trend{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:14px}
+.p-trend.up{background:#DDF3EA;color:#1F5D5A}.p-trend.same{background:#F1EBE1;color:#4F6260}.p-trend.down{background:#FBE3CC;color:#8A4A12}
+.p-domcard{background:#FFFFFF;border:1px solid #EAE2D6;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--dc,#2A7A74)}
+.p-chart{width:100%;height:auto;display:block;font-family:'Figtree',system-ui,sans-serif}
+.p-seg4{display:inline-flex;gap:4px;flex-wrap:wrap}
+.p-seg4 button{min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid #D7CFC2;background:#FFFFFF;color:#1B2A2A;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.p-seg4 button:hover{border-color:#1F5D5A}
+.p-seg4 button[aria-pressed="true"]{background:#1F5D5A;color:#FFFFFF;border-color:#1F5D5A}
+.p-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #D7CFC2;background:#FFFFFF;color:#1F5D5A;font-weight:600;font-size:14px;cursor:pointer}
+.p-chip[aria-pressed="true"]{background:#1F5D5A;color:#FFFFFF;border-color:#1F5D5A}
+.p-big{margin:6px 0 0;font-family:'Outfit',system-ui,sans-serif;font-weight:700;font-size:38px;letter-spacing:-0.03em;line-height:1;color:#1B2A2A}
+.p-big span{font-size:16px;font-weight:600;color:#4F6260;letter-spacing:0;margin-left:4px}
+.p-sub{margin:6px 0 0;font-size:13px;color:#4F6260}
+.p-ring{width:72px;height:72px;flex:none}
+.p-ring circle.track{fill:none;stroke:#EAE2D6;stroke-width:8}
+.p-ring circle.val{fill:none;stroke-width:8;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}
+.p-bars{display:flex;flex-direction:column;gap:5px;min-width:160px;flex:1 1 200px}
+.p-bar{height:10px;border-radius:999px;background:#F1EBE1;position:relative;overflow:hidden}
+.p-bar i{display:block;height:100%;border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.p-bar.start i{background:#B9B1A4}
+.p-ticks{display:flex;justify-content:space-between;font-size:11px;color:#4F6260}
+.p-stack{display:flex;height:22px;border-radius:999px;overflow:hidden;background:#F1EBE1}
+.p-stack i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.p-lv1{background:#D7CFC2}.p-lv2{background:#F7B57E}.p-lv3{background:#7FC4BC}.p-lv4{background:#1F5D5A}
+.p-spark{width:120px;height:34px;flex:none}
+.p-prog{height:8px;border-radius:999px;background:#F1EBE1;overflow:hidden}
+.p-prog i{display:block;height:100%;background:linear-gradient(90deg,#2A7A74,#9FD3C8);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* === moderne laag (6 nov) === */
+.p-root{position:relative;isolation:isolate;background:#FAF7F2}
+.p-root::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 85% -10%,rgba(43,179,163,.16),transparent 60%),radial-gradient(45% 35% at -5% 100%,rgba(240,134,43,.12),transparent 60%),#FAF7F2}
+.p-banner{background:rgba(251,227,204,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(247,181,126,.7)}
+.p-seg{background:rgba(92,42,14,.07);box-shadow:inset 0 1px 2px rgba(92,42,14,.08)}
+.p-seg button[aria-pressed="true"]{background:#1F5D5A;color:#FAF7F2;box-shadow:0 6px 14px -8px rgba(31,93,90,.8)}
+.p-side{gap:18px}
+.p-nav{gap:4px}
+.p-nav button{border-radius:14px;min-height:48px;padding:0 12px;gap:12px;font-weight:500}
+.p-nav button[aria-current="page"]{background:linear-gradient(135deg,#276E6A,#1F5D5A 70%);color:#FAF7F2;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px -14px rgba(31,93,90,.8)}
+.p-nav .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(31,93,90,.07);color:#1F5D5A;flex:none;transition:background .2s ease,color .2s ease}
+.p-nav button[aria-current="page"] .ic{background:rgba(255,255,255,.14);color:#FAF7F2}
+.p-nav button:hover .ic{background:rgba(31,93,90,.12)}
+.p-card{border-radius:20px;border:1px solid rgba(234,226,214,.9);box-shadow:0 1px 2px rgba(27,42,42,.03),0 12px 32px -26px rgba(27,42,42,.25);transition:box-shadow .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.p-dark{background:linear-gradient(145deg,#276E6A 0%,#1F5D5A 55%,#174A4A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 40px -28px rgba(31,93,90,.9);border-color:transparent;position:relative;overflow:hidden}
+.p-dark::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(43,179,163,.35),transparent 65%);pointer-events:none}
+.p-h1{font-weight:800;letter-spacing:-0.04em}
+.p-big{background:linear-gradient(135deg,#1F5D5A,#2BB3A3);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block}
+.p-big span{-webkit-text-fill-color:#4F6260;color:#4F6260}
+.p-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px -12px rgba(31,93,90,.7);background:linear-gradient(135deg,#276E6A,#1F5D5A 70%)}
+.p-btn:hover{background:linear-gradient(135deg,#2A7A74,#246864 70%)}
+.p-btn-primary{background:#F0862B;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px -12px rgba(240,134,43,.8)}
+.p-btn-primary:hover{background:#DB7620}
+.p-btn-ghost{background:rgba(255,255,255,.6);box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.p-btn-ghost:hover{background:#FFFFFF;border-color:#1F5D5A}
+.p-row{border-radius:16px;border-color:rgba(241,235,225,.9);box-shadow:0 1px 2px rgba(27,42,42,.03);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .2s ease}
+.p-row.sel:hover{transform:translateY(-2px);box-shadow:0 14px 28px -22px rgba(31,93,90,.5);border-color:#BFE0D8}
+.p-pill{box-shadow:inset 0 0 0 1px rgba(27,42,42,.04)}
+.p-prog i,.p-bar i{background-image:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0))}
+.p-ring circle.val{filter:drop-shadow(0 2px 3px rgba(27,42,42,.12))}
+.p-domcard{border-radius:22px}
+.p-bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 24px}
+.p-bg dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2A7A74;margin-bottom:4px}
+.p-bg dd{margin:0;line-height:1.5}
+.p-field input,.p-field select,.p-field textarea{border-radius:14px;background:rgba(255,255,255,.9)}
+.p-modal{border-radius:24px;box-shadow:0 40px 80px -30px rgba(6,26,30,.6)}
+.p-empty{border-radius:20px;background:rgba(255,255,255,.4)}
+.p-day{border-radius:16px}
+
+/* === portaal v3 (10 nov) === */
+.p-root::before{background:radial-gradient(60% 40% at 85% -10%,rgba(43,179,163,.18),transparent 60%),radial-gradient(45% 35% at -5% 100%,rgba(240,134,43,.12),transparent 60%),#F7F4EE}
+.p-side{background:linear-gradient(180deg,#154746 0%,#0D3534 100%);color:#DCEBE8;border-radius:0 28px 28px 0;box-shadow:0 30px 60px -40px rgba(0,0,0,.6);position:relative;isolation:isolate;overflow:hidden}
+.p-side::before{content:"";position:absolute;z-index:-1;width:320px;aspect-ratio:1;right:-140px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(43,179,163,.4),transparent 65%);filter:blur(30px)}
+.p-side > div:first-child span{color:#FFFFFF!important}
+.p-side .p-card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#FFFFFF;box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.p-side .p-card p{color:#FFFFFF!important}
+.p-side .p-card p + p{color:#A9C9C3!important}
+.p-side .p-card span[aria-hidden]{background:#F0862B!important;color:#FFFFFF!important}
+.p-nav button{color:#CFE1DD;border-radius:16px}
+.p-nav button:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.p-nav button[aria-current="page"]{background:rgba(255,255,255,.14);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 10px 22px -16px rgba(0,0,0,.6)}
+.p-nav .ic{background:rgba(255,255,255,.08);color:#9FD3C8}
+.p-nav button[aria-current="page"] .ic{background:#F0862B;color:#FFFFFF}
+.p-nav button:hover .ic{background:rgba(255,255,255,.14)}
+.p-side .p-nc{color:#8FB1AB;border-color:rgba(255,255,255,.2)}
+.p-side .p-btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#FFFFFF}
+.p-side .p-btn-ghost:hover{background:rgba(255,255,255,.16);border-color:#FFFFFF}
+.p-side > div[style*="margin-top:auto"]{color:#A9C9C3!important}
+.p-h1{font-weight:800;letter-spacing:-0.045em}
+.p-card{border-radius:22px}
+.p-dark{background:linear-gradient(145deg,#276E6A 0%,#1F5D5A 55%,#0D3534 100%)}
+.p-banner{background:rgba(255,244,234,.9);border-bottom-color:rgba(240,134,43,.35)}
+.p-seg button[aria-pressed="true"]{background:#0D3534}
+@media (max-width:900px){.p-side{border-radius:0 0 28px 28px}}
+.p-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.p-kpi{background:#FFFFFF;border:1px solid #E6DED2;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.p-kpi strong{font-size:28px;line-height:1.1;color:#12302F;font-weight:700;overflow-wrap:anywhere}
+.p-kpi strong.sm{font-size:19px}
+.p-kpi.warn{border-color:#F0B37A;background:#FFF7EE}
+.p-kpi span{font-size:13.5px;color:#4F6260;line-height:1.4}
+.p-sub{margin:0;font-size:14px;color:#4F6260;line-height:1.5}
+.p-steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.p-steps li{display:flex;gap:12px;position:relative;padding:0 0 14px}
+.p-steps li::before{content:"";position:absolute;left:8px;top:18px;bottom:-2px;width:2px;background:#E6DED2}
+.p-steps li:last-child::before{display:none}
+.p-steps .dot{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #C9BFB0;background:#FFFFFF;margin-top:2px;position:relative;z-index:1}
+.p-steps li.done .dot{background:#2A7A74;border-color:#2A7A74}
+.p-steps li.done::before{background:#2A7A74}
+.p-steps li.next .dot{border-color:#F0862B;box-shadow:0 0 0 4px rgba(240,134,43,.18)}
+.p-split{display:flex;height:34px;border-radius:12px;overflow:hidden;font-size:13px;font-weight:600}
+.p-split i,.p-split b{display:flex;align-items:center;justify-content:center;font-style:normal;white-space:nowrap;padding:0 8px;min-width:0}
+.p-split i{background:#1F5D5A;color:#FFFFFF}
+.p-split b{background:#E7F3F0;color:#12302F}
+.p-linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:#12302F;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.p-linkbtn:focus-visible{outline:3px solid #F0862B;outline-offset:2px;border-radius:4px}
+.p-click{cursor:pointer}
+.p-click:hover td{background:#FAF7F2}
+.p-stackwrap{overflow-x:auto}
+.p-tstack{min-width:760px}
+@media (max-width:700px){.p-tstack,.p-tstack tbody{display:block;min-width:0;height:auto!important;overflow:visible!important}.p-tstack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.p-tstack tr{display:block;border:1px solid #E6DED2;border-radius:16px;padding:6px 14px;margin-bottom:10px;background:#FFFFFF}.p-tstack td{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #F1EBE1;text-align:right}.p-tstack td:last-child{border-bottom:0}.p-tstack td::before{content:attr(data-label);font-size:13px;color:#4F6260;font-weight:600;text-align:left;flex:0 0 auto}.p-tstack td[data-label="Deelnemer"]{font-size:16px}}
+.p-mod{display:flex;flex-direction:column;gap:10px;border-top:5px solid #2A7A74}
+.p-wbar{display:flex;height:44px;border-radius:12px;overflow:hidden;gap:3px}
+.p-wbar i{display:block;min-width:6px}
+.p-trend:empty{display:none}
+.p-dark .p-btn-ghost{background:rgba(255,255,255,.08);color:#FFFFFF;border-color:rgba(234,244,241,.5)}.p-dark .p-btn-ghost:hover{background:rgba(255,255,255,.16)}
+.p-lw-de{color:#1F5D5A;font-weight:800}.p-lw-het{color:#B4530F;font-weight:800}
+.p-wlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.p-wlist li{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #EAE2D6;border-radius:14px;background:#FFFFFF}
+.p-say{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #CFE3DE;background:#E7F3F0;cursor:pointer;font-size:17px;line-height:1}
+.p-say:hover{background:#D6EAE5}.p-say:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
+.p-nivs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.p-niv{border:1.5px solid #EAE2D6;border-radius:16px;padding:16px;background:#FFFFFF;display:flex;flex-direction:column;align-items:flex-start}
+.p-niv.on{border-color:#2A7A74;background:#F1F8F6;box-shadow:0 0 0 3px rgba(42,122,116,.15)}
+.p-oefq{display:flex;flex-direction:column;gap:14px}
+.p-oefctx{margin:0;padding:14px 16px;border-radius:14px;background:#FAF7F2;font-size:18px;line-height:1.55}
+.p-opt{text-align:left;font:inherit;font-size:17px;padding:14px 16px;min-height:52px;border-radius:14px;border:1.5px solid #E0D7CA;background:#FFFFFF;color:#12302F;cursor:pointer}
+.p-opt:hover{border-color:#2A7A74}.p-opt:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
+.p-opt.sel{border-color:#2A7A74;background:#F1F8F6;font-weight:600}
+.p-opt.goed{border-color:#1F7A4D;background:#E9F7EF;font-weight:700}.p-opt.goed::after{content:"  ✓";color:#1F7A4D}
+.p-opt.fout{border-color:#B42318;background:#FDECEA}.p-opt.fout::after{content:"  ✗";color:#B42318}
+.p-order-ans{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:2px dashed #CFE3DE;border-radius:14px;background:#F8FBFA}
+.p-order-pool{display:flex;flex-wrap:wrap;gap:8px}
+.p-tok{font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border-radius:12px;border:1.5px solid #E0D7CA;background:#FFFFFF;color:#12302F;cursor:pointer;text-align:left}
+.p-tok.on{background:#1F5D5A;border-color:#1F5D5A;color:#FFFFFF}
+.p-tok:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
+.p-fb{padding:14px 16px;border-radius:14px;line-height:1.5}.p-fb.goed{background:#E9F7EF;color:#14532D}.p-fb.fout{background:#FDECEA;color:#7A1A12}.p-fb.info{background:#E7F3F0;color:#12302F}
+.p-erk{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 10px;border-radius:9px;background:#12302F;color:#FFFFFF;font-weight:800;font-size:15px;letter-spacing:.02em}
+.p-erk.sm{min-width:30px;height:22px;padding:0 6px;font-size:12px;border-radius:6px;background:#E7F3F0;color:#12302F;vertical-align:2px}
+.p-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.p-vg{height:40px;border-radius:10px;border:1.5px solid #E0D7CA;background:#FFFFFF;font:inherit;font-weight:700;cursor:pointer;color:#12302F;position:relative}
+.p-vg.done{background:#E7F3F0;border-color:#2A7A74}
+.p-vg.cur{outline:3px solid #F0862B;outline-offset:1px}
+.p-vg.flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#D9622B}
+.p-vg:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
+
+/* binding werkgever en werknemer */
+.p-bind{margin-top:16px;border-radius:18px;padding:18px;background:linear-gradient(160deg,#FFF6EC,#FFFFFF 75%);border:1px solid #F5DEC4}
+.p-bind h3{margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:18px;letter-spacing:-0.02em}
+.p-bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px}
+.p-bbox{background:#FFFFFF;border:1px solid #EFE6DA;border-radius:14px;padding:14px}
+.p-weeks{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.p-wk{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:#4F6260;min-width:58px}
+.p-wk i{width:16px;height:16px;border-radius:50%;background:#E6EEEC;display:block}
+.p-wkrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.p-wkrow>span:first-child{min-width:110px;font-size:13px;font-weight:600}
+.p-opts{display:flex;gap:6px;flex-wrap:wrap}
+.p-groei{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;counter-reset:g}
+.p-groei li{position:relative;padding-left:30px;line-height:1.45;font-size:14.5px;counter-increment:g}
+.p-groei li::before{content:counter(g);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#E7F3F0;color:#1F5D5A;font-weight:700;font-size:12px;display:grid;place-items:center}
+.p-groei li:first-child::before{background:#F0862B;color:#fff}
+.p-lof{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.p-lof li{padding:10px 12px;border-radius:12px;background:#F6F3EE;font-size:14.5px;line-height:1.45}
+.p-lof small{display:block;color:#4F6260;font-size:12px;margin-bottom:2px}
+.p-balert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#7A1C14;font-size:14px;line-height:1.45;margin-top:10px}
+
+
+/* intake-overzicht */
+.p-irow{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2.2fr) auto;gap:12px 18px;align-items:center}
+.p-irow-who{display:flex;gap:12px;align-items:center}
+.p-iav{flex:none;width:40px;height:40px;border-radius:50%;background:#E7F3F0;color:#1F5D5A;display:grid;place-items:center;font-weight:700}
+.p-isteps{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.p-isteps dt{font-size:12px;color:#4F6260;margin-bottom:4px}
+.p-isteps dd{margin:0}
+.p-isteps .p-pill{white-space:normal;line-height:1.3}
+.p-iacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.p-iflow{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.p-iflow li{padding:12px 14px;border-radius:14px;background:#FFFFFF;border:1px solid #EFE6DA;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.p-iflow b{width:24px;height:24px;border-radius:50%;background:#F0862B;color:#FFFFFF;display:grid;place-items:center;font-size:12px;margin-bottom:4px}
+.p-iflow span{font-weight:400;font-size:13px;color:#4F6260}
+@media (max-width:980px){.p-irow{grid-template-columns:1fr}.p-iacts{justify-content:flex-start}}
+@media (max-width:620px){.p-isteps,.p-iflow{grid-template-columns:1fr 1fr}}
+/* rustiger dashboard (5 dec) */
+.p-todolist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.p-todolist li{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:#FAF7F2;border:1px solid #EFE6DA}
+.p-todo-nr{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#F0862B;color:#FFFFFF;font-weight:700}
+.p-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:4px;border-radius:999px;background:#F4EFE7;width:fit-content;max-width:100%}
+.p-tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;font:600 14px/1 'Figtree',system-ui,sans-serif;color:#4F6260;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.p-tabs button[aria-pressed="true"]{background:#FFFFFF;color:#1F5D5A;box-shadow:0 1px 2px rgba(15,31,31,.08),0 6px 14px -10px rgba(15,31,31,.35)}
+.p-tabbadge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#F0862B;color:#FFFFFF;font-size:12px;display:inline-grid;place-items:center}
+.p-brow{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.p-brow>.p-linkbtn{flex:1 1 160px;text-align:left}
+.p-bdots{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.p-bdots i{width:13px;height:13px;border-radius:50%;display:block}
+.p-bdl{font-size:12px;color:#4F6260;margin:0 4px 0 8px}
+.p-bdl:first-child{margin-left:0}
+.p-lof1{margin:0;padding:10px 12px;border-radius:12px;background:#F6F3EE;font-size:14.5px;line-height:1.45}
+.p-lof1 small{display:block;color:#4F6260;font-size:12px;margin-bottom:2px}
+.p-inp{flex:1 1 180px;min-height:40px;padding:0 12px;border-radius:12px;border:1.5px solid #D7CFC2;font:inherit;font-size:15px;background:#FFFFFF}
+.p-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* nulmeting, leerbaarheidstest, trajectindicatie */
+.p-nmnav{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 4px}
+.p-nmnav button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #E4DCCF;background:#FFFFFF;font:600 13px/1 'Figtree',system-ui,sans-serif;color:#4F6260;cursor:pointer}
+.p-nmnav button.done{border-color:#BFE3D7;background:#E7F3F0;color:#1F5D5A}
+.p-nmnav button.now{background:#1F5D5A;border-color:#1F5D5A;color:#FFFFFF}
+.p-card.miss{border:2px solid #B42318}
+.p-nmdoms{display:grid;gap:10px;margin:4px 0 4px}
+.p-nmdom{display:grid;grid-template-columns:minmax(140px,1.1fr) 2fr minmax(130px,auto);gap:12px;align-items:center;font-size:14.5px}
+.p-nmdom strong{font-size:13.5px;text-align:right}
+.p-nmblok{margin-top:16px;border-top:1px solid #F1EBE1;padding-top:14px}
+.p-pad{list-style:none;margin:8px 0 10px;padding:0}
+.p-pad li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:0 0 14px;position:relative}
+.p-pad li::before{content:"";position:absolute;left:16px;top:32px;bottom:2px;width:2px;background:#E6EEEC}
+.p-pad li:last-child::before{display:none}
+.p-pad p{margin:0;line-height:1.45}
+.p-pad-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#FFFFFF;border:2px solid #CFE3DD;color:#1F5D5A;position:relative;z-index:1}
+.p-pad li.done .p-pad-n{background:#1F7A4D;border-color:#1F7A4D;color:#FFFFFF}
+.p-pad li.now .p-pad-n{background:#F0862B;border-color:#F0862B;color:#FFFFFF}
+.p-ltimgs{display:flex;gap:16px;flex-wrap:wrap}
+.p-ltimgs:empty{display:none}
+.p-ltimgs figure{margin:0;width:120px;text-align:center;font-weight:600;font-size:13px;line-height:1.35}
+.p-ltimgs img{width:84px;height:84px;display:block;margin:0 auto 6px}
+.p-ltimg{width:110px;height:110px;display:block;margin:0 0 10px}
+.p-ltlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.p-ltlist:empty{display:none}
+.p-ltlist li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;font-size:17px}
+.p-ltlist i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#FFFFFF}
+.p-hint{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#FFF6EC;border:1px solid #F5DEC4;line-height:1.5}
+.p-doc{font-size:15px;line-height:1.55;color:#1B2A2A}
+.p-doc h3{font-family:'Outfit',system-ui,sans-serif;font-size:24px;margin:2px 0 12px}
+.p-doc h4{font-family:'Outfit',system-ui,sans-serif;font-size:17px;margin:22px 0 8px;color:#1F5D5A}
+.p-doc table{width:100%;border-collapse:collapse;font-size:14px}
+.p-doc th,.p-doc td{text-align:left;padding:6px 8px;border-bottom:1px solid #EEE7DB;vertical-align:top}
+.p-doc th{width:34%;color:#4F6260;font-weight:600}
+.p-doc td:first-child{width:50%}
+.p-doc ul,.p-doc ol{margin:6px 0;padding-left:20px}
+.p-doc-logo{margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:800;color:#1F5D5A}
+.p-doc-dom{margin-bottom:12px}
+.p-doc-toel{margin:6px 0 0;font-size:14px;color:#4F6260;font-style:italic}
+@media (max-width:560px){.p-nmdom{grid-template-columns:1fr auto}.p-nmdom .p-bar{grid-column:1/-1;grid-row:2}}
+@media print{body *{visibility:hidden!important}.p-nmdoc,.p-nmdoc *{visibility:visible!important}.p-overlay{position:static!important;background:none!important;backdrop-filter:none!important}.p-nmdoc{position:absolute!important;left:0;top:0;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;animation:none!important}.p-noprint{display:none!important}}
+
+/* ===== v5 (5 dec): rustig, modern, minder ruis ===== */
+.p-root,body{background:#F5F3EF}
+.p-banner{padding:8px max(16px,2.5vw)!important;font-size:13px;row-gap:6px!important}
+.p-banner .p-seg button{min-height:32px;padding:0 12px;font-size:13px}
+.p-banner-sub{opacity:.75;font-size:12.5px}
+@media (max-width:700px){.p-banner-sub{display:none}}
+.p-main{padding-top:30px}
+.p-h1{font-size:clamp(26px,2.6vw,34px)!important;letter-spacing:-0.03em!important;line-height:1.12!important}
+.p-h2{font-size:18px;letter-spacing:-0.015em}
+.p-label{font-weight:600;letter-spacing:.08em}
+.p-card{border:0!important;box-shadow:0 1px 2px rgba(15,31,31,.04),0 10px 28px -22px rgba(15,31,31,.22);padding:24px}
+.p-side .p-card{border:1px solid rgba(255,255,255,.12)!important}
+.p-row{border-color:transparent;background:#F8F6F2;box-shadow:none}
+.p-row.sel:hover{background:#EEF6F3}
+.p-kpi{border:0;box-shadow:0 1px 2px rgba(15,31,31,.04),0 10px 28px -22px rgba(15,31,31,.22)}
+.p-kpi strong{font-family:'Outfit',system-ui,sans-serif;letter-spacing:-0.02em}
+.p-pill{font-size:12px}
+.p-main p[style*="font-size:12px"],.p-main p[style*="font-size:13px"]{color:#7B8986!important}
+.p-empty{border-width:1px;padding:20px;font-size:14.5px}
+.p-intro{margin:6px 0 18px;max-width:74ch}
+.p-intro summary{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(15,31,31,.06);cursor:pointer;font-size:13.5px;font-weight:600;color:#1F5D5A;list-style:none}
+.p-intro summary::-webkit-details-marker{display:none}
+.p-intro summary::before{content:"i";width:18px;height:18px;border-radius:50%;background:#E7F3F0;color:#1F5D5A;display:grid;place-items:center;font:700 11px/1 'Outfit',system-ui,sans-serif}
+.p-intro[open] summary{background:#1F5D5A;color:#FFFFFF}
+.p-intro p{margin:10px 0 0;color:#4F6260;line-height:1.55;font-size:15px}
+.p-tjtabs{margin-bottom:18px}
+
+/* echt portaal (stap 3a) */
+.mp-skip{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 14px;border-radius:10px;background:#0D3534;color:#FFFFFF;font-weight:600}
+.mp-skip:focus{top:12px}
+.mp-midden{min-height:100vh;display:grid;place-items:center;padding:24px}
+.mp-uitkaart{max-width:480px;width:100%;padding:clamp(24px,4vw,36px)}
+.mp-melding{margin:0 0 16px;padding:12px 16px;border-radius:14px;line-height:1.5;font-weight:600;border:1px solid}
+.mp-melding.fout{background:#FDECEA;border-color:#F4B4AE;color:#8A1C12}
+.mp-melding.ok{background:#E9F4F1;border-color:#9FD3C8;color:#17494A}
+.mp-melding.info{background:#FFFFFF;border-color:#EAE2D6;color:#1B2A2A}
+.mp-tellers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mp-tellers div{display:flex;flex-direction:column;gap:2px}
+.mp-tellers strong{font:800 34px/1 'Outfit',system-ui,sans-serif;letter-spacing:-0.03em;color:#FFFFFF}
+.mp-tellers span{font-size:13px;color:#D6EAE5}
+.mp-kop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.mp-form{display:flex;flex-direction:column;gap:16px;max-width:620px}
+.mp-let{padding:12px 16px;border-radius:14px;background:#FBE3CC;color:#5C2A0E;line-height:1.5}
+.mp-opt{font-weight:400;color:#4F6260}
+.mp-drow{justify-content:space-between}
+.p-main:focus{outline:none}
+#mp-titel:focus{outline:none}
+</style>
+</helmet>
+<div class="p-root">
+<a href="#inhoud" class="mp-skip">Naar de inhoud</a>
+
+<sc-if value="{{s.laden}}" hint-placeholder-val="{{ false }}">
+<div class="mp-midden"><p aria-live="polite" style="margin:0;color:#4F6260">Even geduld…</p></div>
+</sc-if>
+
+<sc-if value="{{s.uit}}" hint-placeholder-val="{{ false }}">
+<div class="mp-midden">
+<section class="p-card mp-uitkaart" aria-labelledby="mp-uit-titel">
+<p class="p-label" style="margin:0 0 8px">Portaal Verbind&amp;GO</p>
+<h1 id="mp-uit-titel" class="p-h1" style="margin-bottom:10px">Log eerst in</h1>
+<div class="mp-meldplek"><sc-if value="{{melding}}" hint-placeholder-val="{{ false }}"><p role="alert" class="mp-melding {{melding.soort}}">{{melding.tekst}}</p></sc-if></div>
+<p style="margin:0 0 18px;color:#4F6260;line-height:1.6">Je bent niet (meer) ingelogd. Log in met je e-mailadres, wachtwoord en, als begeleider, de code uit je app.</p>
+<a class="p-btn p-btn-primary" href="inloggen.html">Naar inloggen</a>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{s.app}}" hint-placeholder-val="{{ true }}">
+<div class="p-shell">
+<aside class="p-side">
+<a href="index.html" style="display:flex;align-items:center;gap:10px;padding:6px 10px;text-decoration:none" aria-label="Verbind&amp;GO, naar de website">
+<svg width="30" height="30" viewBox="0 0 38 38" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="2.6"><path d="M3 7c11 0 12 12 20 12" stroke="#2A7A74"/><path d="M3 31c11 0 12-12 20-12" stroke="#2BB3A3"/><path d="M3 19h29" stroke="#1F5D5A"/></g><circle cx="33" cy="19" r="3.6" fill="#F0862B"/></svg>
+<span style="font-family:'Outfit',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.03em;color:#FFFFFF">Verbind<span style="color:#F0862B">&amp;</span>GO</span>
+</a>
+<div class="p-card" style="padding:16px;display:flex;gap:12px;align-items:center">
+<span aria-hidden="true" style="width:42px;height:42px;border-radius:50%;background:#1F5D5A;color:#9FD3C8;display:grid;place-items:center;font-weight:700;flex:none">{{me.init}}</span>
+<div style="min-width:0"><p style="margin:0;font-weight:600;line-height:1.2">{{me.naam}}</p><p style="margin:2px 0 0;font-size:13px;color:#4F6260">{{me.rolNaam}}</p></div>
+</div>
+<nav class="p-nav" aria-label="Portaalmenu">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="2"><button type="button" aria-current="{{n.current}}" onClick="{{n.go}}"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="{{n.icon}}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{n.label}}</button></sc-for>
+</nav>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 10px">
+<button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{uitloggen}}" style="align-self:flex-start">Uitloggen</button>
+<p style="margin:0;font-size:12.5px;line-height:1.5;color:#D6EAE5">Na {{stilMin}} minuten zonder activiteit log je automatisch uit.</p>
+</div>
+</aside>
+
+<main class="p-main" id="inhoud" tabindex="-1">
+<div class="mp-meldplek"><sc-if value="{{melding}}" hint-placeholder-val="{{ false }}"><p role="alert" class="mp-melding {{melding.soort}}">{{melding.tekst}}</p></sc-if></div>
+
+<sc-if value="{{v.dash}}" hint-placeholder-val="{{ true }}">
+<p class="p-label" style="margin:0 0 8px">Overzicht · {{vandaag}}</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:24px">{{groet}}, {{me.voornaam}}</h1>
+<div class="p-grid">
+<section class="p-card" aria-labelledby="mp-afspr">
+<h2 class="p-label" id="mp-afspr" style="margin:0 0 12px">Komende afspraken (14 dagen)</h2>
+<sc-if value="{{afspr.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Geen afspraken in de komende twee weken.</div></sc-if>
+<ul class="p-list"><sc-for list="{{afspr.items}}" as="a" hint-placeholder-count="2"><li class="p-row"><div><p style="margin:0;font-weight:600">{{a.wanneer}} · {{a.titel}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{a.deelnemer}} · {{a.waar}}</p></div><span class="p-pill {{a.cls}}">{{a.statusNaam}}</span></li></sc-for></ul>
+</section>
+<section class="p-card p-dark" aria-labelledby="mp-tel">
+<h2 class="p-label" id="mp-tel" style="margin:0 0 12px">Mijn deelnemers</h2>
+<div class="mp-tellers">
+<div><strong>{{tel.intake}}</strong><span>intake</span></div>
+<div><strong>{{tel.actief}}</strong><span>actief</span></div>
+<div><strong>{{tel.klaar}}</strong><span>afgerond of gestopt</span></div>
+</div>
+<button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{naarNieuw}}" style="margin-top:16px">Nieuwe deelnemer</button>
+</section>
+</div>
+<section class="p-card" style="margin-top:16px" aria-labelledby="mp-recent">
+<div class="mp-kop"><h2 class="p-h2" id="mp-recent">Mijn deelnemers</h2><sc-if value="{{lijst.meer}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{naarLijst}}">Alle {{lijst.n}} bekijken</button></sc-if></div>
+<sc-if value="{{lijst.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Je hebt nog geen deelnemers. Kies "Nieuwe deelnemer" om er een toe te voegen.</div></sc-if>
+<ul class="p-list"><sc-for list="{{lijst.top}}" as="d" hint-placeholder-count="3"><li class="p-row mp-drow"><div><p style="margin:0;font-weight:600">{{d.naam}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{d.sub}}</p></div><span class="p-pill {{d.cls}}">{{d.statusNaam}}</span></li></sc-for></ul>
+</section>
+</sc-if>
+
+<sc-if value="{{v.lijst}}" hint-placeholder-val="{{ false }}">
+<p class="p-label" style="margin:0 0 8px">Deelnemers</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:18px">Mijn deelnemers</h1>
+<div class="mp-kop" style="margin-bottom:14px">
+<div class="p-field" style="flex:1 1 260px;max-width:420px"><label for="mp-zoek">Zoeken op naam</label><input id="mp-zoek" type="search" value="{{zoek}}" onChange="{{opZoek}}" autocomplete="off" maxlength="80"></div>
+<button type="button" class="p-btn p-btn-primary" onClick="{{naarNieuw}}" style="align-self:flex-end">Nieuwe deelnemer</button>
+</div>
+<section class="p-card" aria-label="Lijst met deelnemers">
+<sc-if value="{{lijst.geenGevonden}}" hint-placeholder-val="{{ false }}"><div class="p-empty">{{lijst.leegTekst}}</div></sc-if>
+<ul class="p-list"><sc-for list="{{lijst.gefilterd}}" as="d" hint-placeholder-count="4"><li class="p-row mp-drow"><div><p style="margin:0;font-weight:600">{{d.naam}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{d.sub}}</p></div><span class="p-pill {{d.cls}}">{{d.statusNaam}}</span></li></sc-for></ul>
+</section>
+</sc-if>
+
+<sc-if value="{{v.nieuw}}" hint-placeholder-val="{{ false }}">
+<p class="p-label" style="margin:0 0 8px">Deelnemers</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Nieuwe deelnemer</h1>
+<p style="margin:0 0 18px;color:#4F6260;line-height:1.6;max-width:62ch">Je wordt zelf de begeleider van deze deelnemer. Alleen de naam is verplicht; de rest kun je later aanvullen.</p>
+<form class="p-card mp-form" onSubmit="{{opslaanNieuw}}" novalidate>
+<div class="mp-let" role="note"><strong>Let op:</strong> vul geen BSN, medische gegevens of de reden van een uitkering in. Die horen niet in het portaal.</div>
+<div class="p-field"><label for="mp-naam">Naam (verplicht)</label><input id="mp-naam" type="text" value="{{f.naam}}" onChange="{{op.naam}}" maxlength="120" autocomplete="off"></div>
+<div class="p-field"><label for="mp-status">Status</label><select id="mp-status" value="{{f.status}}" onChange="{{op.status}}"><option value="intake">Intake</option><option value="actief">Actief</option></select></div>
+<div class="p-field"><label for="mp-fase">Fase <span class="mp-opt">(niet verplicht)</span></label><input id="mp-fase" type="text" value="{{f.fase}}" onChange="{{op.fase}}" maxlength="120" placeholder="Bijvoorbeeld: kennismaken"></div>
+<div class="p-field"><label for="mp-focus">Focus <span class="mp-opt">(niet verplicht)</span></label><input id="mp-focus" type="text" value="{{f.focus}}" onChange="{{op.focus}}" maxlength="200" placeholder="Bijvoorbeeld: werktaal en vaktaal logistiek"></div>
+<div class="p-field"><label for="mp-werk">Functie of werkplek <span class="mp-opt">(niet verplicht)</span></label><input id="mp-werk" type="text" value="{{f.werk}}" onChange="{{op.werk}}" maxlength="160"></div>
+<div class="p-field"><label for="mp-start">Startdatum <span class="mp-opt">(niet verplicht)</span></label><input id="mp-start" type="date" value="{{f.start}}" onChange="{{op.start}}"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+<button type="submit" class="p-btn p-btn-primary" disabled="{{busyAttr}}" aria-busy="{{busyAria}}">{{opslaanLabel}}</button>
+<button type="button" class="p-btn p-btn-ghost" onClick="{{naarLijst}}">Annuleren</button>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{v.binnenkort}}" hint-placeholder-val="{{ false }}">
+<p class="p-label" style="margin:0 0 8px">Mijn overzicht</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Hallo {{me.voornaam}}</h1>
+<section class="p-card"><p style="margin:0;line-height:1.6">Je overzicht is nog niet klaar. Binnenkort zie je hier je afspraken, je doelen en je documenten. Vragen? Bel of mail je begeleider.</p></section>
+</sc-if>
+</main>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+/* Verbind&GO — echt portaal (stap 3a). Gegevens uit Supabase; toegang wordt in de database afgedwongen (RLS). */
+const MFA_ROLLEN = ['begeleider', 'beheerder'];
+const BEGELEIDEND = ['begeleider', 'beheerder'];
+const ROLNAAM = { deelnemer: 'Deelnemer', begeleider: 'Begeleider', werkgever: 'Werkgever', gemeente: 'Contactpersoon gemeente', beheerder: 'Beheerder en begeleider' };
+const STATUS = { intake: ['Intake', 'p-info'], actief: ['Actief', 'p-ok'], afgerond: ['Afgerond', 'p-mute'], gestopt: ['Gestopt', 'p-mute'] };
+const AFSPR = { gepland: ['Gepland', 'p-info'], bevestigd: ['Bevestigd', 'p-ok'], wijziging_aangevraagd: ['Wijziging gevraagd', 'p-warn'], afgerond: ['Afgerond', 'p-mute'], geannuleerd: ['Geannuleerd', 'p-err'] };
+const STIL_MIN = 30;
+const ICON = {
+  dash: 'M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-4H4v4Zm10-16v4h6V4h-6Z',
+  lijst: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm13 9v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8'
+};
+let SB = null;
+function client() {
+  if (SB) return SB;
+  const cfg = window.SITE_CONFIG || {};
+  if (!window.supabase || !window.supabase.createClient || !cfg.supabaseUrl || !cfg.supabaseKey) return null;
+  SB = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, {
+    auth: { flowType: 'implicit', detectSessionInUrl: false, persistSession: true, autoRefreshToken: true, storage: window.sessionStorage, storageKey: 'vg-portaal' }
+  });
+  return SB;
+}
+function foutTekst(err) {
+  const m = (err && (err.message || '')) || '';
+  if (/geen_toegang|permission|42501|JWT|jwt/i.test(m + (err && err.code || ''))) return 'Je hebt hiervoor geen toegang. Log opnieuw in.';
+  if (/naam_ongeldig/.test(m)) return 'Vul een naam in (maximaal 120 tekens).';
+  if (/fetch|network|netwerk/i.test(m)) return 'Er is geen verbinding. Controleer je internet en probeer het opnieuw.';
+  return 'Er ging iets mis. Probeer het opnieuw. Lukt het niet? Mail naar info@verbindengo.nl.';
+}
+const DAGFMT = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+const KORTFMT = new Intl.DateTimeFormat('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
+const TIJDFMT = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit' });
+const DATUMFMT = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+function groet() { const h = new Date().getHours(); return h < 12 ? 'Goedemorgen' : h < 18 ? 'Goedemiddag' : 'Goedenavond'; }
+const LEEG = { naam: '', status: 'intake', fase: '', focus: '', werk: '', start: '' };
+
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false }; this._stil = 0; }
+componentDidMount() { this.start(); }
+uit(melding) {
+  clearTimeout(this._stil);
+  this.setState({ scr: 'uit', melding: melding || null, me: null, deelnemers: [], afspraken: [] });
+}
+async start() {
+  const sb = client();
+  if (!sb) { this.uit({ soort: 'fout', tekst: 'Het portaal kon niet laden. Ververs de pagina.' }); return; }
+  sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT' && this.state.scr === 'app') this.uit({ soort: 'info', tekst: 'Je bent uitgelogd.' }); });
+  try {
+    const { data: sess } = await sb.auth.getSession();
+    if (!sess || !sess.session) { this.uit(); return; }
+    const { data: u, error: ue } = await sb.auth.getUser();
+    if (ue || !u || !u.user) { this.uit(); return; }
+    const rol = (u.user.app_metadata && u.user.app_metadata.rol) || '';
+    const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (MFA_ROLLEN.includes(rol) && !(aal && aal.currentLevel === 'aal2')) { location.replace('inloggen.html'); return; }
+    let wacht = ''; try { wacht = sessionStorage.getItem('vg-nieuw-wachtwoord') || ''; } catch (e) {}
+    if (wacht) { location.replace('inloggen.html'); return; }
+    const { data: prof, error: pe } = await sb.from('profielen').select('naam, rol, actief').eq('id', u.user.id).maybeSingle();
+    if (pe) throw pe;
+    if (!prof || !prof.actief) { location.replace('inloggen.html'); return; }
+    const voornaam = (prof.naam || '').trim().split(/\s+/)[0] || '';
+    const init = (prof.naam || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    this.setState({ scr: 'app', me: { id: u.user.id, naam: prof.naam, rol: prof.rol, voornaam, init }, view: BEGELEIDEND.includes(prof.rol) ? 'dash' : 'binnenkort' });
+    this.waakzaam();
+    if (BEGELEIDEND.includes(prof.rol)) await this.laad();
+  } catch (e) { this.uit({ soort: 'fout', tekst: foutTekst(e) }); }
+}
+/* Automatisch uitloggen na STIL_MIN minuten zonder activiteit. */
+waakzaam() {
+  const reset = () => { clearTimeout(this._stil); this._stil = setTimeout(async () => {
+    try { await client().auth.signOut({ scope: 'local' }); } catch (e) {}
+    this.uit({ soort: 'info', tekst: 'Je was ' + STIL_MIN + ' minuten niet actief. Daarom ben je uitgelogd.' });
+  }, STIL_MIN * 60 * 1000); };
+  if (!this._luistert) { ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { if (this.state.scr === 'app') reset(); }, { passive: true })); this._luistert = true; }
+  reset();
+}
+/* Alleen deelnemers waaraan ik als begeleider ben toegewezen (ook voor een beheerder). */
+async laad() {
+  const sb = client();
+  const me = this.state.me;
+  const { data: tw, error: te } = await sb.from('toewijzingen').select('deelnemer_id').eq('profiel_id', me.id).eq('rol', 'begeleider');
+  if (te) { this.setState({ melding: { soort: 'fout', tekst: foutTekst(te) } }); return; }
+  const ids = (tw || []).map(t => t.deelnemer_id);
+  if (!ids.length) { this.setState({ deelnemers: [], afspraken: [] }); return; }
+  const nu = new Date(); const tot = new Date(nu.getTime() + 14 * 864e5);
+  const [d, a] = await Promise.all([
+    sb.from('deelnemers').select('id, naam, status, fase, focus, functie_werkplek, startdatum, updated_at').in('id', ids).order('updated_at', { ascending: false }),
+    sb.from('afspraken').select('id, deelnemer_id, titel, start, locatie, online, status').in('deelnemer_id', ids).gte('start', nu.toISOString()).lte('start', tot.toISOString()).neq('status', 'geannuleerd').order('start').limit(20)
+  ]);
+  if (d.error || a.error) { this.setState({ melding: { soort: 'fout', tekst: foutTekst(d.error || a.error) } }); return; }
+  this.setState({ deelnemers: d.data || [], afspraken: a.data || [] });
+}
+naar(view) {
+  this.setState({ view, melding: null, busy: false, f: view === 'nieuw' ? Object.assign({}, LEEG) : this.state.f });
+  setTimeout(() => { const h = document.getElementById('mp-titel'); if (h) h.focus({ preventScroll: false }); }, 60);
+}
+renderVals() {
+const st = this.state, me = st.me || { naam: '', voornaam: '', init: '', rol: '' };
+const s = { laden: st.scr === 'laden', uit: st.scr === 'uit', app: st.scr === 'app' };
+const begeleidend = BEGELEIDEND.includes(me.rol);
+const v = { dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort' };
+const naamVan = {}; st.deelnemers.forEach(d => { naamVan[d.id] = d.naam; });
+const rij = d => {
+  const [sn, cls] = STATUS[d.status] || [d.status, 'p-mute'];
+  const delen = [d.fase, d.focus, d.functie_werkplek].filter(Boolean);
+  if (d.startdatum) delen.push('start ' + DATUMFMT.format(new Date(d.startdatum + 'T12:00:00')));
+  return { naam: d.naam, sub: delen.join(' · ') || 'Nog geen details', statusNaam: sn, cls };
+};
+const alle = st.deelnemers.map(rij);
+const z = (st.zoek || '').trim().toLowerCase();
+const gefilterd = z ? st.deelnemers.filter(d => d.naam.toLowerCase().includes(z)).map(rij) : alle;
+const tel = { intake: 0, actief: 0, klaar: 0 }; st.deelnemers.forEach(d => { if (d.status === 'intake') tel.intake++; else if (d.status === 'actief') tel.actief++; else tel.klaar++; });
+const afsprItems = st.afspraken.map(a => { const t = new Date(a.start); const [sn, cls] = AFSPR[a.status] || [a.status, 'p-mute']; return { wanneer: KORTFMT.format(t) + ' ' + TIJDFMT.format(t), titel: a.titel, deelnemer: naamVan[a.deelnemer_id] || '', waar: a.online ? 'Online' : (a.locatie || 'Locatie nog niet bekend'), statusNaam: sn, cls }; });
+const veld = k => e => this.setState({ f: Object.assign({}, this.state.f, { [k]: e.target.value }) });
+const nav = begeleidend ? [['dash', 'Overzicht', ICON.dash], ['lijst', 'Deelnemers', ICON.lijst]] : [['binnenkort', 'Overzicht', ICON.dash]];
+return {
+  s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
+  vandaag: DAGFMT.format(new Date()), groet: groet(),
+  nav: nav.map(([id, label, icon]) => ({ label, icon, current: (st.view === id || (id === 'lijst' && st.view === 'nieuw')) ? 'page' : undefined, go: () => this.naar(id) })),
+  afspr: { geen: !afsprItems.length, items: afsprItems }, tel,
+  lijst: { top: alle.slice(0, 5), meer: alle.length > 5, n: alle.length, geen: !alle.length, gefilterd, geenGevonden: !gefilterd.length, leegTekst: z ? 'Geen deelnemer gevonden met deze naam.' : 'Je hebt nog geen deelnemers.' },
+  zoek: st.zoek, opZoek: e => this.setState({ zoek: e.target.value }),
+  f: st.f, op: { naam: veld('naam'), status: veld('status'), fase: veld('fase'), focus: veld('focus'), werk: veld('werk'), start: veld('start') },
+  busyAttr: st.busy ? 'disabled' : undefined, busyAria: st.busy ? 'true' : undefined, opslaanLabel: st.busy ? 'Bezig met opslaan…' : 'Deelnemer opslaan',
+  naarNieuw: () => this.naar('nieuw'), naarLijst: () => this.naar('lijst'),
+  opslaanNieuw: async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (this.state.busy) return;
+    const f = this.state.f;
+    if (!f.naam.trim()) { this.setState({ melding: { soort: 'fout', tekst: 'Vul de naam van de deelnemer in.' } }); const el = document.getElementById('mp-naam'); if (el) el.focus(); return; }
+    this.setState({ busy: true, melding: null });
+    const { error } = await client().rpc('nieuwe_deelnemer', { p_naam: f.naam, p_status: f.status || 'intake', p_fase: f.fase || null, p_focus: f.focus || null, p_functie_werkplek: f.werk || null, p_startdatum: f.start || null });
+    if (error) { this.setState({ busy: false, melding: { soort: 'fout', tekst: foutTekst(error) } }); return; }
+    await this.laad();
+    this.naar('lijst');
+    this.setState({ melding: { soort: 'ok', tekst: f.naam.trim() + ' is toegevoegd. Jij bent de begeleider.' } });
+  },
+  uitloggen: async () => { try { await client().auth.signOut({ scope: 'local' }); } catch (x) {} this.uit({ soort: 'info', tekst: 'Je bent uitgelogd.' }); }
+};
+}
+}
+</script>
+</body>
+</html>

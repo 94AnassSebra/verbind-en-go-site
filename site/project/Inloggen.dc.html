@@ -624,8 +624,8 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 <h2 id="kaart-titel" tabindex="-1" class="l-h vg-titel">Welkom, {{naam}}</h2>
 <p class="vg-intro">Je bent ingelogd als <strong>{{rolNaam}}</strong>.</p>
 <sc-if value="{{tweestap}}" hint-placeholder-val="{{ false }}"><p class="vg-tip">Tweestapsverificatie staat aan.</p></sc-if>
-<p class="vg-tip">De schermen van het portaal worden nu gekoppeld aan de echte gegevens. Daarna zie je hier je afspraken, traject en documenten.</p>
-<button type="button" class="l-btn l-btn-outline vg-knop" onClick="{{uitloggen}}">Uitloggen</button>
+<a class="l-btn l-btn-orange vg-knop" href="MijnPortaal.dc.html">Naar het portaal</a>
+<button type="button" class="vg-link" onClick="{{uitloggen}}">Uitloggen</button>
 </sc-if>
 
 <sc-if value="{{s.geen}}" hint-placeholder-val="{{ false }}">
@@ -759,6 +759,7 @@ async verder(meld) {
     if (pe) throw pe;
     if (!prof || !prof.actief) { this.toon('inactief'); return; }
     this.toon('ingelogd', { naam: prof.naam, rol: prof.rol, tweestap: opAal2, melding: meld || null });
+    location.replace('MijnPortaal.dc.html');
   } catch (e) { try { await sb.auth.signOut({ scope: 'local' }); } catch (x) {} this.toon('inloggen', { melding: { soort: 'fout', tekst: foutTekst(e) } }); }
 }
 async startCode() {

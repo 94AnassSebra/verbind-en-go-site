@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /portaal.html
+Disallow: /mijn-portaal.html
 Sitemap: https://verbindengo.nl/sitemap.xml

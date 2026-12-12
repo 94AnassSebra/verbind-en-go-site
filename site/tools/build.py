@@ -41,10 +41,11 @@ PAGES = {  # bestandsnaam op het canvas -> bestandsnaam in de export, beschrijvi
     'Privacy.dc.html': ('privacy.html', 'Privacyverklaring van Verbind&GO: welke gegevens wij gebruiken, waarom, hoe lang wij ze bewaren en welke rechten u hebt.'),
     'Inloggen.dc.html': ('inloggen.html', 'Inloggen op het begeleidingsportaal van Verbind&GO. Iedere rol ziet alleen wat voor die rol bedoeld is.'),
     'Portaal.dc.html': ('portaal.html', 'Demonstratie van het begeleidingsportaal van Verbind&GO met verzonnen gegevens.'),
+    'MijnPortaal.dc.html': ('mijn-portaal.html', 'Het begeleidingsportaal van Verbind&GO. Alleen na inloggen.'),
 }
 SHARED = ['Header.dc.html', 'Footer.dc.html']
 VOID = r'(input|br|img|hr|meta|link|source|wbr)'
-NOINDEX = {'portaal.html'}
+NOINDEX = {'portaal.html', 'mijn-portaal.html'}
 
 def parse_dc(path):
     s = path.read_text(encoding='utf-8')
@@ -187,8 +188,8 @@ if base:
     today = datetime.date.today().isoformat()
     urls = ''.join(f'<url><loc>{base}/{"" if p == "index.html" else p}</loc><lastmod>{today}</lastmod></url>' for p in written if p not in NOINDEX)
     (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding='utf-8')
-    (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /portaal.html\nSitemap: {base}/sitemap.xml\n', encoding='utf-8')
+    (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /portaal.html\nDisallow: /mijn-portaal.html\nSitemap: {base}/sitemap.xml\n', encoding='utf-8')
 else:
-    (DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /portaal.html\n', encoding='utf-8')
+    (DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /portaal.html\nDisallow: /mijn-portaal.html\n', encoding='utf-8')
 (DIST / '.nojekyll').write_text('', encoding='utf-8')
 print('klaar ·', 'formulier: LIVE' if CFG.get('formEndpoint') else 'formulier: demostand (formEndpoint leeg)')
