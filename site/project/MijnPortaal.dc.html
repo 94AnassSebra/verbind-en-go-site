@@ -380,6 +380,22 @@ input,select,textarea,button{font:inherit}
 .mp-drow{justify-content:space-between}
 .p-main:focus{outline:none}
 #mp-titel:focus{outline:none}
+.mp-terug{font-size:15px}
+.mp-subkop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 18px;color:#4F6260}
+.mp-uitleg{margin:0;font-size:14.5px;line-height:1.55;color:#4F6260}
+.mp-rij{display:flex;flex-wrap:wrap;gap:12px}
+.mp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.mp-check{display:inline-flex;align-items:center;gap:8px;min-height:46px;font-weight:600}
+.mp-check input{width:20px;height:20px;accent-color:#1F5D5A}
+.mp-details summary{cursor:pointer;font-weight:600;color:#1F5D5A;min-height:40px;display:flex;align-items:center}
+.mp-details[open] summary{margin-bottom:10px}
+.mp-mrow{flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.mp-klein{flex:1 1 170px}
+.mp-mod{display:flex;flex-direction:column;gap:8px}
+.mp-modkop{margin:0;font:800 19px/1.2 'Outfit',system-ui,sans-serif;letter-spacing:-0.02em;color:#1F5D5A}
+.mp-lessen{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:6px;line-height:1.45}
+.mp-lessen span{display:block;font-size:13px;color:#4F6260}
+
 </style>
 </helmet>
 <div class="p-root">
@@ -446,7 +462,7 @@ input,select,textarea,button{font:inherit}
 <section class="p-card" style="margin-top:16px" aria-labelledby="mp-recent">
 <div class="mp-kop"><h2 class="p-h2" id="mp-recent">Mijn deelnemers</h2><sc-if value="{{lijst.meer}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{naarLijst}}">Alle {{lijst.n}} bekijken</button></sc-if></div>
 <sc-if value="{{lijst.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Je hebt nog geen deelnemers. Kies "Nieuwe deelnemer" om er een toe te voegen.</div></sc-if>
-<ul class="p-list"><sc-for list="{{lijst.top}}" as="d" hint-placeholder-count="3"><li class="p-row mp-drow"><div><p style="margin:0;font-weight:600">{{d.naam}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{d.sub}}</p></div><span class="p-pill {{d.cls}}">{{d.statusNaam}}</span></li></sc-for></ul>
+<ul class="p-list"><sc-for list="{{lijst.top}}" as="d" hint-placeholder-count="3"><li class="p-row mp-drow"><div><button type="button" class="p-linkbtn" onClick="{{d.open}}">{{d.naam}}</button><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{d.sub}}</p></div><span class="p-pill {{d.cls}}">{{d.statusNaam}}</span></li></sc-for></ul>
 </section>
 </sc-if>
 
@@ -459,7 +475,7 @@ input,select,textarea,button{font:inherit}
 </div>
 <section class="p-card" aria-label="Lijst met deelnemers">
 <sc-if value="{{lijst.geenGevonden}}" hint-placeholder-val="{{ false }}"><div class="p-empty">{{lijst.leegTekst}}</div></sc-if>
-<ul class="p-list"><sc-for list="{{lijst.gefilterd}}" as="d" hint-placeholder-count="4"><li class="p-row mp-drow"><div><p style="margin:0;font-weight:600">{{d.naam}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{d.sub}}</p></div><span class="p-pill {{d.cls}}">{{d.statusNaam}}</span></li></sc-for></ul>
+<ul class="p-list"><sc-for list="{{lijst.gefilterd}}" as="d" hint-placeholder-count="4"><li class="p-row mp-drow"><div><button type="button" class="p-linkbtn" onClick="{{d.open}}">{{d.naam}}</button><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{d.sub}}</p></div><span class="p-pill {{d.cls}}">{{d.statusNaam}}</span></li></sc-for></ul>
 </section>
 </sc-if>
 
@@ -482,6 +498,102 @@ input,select,textarea,button{font:inherit}
 </form>
 </sc-if>
 
+<sc-if value="{{v.deelnemer}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="p-linkbtn mp-terug" onClick="{{naarLijst}}">← Alle deelnemers</button>
+<p class="p-label" style="margin:12px 0 8px">Deelnemer</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:8px">{{dt.naam}}</h1>
+<p class="mp-subkop"><span class="p-pill {{dt.cls}}">{{dt.statusNaam}}</span><span>{{dt.sub}}</span></p>
+<div class="p-tabs" role="group" aria-label="Onderdelen van de deelnemer">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.sel}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{dt.laden}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Even geduld…</div></sc-if>
+
+<sc-if value="{{tab.gegevens}}" hint-placeholder-val="{{ true }}">
+<form class="p-card mp-form" onSubmit="{{opslaanGegevens}}" novalidate>
+<div class="mp-let" role="note"><strong>Let op:</strong> vul geen BSN, medische gegevens of de reden van een uitkering in.</div>
+<div class="p-field"><label for="mg-naam">Naam (verplicht)</label><input id="mg-naam" type="text" value="{{fg.naam}}" onChange="{{opg.naam}}" maxlength="120" autocomplete="off"></div>
+<div class="p-field"><label for="mg-status">Status</label><select id="mg-status" value="{{fg.status}}" onChange="{{opg.status}}"><option value="intake">Intake</option><option value="actief">Actief</option><option value="afgerond">Afgerond</option><option value="gestopt">Gestopt</option></select></div>
+<div class="p-field"><label for="mg-fase">Fase <span class="mp-opt">(niet verplicht)</span></label><input id="mg-fase" type="text" value="{{fg.fase}}" onChange="{{opg.fase}}" maxlength="120"></div>
+<div class="p-field"><label for="mg-focus">Focus <span class="mp-opt">(niet verplicht)</span></label><input id="mg-focus" type="text" value="{{fg.focus}}" onChange="{{opg.focus}}" maxlength="200"></div>
+<div class="p-field"><label for="mg-werk">Functie of werkplek <span class="mp-opt">(niet verplicht)</span></label><input id="mg-werk" type="text" value="{{fg.werk}}" onChange="{{opg.werk}}" maxlength="160"></div>
+<div class="p-field"><label for="mg-start">Startdatum <span class="mp-opt">(niet verplicht)</span></label><input id="mg-start" type="date" value="{{fg.start}}" onChange="{{opg.start}}"></div>
+<div><button type="submit" class="p-btn p-btn-primary" disabled="{{busyAttr}}" aria-busy="{{busyAria}}">{{opslaanLabelG}}</button></div>
+</form>
+</sc-if>
+
+<sc-if value="{{tab.koppelingen}}" hint-placeholder-val="{{ false }}">
+<section class="p-card mp-form" aria-labelledby="mk-org">
+<h2 class="p-h2" id="mk-org">Bedrijf en gemeente</h2>
+<p class="mp-uitleg">Bij welk bedrijf werkt of start de deelnemer? En welke gemeente is opdrachtgever? Het bedrijf en de gemeente zien hierdoor nog niets: dat regel je later per contactpersoon.</p>
+<div class="p-field"><label for="mk-wg">Bedrijf (werkgever)</label><select id="mk-wg" value="{{fk.wg}}" onChange="{{opk.wg}}"><option value="">Nog geen bedrijf</option><sc-for list="{{orgs.werkgevers}}" as="o" hint-placeholder-count="2"><option value="{{o.id}}">{{o.label}}</option></sc-for></select></div>
+<div class="p-field"><label for="mk-gm">Gemeente <span class="mp-opt">(niet verplicht)</span></label><select id="mk-gm" value="{{fk.gm}}" onChange="{{opk.gm}}"><option value="">Geen gemeente</option><sc-for list="{{orgs.gemeenten}}" as="o" hint-placeholder-count="1"><option value="{{o.id}}">{{o.label}}</option></sc-for></select></div>
+<div><button type="button" class="p-btn p-btn-primary" onClick="{{opslaanOrg}}" disabled="{{busyAttr}}">Koppeling opslaan</button></div>
+<sc-if value="{{isBeheerder}}" hint-placeholder-val="{{ true }}">
+<details class="mp-details"><summary>Bedrijf of gemeente staat er niet bij? Voeg toe</summary>
+<div class="mp-rij">
+<div class="p-field" style="flex:2 1 220px"><label for="mo-naam">Naam</label><input id="mo-naam" type="text" value="{{fo.naam}}" onChange="{{opo.naam}}" maxlength="120"></div>
+<div class="p-field" style="flex:1 1 150px"><label for="mo-plaats">Plaats <span class="mp-opt">(niet verplicht)</span></label><input id="mo-plaats" type="text" value="{{fo.plaats}}" onChange="{{opo.plaats}}" maxlength="80"></div>
+<div class="p-field" style="flex:1 1 150px"><label for="mo-soort">Soort</label><select id="mo-soort" value="{{fo.soort}}" onChange="{{opo.soort}}"><option value="werkgever">Bedrijf</option><option value="gemeente">Gemeente</option></select></div>
+</div>
+<button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{nieuweOrg}}">Toevoegen</button>
+</details>
+</sc-if>
+</section>
+
+<section class="p-card mp-form" style="margin-top:16px" aria-labelledby="mk-beg">
+<h2 class="p-h2" id="mk-beg">Begeleiders</h2>
+<p class="mp-uitleg">Wie van Verbind&amp;GO begeleidt deze deelnemer? Alleen gekoppelde begeleiders zien het dossier.</p>
+<ul class="p-list"><sc-for list="{{beg.items}}" as="b" hint-placeholder-count="1"><li class="p-row mp-drow"><div><p style="margin:0;font-weight:600">{{b.naam}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{b.sub}}</p></div>
+<sc-if value="{{b.kanBeheren}}" hint-placeholder-val="{{ true }}"><div class="mp-acts"><sc-if value="{{b.kanHoofd}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.maakHoofd}}">Maak hoofdbegeleider</button></sc-if><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.ontkoppel}}" aria-label="{{b.ontkoppelLabel}}">Ontkoppelen</button></div></sc-if>
+</li></sc-for></ul>
+<sc-if value="{{isBeheerder}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{beg.kanToevoegen}}" hint-placeholder-val="{{ true }}">
+<div class="mp-rij" style="align-items:flex-end">
+<div class="p-field" style="flex:2 1 220px"><label for="mb-wie">Begeleider koppelen</label><select id="mb-wie" value="{{fb.wie}}" onChange="{{opb.wie}}"><option value="">Kies een begeleider</option><sc-for list="{{beg.kandidaten}}" as="k" hint-placeholder-count="2"><option value="{{k.id}}">{{k.naam}}</option></sc-for></select></div>
+<label class="mp-check"><input type="checkbox" checked="{{fb.hoofd}}" onChange="{{opb.hoofd}}"> Hoofdbegeleider</label>
+<button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{koppelBeg}}">Koppelen</button>
+</div>
+</sc-if>
+<sc-if value="{{beg.geenKandidaten}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" style="margin:0">Er zijn nog geen andere begeleiders. Nieuwe medewerkers krijgen eerst een uitnodiging en een account met de rol begeleider.</p></sc-if>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{tab.trainingen}}" hint-placeholder-val="{{ false }}">
+<section class="p-card mp-form" aria-labelledby="mt-kop">
+<h2 class="p-h2" id="mt-kop">Trainingen van deze deelnemer</h2>
+<p class="mp-uitleg">Een training afronden is niet hetzelfde als de vaardigheid beheersen. Dat beoordeel je in de praktijk.</p>
+<sc-if value="{{dm.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Nog geen trainingen gekozen.</div></sc-if>
+<ul class="p-list"><sc-for list="{{dm.items}}" as="m" hint-placeholder-count="2"><li class="p-row mp-mrow">
+<div style="flex:2 1 200px;min-width:0"><p style="margin:0;font-weight:600">{{m.naam}}</p><p style="margin:2px 0 0;font-size:13px;color:#4F6260">{{m.groep}} · {{m.lesTekst}}</p></div>
+<div class="p-field mp-klein"><label for="{{m.idS}}">Status</label><select id="{{m.idS}}" value="{{m.status}}" onChange="{{m.zetStatus}}"><option value="nog_starten">Nog starten</option><option value="bezig">Bezig</option><option value="afgerond">Afgerond</option><option value="gestopt">Gestopt</option></select></div>
+<div class="p-field mp-klein"><label for="{{m.idN}}">Oefenniveau</label><select id="{{m.idN}}" value="{{m.niveau}}" onChange="{{m.zetNiveau}}"><option value="">Nog niet bepaald</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option></select></div>
+<button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{m.weg}}" aria-label="{{m.wegLabel}}" style="align-self:flex-end">Verwijderen</button>
+</li></sc-for></ul>
+<div class="mp-rij" style="align-items:flex-end;margin-top:6px">
+<div class="p-field" style="flex:2 1 240px"><label for="mt-mod">Training toevoegen</label><select id="mt-mod" value="{{ft.mod}}" onChange="{{opt.mod}}"><option value="">Kies een training</option><sc-for list="{{dm.kandidaten}}" as="k" hint-placeholder-count="3"><option value="{{k.id}}">{{k.label}}</option></sc-for></select></div>
+<div class="p-field" style="flex:1 1 190px"><label for="mt-niv">Oefenniveau</label><select id="mt-niv" value="{{ft.niv}}" onChange="{{opt.niv}}"><option value="">Nog niet bepaald</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option></select></div>
+<button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{voegModuleToe}}">Toevoegen</button>
+</div>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{v.trainingen}}" hint-placeholder-val="{{ false }}">
+<p class="p-label" style="margin:0 0 8px">Trainingen</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Trainingen voor taal en werk</h1>
+<p style="margin:0 0 18px;color:#4F6260;line-height:1.6;max-width:66ch">Alle modules die je aan een deelnemer kunt koppelen. Verbind&amp;GO bereidt voor; examens zoals VCA Basis neemt een erkende instelling af.</p>
+<sc-for list="{{cat.groepen}}" as="g" hint-placeholder-count="2">
+<h2 class="p-h2" style="margin:22px 0 12px">{{g.naam}}</h2>
+<div class="p-grid"><sc-for list="{{g.modules}}" as="m" hint-placeholder-count="3"><section class="p-card mp-mod">
+<h3 class="mp-modkop">{{m.naam}}</h3>
+<p class="mp-uitleg" style="margin:0">{{m.voor}}</p>
+<details class="mp-details"><summary>{{m.lesTekst}} · {{m.minuten}} minuten</summary><ol class="mp-lessen"><sc-for list="{{m.lessen}}" as="l" hint-placeholder-count="4"><li>{{l.titel}} <span>{{l.soort}} · {{l.duur}} min</span></li></sc-for></ol>
+<sc-if value="{{m.cert}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" style="margin:8px 0 0">{{m.cert}}</p></sc-if></details>
+</section></sc-for></div>
+</sc-for>
+</sc-if>
+
 <sc-if value="{{v.binnenkort}}" hint-placeholder-val="{{ false }}">
 <p class="p-label" style="margin:0 0 8px">Mijn overzicht</p>
 <h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Hallo {{me.voornaam}}</h1>
@@ -500,9 +612,12 @@ const ROLNAAM = { deelnemer: 'Deelnemer', begeleider: 'Begeleider', werkgever: '
 const STATUS = { intake: ['Intake', 'p-info'], actief: ['Actief', 'p-ok'], afgerond: ['Afgerond', 'p-mute'], gestopt: ['Gestopt', 'p-mute'] };
 const AFSPR = { gepland: ['Gepland', 'p-info'], bevestigd: ['Bevestigd', 'p-ok'], wijziging_aangevraagd: ['Wijziging gevraagd', 'p-warn'], afgerond: ['Afgerond', 'p-mute'], geannuleerd: ['Geannuleerd', 'p-err'] };
 const STIL_MIN = 30;
+const lesTekst = n => n === 1 ? '1 les' : n + ' lessen';
+const MOD_STATUS = { nog_starten: 'Nog starten', bezig: 'Bezig', afgerond: 'Afgerond', gestopt: 'Gestopt' };
 const ICON = {
   dash: 'M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-4H4v4Zm10-16v4h6V4h-6Z',
-  lijst: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm13 9v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8'
+  lijst: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm13 9v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8',
+  trainingen: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z'
 };
 let SB = null;
 function client() {
@@ -518,6 +633,10 @@ function foutTekst(err) {
   const m = (err && (err.message || '')) || '';
   if (/geen_toegang|permission|42501|JWT|jwt/i.test(m + (err && err.code || ''))) return 'Je hebt hiervoor geen toegang. Log opnieuw in.';
   if (/naam_ongeldig/.test(m)) return 'Vul een naam in (maximaal 120 tekens).';
+  if (/laatste_begeleider/.test(m)) return 'Dit is de laatste begeleider. Koppel eerst een andere begeleider.';
+  if (/werkgever_ongeldig|gemeente_ongeldig/.test(m)) return 'Kies een bedrijf bij bedrijf en een gemeente bij gemeente.';
+  if (/geen_begeleider/.test(m)) return 'Deze persoon is geen actieve begeleider.';
+  if (/duplicate|23505/.test(m + (err && err.code || ''))) return 'Dit staat er al.';
   if (/fetch|network|netwerk/i.test(m)) return 'Er is geen verbinding. Controleer je internet en probeer het opnieuw.';
   return 'Er ging iets mis. Probeer het opnieuw. Lukt het niet? Mail naar info@verbindengo.nl.';
 }
@@ -527,9 +646,11 @@ const TIJDFMT = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-d
 const DATUMFMT = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 function groet() { const h = new Date().getHours(); return h < 12 ? 'Goedemorgen' : h < 18 ? 'Goedemiddag' : 'Goedenavond'; }
 const LEEG = { naam: '', status: 'intake', fase: '', focus: '', werk: '', start: '' };
+const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten: [], dm: [] };
+function vanDeelnemer(d) { return { naam: d.naam || '', status: d.status || 'intake', fase: d.fase || '', focus: d.focus || '', werk: d.functie_werkplek || '', start: d.startdatum || '' }; }
 
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false }; this._stil = 0; }
+constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [] }; this._stil = 0; }
 componentDidMount() { this.start(); }
 uit(melding) {
   clearTimeout(this._stil);
@@ -584,7 +705,56 @@ async laad() {
   if (d.error || a.error) { this.setState({ melding: { soort: 'fout', tekst: foutTekst(d.error || a.error) } }); return; }
   this.setState({ deelnemers: d.data || [], afspraken: a.data || [] });
 }
+async laadCatalogus() {
+  if (this.state.cat.length) return;
+  const sb = client();
+  const [m, l] = await Promise.all([
+    sb.from('modules').select('id, naam, groep, voor_wie, certificaat, volgorde').eq('actief', true).order('volgorde'),
+    sb.from('lessen').select('module_id, titel, soort, duur_minuten, volgorde').order('volgorde')
+  ]);
+  if (m.error || l.error) { this.setState({ melding: { soort: 'fout', tekst: foutTekst(m.error || l.error) } }); return; }
+  const per = {}; (l.data || []).forEach(x => { (per[x.module_id] = per[x.module_id] || []).push(x); });
+  this.setState({ cat: (m.data || []).map(x => Object.assign({}, x, { lessen: per[x.id] || [] })) });
+}
+async laadDeelnemer(id) {
+  const sb = client(); const me = this.state.me;
+  const isBeh = me.rol === 'beheerder';
+  const [d, orgs, tw, dm] = await Promise.all([
+    sb.from('deelnemers').select('id, naam, status, fase, focus, functie_werkplek, startdatum, werkgever_org_id, gemeente_org_id').eq('id', id).maybeSingle(),
+    sb.from('organisaties').select('id, naam, soort, plaats').in('soort', ['werkgever', 'gemeente']).order('naam'),
+    sb.from('toewijzingen').select('profiel_id, rol, hoofd, created_at').eq('deelnemer_id', id).eq('rol', 'begeleider').order('created_at'),
+    sb.from('deelnemer_modules').select('module_id, status, oefenniveau').eq('deelnemer_id', id).order('created_at')
+  ]);
+  const err = d.error || orgs.error || tw.error || dm.error;
+  if (err || !d.data) { this.setState({ melding: { soort: 'fout', tekst: err ? foutTekst(err) : 'Deze deelnemer is niet (meer) zichtbaar voor jou.' }, view: 'lijst' }); return; }
+  const ids = (tw.data || []).map(t => t.profiel_id);
+  const namen = {};
+  if (ids.length) { const p = await sb.from('profielen').select('id, naam').in('id', ids); (p.data || []).forEach(x => { namen[x.id] = x.naam; }); }
+  let kandidaten = [];
+  if (isBeh) { const k = await sb.rpc('begeleiders_lijst'); kandidaten = (k.data || []); kandidaten.forEach(x => { namen[x.id] = namen[x.id] || x.naam; }); }
+  await this.laadCatalogus();
+  this.setState({ dt: { laden: false, d: d.data, orgs: orgs.data || [], tw: tw.data || [], namen, kandidaten, dm: dm.data || [] },
+    fg: vanDeelnemer(d.data), fk: { wg: d.data.werkgever_org_id || '', gm: d.data.gemeente_org_id || '' } });
+}
+open(id) {
+  this.setState({ view: 'deelnemer', sel: id, tab: 'gegevens', melding: null, dt: Object.assign({}, LEEG_DT), fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' } });
+  setTimeout(() => { const h = document.getElementById('mp-titel'); if (h) h.focus(); }, 60);
+  this.laadDeelnemer(id);
+}
+async doe(actie, okTekst) {
+  if (this.state.busy) return;
+  this.setState({ busy: true, melding: null });
+  let error = null;
+  try { const r = await actie(); error = r && r.error; } catch (e) { error = e; }
+  if (error) { this.setState({ busy: false, melding: { soort: 'fout', tekst: foutTekst(error) } }); return false; }
+  await this.laadDeelnemer(this.state.sel);
+  if (okTekst) this.setState({ melding: { soort: 'ok', tekst: okTekst } });
+  this.setState({ busy: false });
+  return true;
+}
 naar(view) {
+  if (view === 'trainingen') this.laadCatalogus();
+  if (view === 'lijst' || view === 'dash') this.laad();
   this.setState({ view, melding: null, busy: false, f: view === 'nieuw' ? Object.assign({}, LEEG) : this.state.f });
   setTimeout(() => { const h = document.getElementById('mp-titel'); if (h) h.focus({ preventScroll: false }); }, 60);
 }
@@ -592,13 +762,13 @@ renderVals() {
 const st = this.state, me = st.me || { naam: '', voornaam: '', init: '', rol: '' };
 const s = { laden: st.scr === 'laden', uit: st.scr === 'uit', app: st.scr === 'app' };
 const begeleidend = BEGELEIDEND.includes(me.rol);
-const v = { dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort' };
+const v = { dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort', deelnemer: st.view === 'deelnemer', trainingen: st.view === 'trainingen' };
 const naamVan = {}; st.deelnemers.forEach(d => { naamVan[d.id] = d.naam; });
 const rij = d => {
   const [sn, cls] = STATUS[d.status] || [d.status, 'p-mute'];
   const delen = [d.fase, d.focus, d.functie_werkplek].filter(Boolean);
   if (d.startdatum) delen.push('start ' + DATUMFMT.format(new Date(d.startdatum + 'T12:00:00')));
-  return { naam: d.naam, sub: delen.join(' · ') || 'Nog geen details', statusNaam: sn, cls };
+  return { naam: d.naam, sub: delen.join(' · ') || 'Nog geen details', statusNaam: sn, cls, open: () => this.open(d.id) };
 };
 const alle = st.deelnemers.map(rij);
 const z = (st.zoek || '').trim().toLowerCase();
@@ -606,17 +776,60 @@ const gefilterd = z ? st.deelnemers.filter(d => d.naam.toLowerCase().includes(z)
 const tel = { intake: 0, actief: 0, klaar: 0 }; st.deelnemers.forEach(d => { if (d.status === 'intake') tel.intake++; else if (d.status === 'actief') tel.actief++; else tel.klaar++; });
 const afsprItems = st.afspraken.map(a => { const t = new Date(a.start); const [sn, cls] = AFSPR[a.status] || [a.status, 'p-mute']; return { wanneer: KORTFMT.format(t) + ' ' + TIJDFMT.format(t), titel: a.titel, deelnemer: naamVan[a.deelnemer_id] || '', waar: a.online ? 'Online' : (a.locatie || 'Locatie nog niet bekend'), statusNaam: sn, cls }; });
 const veld = k => e => this.setState({ f: Object.assign({}, this.state.f, { [k]: e.target.value }) });
-const nav = begeleidend ? [['dash', 'Overzicht', ICON.dash], ['lijst', 'Deelnemers', ICON.lijst]] : [['binnenkort', 'Overzicht', ICON.dash]];
+const nav = begeleidend ? [['dash', 'Overzicht', ICON.dash], ['lijst', 'Deelnemers', ICON.lijst], ['trainingen', 'Trainingen', ICON.trainingen]] : [['binnenkort', 'Overzicht', ICON.dash]];
+const isBeheerder = me.rol === 'beheerder';
+const dt = st.dt || LEEG_DT, dd = dt.d;
+const dtv = dd ? (() => { const r = rij(dd); return { naam: dd.naam, statusNaam: r.statusNaam, cls: r.cls, sub: r.sub, laden: dt.laden }; })() : { naam: 'Deelnemer', statusNaam: '', cls: 'p-mute', sub: '', laden: true };
+const tabs = [['gegevens', 'Gegevens'], ['koppelingen', 'Koppelingen'], ['trainingen', 'Trainingen']].map(([id, label]) => ({ label, sel: st.tab === id ? 'true' : 'false', go: () => this.setState({ tab: id, melding: null }) }));
+const tab = { gegevens: !dt.laden && st.tab === 'gegevens', koppelingen: !dt.laden && st.tab === 'koppelingen', trainingen: !dt.laden && st.tab === 'trainingen' };
+const orgLabel = o => o.plaats ? o.naam + ' (' + o.plaats + ')' : o.naam;
+const orgs = { werkgevers: dt.orgs.filter(o => o.soort === 'werkgever').map(o => ({ id: o.id, label: orgLabel(o) })), gemeenten: dt.orgs.filter(o => o.soort === 'gemeente').map(o => ({ id: o.id, label: orgLabel(o) })) };
+const gekoppeld = dt.tw.map(t => t.profiel_id);
+const begItems = dt.tw.map(t => ({ naam: (dt.namen[t.profiel_id] || 'Begeleider') + (t.profiel_id === me.id ? ' (jij)' : ''), sub: t.hoofd ? 'Hoofdbegeleider' : 'Begeleider',
+  kanBeheren: isBeheerder, kanHoofd: !t.hoofd, ontkoppelLabel: 'Ontkoppel ' + (dt.namen[t.profiel_id] || 'begeleider'),
+  maakHoofd: () => this.doe(() => client().rpc('koppel_begeleider', { p_deelnemer: st.sel, p_profiel: t.profiel_id, p_hoofd: true }), 'Hoofdbegeleider aangepast.'),
+  ontkoppel: () => { if (!window.confirm('Weet je het zeker? ' + (dt.namen[t.profiel_id] || 'Deze begeleider') + ' ziet het dossier daarna niet meer.')) return; this.doe(() => client().rpc('ontkoppel_begeleider', { p_deelnemer: st.sel, p_profiel: t.profiel_id }), 'Begeleider ontkoppeld.'); } }));
+const kandidaten = dt.kandidaten.filter(k => !gekoppeld.includes(k.id)).map(k => ({ id: k.id, naam: k.naam }));
+const modNaam = {}; st.cat.forEach(m => { modNaam[m.id] = m; });
+const gekozen = dt.dm.map(x => x.module_id);
+const dmItems = dt.dm.map(x => { const m = modNaam[x.module_id] || { naam: x.module_id, groep: '', lessen: [] };
+  const zet = veldnaam => e => { const val = e.target.value || null; this.doe(() => client().from('deelnemer_modules').update({ [veldnaam]: val }).eq('deelnemer_id', st.sel).eq('module_id', x.module_id), 'Opgeslagen.'); };
+  return { naam: m.naam, groep: m.groep === 'sector' ? 'Sector en vaktaal' : 'Basis', lesTekst: lesTekst(m.lessen.length), status: x.status, niveau: x.oefenniveau || '',
+    idS: 'ms-' + x.module_id, idN: 'mn-' + x.module_id, zetStatus: zet('status'), zetNiveau: zet('oefenniveau'), wegLabel: 'Verwijder ' + m.naam,
+    weg: () => { if (!window.confirm('Training "' + m.naam + '" weghalen bij deze deelnemer?')) return; this.doe(() => client().from('deelnemer_modules').delete().eq('deelnemer_id', st.sel).eq('module_id', x.module_id), 'Training verwijderd.'); } }; });
+const modKandidaten = st.cat.filter(m => !gekozen.includes(m.id)).map(m => ({ id: m.id, label: (m.groep === 'sector' ? 'Sector: ' : 'Basis: ') + m.naam }));
+const catGroepen = [['basis', 'Basis voor iedereen'], ['sector', 'Sector en vaktaal']].map(([g, naam]) => ({ naam, modules: st.cat.filter(m => m.groep === g).map(m => ({ naam: m.naam, voor: m.voor_wie || '', cert: m.certificaat || '', lesTekst: lesTekst(m.lessen.length), minuten: m.lessen.reduce((a, l) => a + (l.duur_minuten || 0), 0), lessen: m.lessen.map(l => ({ titel: l.titel, soort: l.soort || '', duur: l.duur_minuten || '' })) })) }));
+const zetIn = (sleutel) => k => e => { const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value; this.setState({ [sleutel]: Object.assign({}, this.state[sleutel], { [k]: val }) }); };
 return {
   s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
   vandaag: DAGFMT.format(new Date()), groet: groet(),
-  nav: nav.map(([id, label, icon]) => ({ label, icon, current: (st.view === id || (id === 'lijst' && st.view === 'nieuw')) ? 'page' : undefined, go: () => this.naar(id) })),
+  nav: nav.map(([id, label, icon]) => ({ label, icon, current: (st.view === id || (id === 'lijst' && (st.view === 'nieuw' || st.view === 'deelnemer'))) ? 'page' : undefined, go: () => this.naar(id) })),
   afspr: { geen: !afsprItems.length, items: afsprItems }, tel,
   lijst: { top: alle.slice(0, 5), meer: alle.length > 5, n: alle.length, geen: !alle.length, gefilterd, geenGevonden: !gefilterd.length, leegTekst: z ? 'Geen deelnemer gevonden met deze naam.' : 'Je hebt nog geen deelnemers.' },
   zoek: st.zoek, opZoek: e => this.setState({ zoek: e.target.value }),
   f: st.f, op: { naam: veld('naam'), status: veld('status'), fase: veld('fase'), focus: veld('focus'), werk: veld('werk'), start: veld('start') },
   busyAttr: st.busy ? 'disabled' : undefined, busyAria: st.busy ? 'true' : undefined, opslaanLabel: st.busy ? 'Bezig met opslaan…' : 'Deelnemer opslaan',
   naarNieuw: () => this.naar('nieuw'), naarLijst: () => this.naar('lijst'),
+  isBeheerder, dt: dtv, tabs, tab, orgs,
+  fg: st.fg, opg: { naam: zetIn('fg')('naam'), status: zetIn('fg')('status'), fase: zetIn('fg')('fase'), focus: zetIn('fg')('focus'), werk: zetIn('fg')('werk'), start: zetIn('fg')('start') },
+  fk: st.fk, opk: { wg: zetIn('fk')('wg'), gm: zetIn('fk')('gm') },
+  fo: st.fo, opo: { naam: zetIn('fo')('naam'), plaats: zetIn('fo')('plaats'), soort: zetIn('fo')('soort') },
+  fb: st.fb, opb: { wie: zetIn('fb')('wie'), hoofd: zetIn('fb')('hoofd') },
+  ft: st.ft, opt: { mod: zetIn('ft')('mod'), niv: zetIn('ft')('niv') },
+  beg: { items: begItems, kandidaten, kanToevoegen: kandidaten.length > 0, geenKandidaten: kandidaten.length === 0 },
+  dm: { items: dmItems, geen: !dmItems.length, kandidaten: modKandidaten },
+  cat: { groepen: catGroepen },
+  opslaanLabelG: st.busy ? 'Bezig met opslaan…' : 'Gegevens opslaan',
+  opslaanGegevens: (e) => { if (e && e.preventDefault) e.preventDefault(); const g = this.state.fg;
+    if (!g.naam.trim()) { this.setState({ melding: { soort: 'fout', tekst: 'Vul de naam van de deelnemer in.' } }); return; }
+    this.doe(() => client().from('deelnemers').update({ naam: g.naam.trim(), status: g.status, fase: g.fase.trim() || null, focus: g.focus.trim() || null, functie_werkplek: g.werk.trim() || null, startdatum: g.start || null }).eq('id', st.sel), 'Gegevens opgeslagen.'); },
+  opslaanOrg: () => { const k = this.state.fk; this.doe(() => client().from('deelnemers').update({ werkgever_org_id: k.wg || null, gemeente_org_id: k.gm || null }).eq('id', st.sel), 'Koppeling opgeslagen.'); },
+  nieuweOrg: () => { const o = this.state.fo; if (!o.naam.trim()) { this.setState({ melding: { soort: 'fout', tekst: 'Vul de naam van het bedrijf of de gemeente in.' } }); return; }
+    this.doe(() => client().from('organisaties').insert({ naam: o.naam.trim(), plaats: o.plaats.trim() || null, soort: o.soort }), (o.soort === 'gemeente' ? 'Gemeente' : 'Bedrijf') + ' toegevoegd. Kies het nu in de lijst en sla de koppeling op.').then(ok => { if (ok) this.setState({ fo: { naam: '', plaats: '', soort: 'werkgever' } }); }); },
+  koppelBeg: () => { const b = this.state.fb; if (!b.wie) { this.setState({ melding: { soort: 'fout', tekst: 'Kies eerst een begeleider.' } }); return; }
+    this.doe(() => client().rpc('koppel_begeleider', { p_deelnemer: st.sel, p_profiel: b.wie, p_hoofd: !!b.hoofd }), 'Begeleider gekoppeld.').then(ok => { if (ok) this.setState({ fb: { wie: '', hoofd: false } }); }); },
+  voegModuleToe: () => { const t = this.state.ft; if (!t.mod) { this.setState({ melding: { soort: 'fout', tekst: 'Kies eerst een training.' } }); return; }
+    this.doe(() => client().from('deelnemer_modules').insert({ deelnemer_id: st.sel, module_id: t.mod, oefenniveau: t.niv || null }), 'Training toegevoegd.').then(ok => { if (ok) this.setState({ ft: { mod: '', niv: '' } }); }); },
   opslaanNieuw: async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     if (this.state.busy) return;
