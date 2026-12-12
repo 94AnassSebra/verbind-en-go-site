@@ -126,10 +126,12 @@ shutil.copytree(ROOT / 'fonts', DIST / 'fonts', dirs_exist_ok=True)
 # supabase-js (vaste versie, lokaal meegeleverd; geen CDN)
 if (ROOT / 'vendor').exists():
     shutil.copytree(ROOT / 'vendor', DIST / 'vendor', dirs_exist_ok=True)
+if (ROOT / 'oefenstof').exists():
+    shutil.copytree(ROOT / 'oefenstof', DIST / 'oefenstof', dirs_exist_ok=True)
 _connect = ["'self'"] + [u for u in [CFG.get('supabaseUrl', ''), re.sub(r'^(https://[^/]+).*$', r'\1', CFG.get('formEndpoint', ''))] if u]
 CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; '
        "script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-       "img-src 'self' data:; connect-src " + ' '.join(_connect) + "; form-action 'self'; base-uri 'self'; object-src 'none'\">")
+       "img-src 'self' data: " + (CFG.get('supabaseUrl', '') or '') + "; connect-src " + ' '.join(_connect) + "; form-action 'self'; base-uri 'self'; object-src 'none'\">")
 written = []
 for name, (out, desc) in PAGES.items():
     key = name.replace('.dc.html', '')
