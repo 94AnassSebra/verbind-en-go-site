@@ -103,10 +103,12 @@ return { id: _id, niv, inf, stam, part, pp, hulp, wat, imp, hij: oefHij(stam), i
 const oefZin = (e) => { const s = e.raw || e; const [niv, soort, t] = s.split('|'); const m = t.match(/\[(.+?)\]/); const zin = t.replace(/\[|\]/g, ''); const vw = zin.toLowerCase().replace(/[.,!?]/g, '').split(' ').find(w => VOEGW[w]); return { id: e.id, niv, soort, gat: m ? m[1] : '', zin, metGat: m ? t.replace(/\[.+?\]/, '___') : '', vw: vw || '' }; };
 const oefAdj = (e) => { const s = e.raw || e; const [niv, a, b] = s.split('|'); return { id: e.id, niv, a, b }; };
 const oefNorm = (t) => String(t || '').toLowerCase().replace(/[’']/g, '’').replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
-const oefBank = (modId) => { const B = bron(modId); if (!B) return null; return { N: B.N.map(oefNoun), V: B.V.map(oefVerb), Z: B.Z.map(oefZin), A: (B.A || []).map(oefAdj), S: B.S.map(e => { const s = e.raw || e; return { id: e.id, niv: s[0], sit: s[1], opts: s[2], goed: s[2][s[3]], uitleg: s[4] }; }), T: (B.T || []).map(e => { const t = e.raw || e; return { id: e.id, niv: t[0], titel: t[1], stappen: t[2] }; }), W: B.W || {}, Q: B.Q || [] }; };
-const oefPool = (modId, niv, canSpeak) => {
-const K = oefBank(modId); if (!K) return [];
-const li = oefLvl(niv); const op = (x) => x.niv === niv; const tot = (x) => oefLvl(x.niv) <= li;
+const metDoel = (f) => (e) => { const x = f(e); x.doel = e.doel || null; return x; };
+const oefBank = (modId) => { const B = bron(modId); if (!B) return null; return { N: B.N.map(metDoel(oefNoun)), V: B.V.map(metDoel(oefVerb)), Z: B.Z.map(metDoel(oefZin)), A: (B.A || []).map(metDoel(oefAdj)), S: B.S.map(e => { const s = e.raw || e; return { id: e.id, doel: e.doel || null, niv: s[0], sit: s[1], opts: s[2], goed: s[2][s[3]], uitleg: s[4] }; }), T: (B.T || []).map(e => { const t = e.raw || e; return { id: e.id, doel: e.doel || null, niv: t[0], titel: t[1], stappen: t[2] }; }), W: B.W || {}, Q: B.Q || [] }; };
+const oefPool = (modId, niv, canSpeak, doel) => {
+const K0 = oefBank(modId); if (!K0) return [];
+const K = doel ? Object.assign({}, K0, { N: K0.N.filter(x => x.doel === doel), V: K0.V.filter(x => x.doel === doel), Z: K0.Z.filter(x => x.doel === doel), A: K0.A.filter(x => x.doel === doel), S: K0.S.filter(x => x.doel === doel), T: K0.T.filter(x => x.doel === doel), Q: K0.Q.filter(x => x.doel === doel) }) : K0;
+const li = oefLvl(niv); const op = (x) => doel ? true : x.niv === niv; const tot = (x) => oefLvl(x.niv) <= li;
 const N = K.N.filter(op), V = K.V.filter(op), Vt = K.V.filter(tot), Z = K.Z.filter(op), A = K.A.filter(op), S = K.S.filter(op), T = K.T.filter(op);
 const P = []; const k = (s) => modId + ':' + niv + ':' + s;
 const nOpts = (n, r) => oefShuffle([n].concat(oefShuffle(K.N.filter(x => x.w !== n.w && Math.abs(oefLvl(x.niv) - oefLvl(n.niv)) <= 1), r).slice(0, 2)), r);
@@ -145,18 +147,18 @@ if (z.gat && li >= 2) P.push(() => ({ key: k('ct' + (z.id || i)), soort: 'Zin aa
 if (z.vw && li >= 2) { const re = new RegExp('\\b' + z.vw + '\\b', 'i'); P.push((r) => ({ key: k('vw' + (z.id || i)), soort: 'Verbindingswoord', type: 'mc', vraag: 'Welk woord past het best?', ctx: z.zin.replace(re, '___'), opts: oefShuffle([z.vw].concat(VOEGW[z.vw]), r), goed: z.vw, uitleg: z.zin, say: z.zin })); }
 });
 S.forEach((s, i) => P.push((r) => ({ key: k('s' + (s.id || i)), soort: 'Wat zeg je?', type: 'mc', vraag: li >= 2 ? 'Kies het beste antwoord: beleefd én duidelijk.' : 'Wat zeg of doe je?', ctx: s.sit, opts: oefShuffle(s.opts, r), goed: s.goed, uitleg: s.uitleg })));
-(K.Q || []).filter(op).forEach((q) => P.push((r) => ({ key: k('q' + q.id), soort: q.label || 'Vraag', type: 'mc', vraag: q.vraag, ctx: q.ctx || '', img: q.img || '', opts: oefShuffle(q.opts.slice(), r), goed: q.opts[q.goed], uitleg: q.uitleg || '' })));
+(K.Q || []).filter(op).forEach((q) => P.push((r) => ({ key: k('q' + q.id), soort: q.label || 'Vraag', type: 'mc', vraag: q.vraag, ctx: q.ctx || '', img: q.img || '', video: q.video || null, opts: oefShuffle(q.opts.slice(), r), goed: q.opts[q.goed], uitleg: q.uitleg || '' })));
 T.forEach((t, i) => P.push(() => ({ key: k('w' + (t.id || i)), soort: 'Werkinstructie', type: 'order', stappen: true, vraag: 'Zet de stappen in de goede volgorde: ' + t.titel.toLowerCase(), tokens: t.stappen.slice(), uitleg: t.stappen.map((x, j) => (j + 1) + '. ' + x).join(' ') })));
 return P;
 };
-const oefMaakRonde = (modId, niv, canSpeak, boxes, seed, len) => {
-len = len || 10; const r = oefRand(seed); const pool = oefPool(modId, niv, canSpeak).map(f => f(r));
+const oefMaakRonde = (modId, niv, canSpeak, boxes, seed, len, doel) => {
+len = len || 10; const r = oefRand(seed); const pool = oefPool(modId, niv, canSpeak, doel).map(f => f(r));
 const groepen = {}; pool.forEach(q => { (groepen[q.soort] = groepen[q.soort] || []).push({ q, w: (5 - Math.min(4, (boxes[q.key] || 0))) * (0.5 + r()) }); });
 Object.values(groepen).forEach(g => g.sort((a, b) => b.w - a.w));
 const soorten = oefShuffle(Object.keys(groepen), r); const gekozen = [];
 for (let ronde = 0; gekozen.length < len && ronde < len; ronde++) for (const s of soorten) { const x = groepen[s][ronde]; if (x && gekozen.length < len) gekozen.push(x.q); }
 const ronde = oefShuffle(gekozen, r);
-const K = oefBank(modId); if (K && K.W[niv]) ronde.push({ key: modId + ':' + niv + ':schrijf', soort: 'Schrijven', type: 'write', vraag: 'Schrijfopdracht', ctx: K.W[niv], uitleg: 'Je begeleider leest je tekst en geeft feedback.' });
+const K = oefBank(modId); if (!doel && K && K.W[niv]) ronde.push({ key: modId + ':' + niv + ':schrijf', soort: 'Schrijven', type: 'write', vraag: 'Schrijfopdracht', ctx: K.W[niv], uitleg: 'Je begeleider leest je tekst en geeft feedback.' });
 return ronde.map((q, i) => Object.assign(q, { idx: i, pool: q.type === 'order' ? oefShuffle(q.tokens.map((t, j) => ({ k: j, t })), r) : null }));
 };
 const oefSpreek = (t) => { try { if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'nl-NL'; u.rate = 0.85; const v = window.speechSynthesis.getVoices().find(x => /^nl/i.test(x.lang)); if (v) u.voice = v; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) { } };
@@ -166,9 +168,9 @@ const MODULE_WB = { 'werktaal': 'werktaal', 'veilig-werken': 'veilig', 'logistie
 const DB_BANK = {};
 function bron(modId) { return DB_BANK[modId] || WB[MODULE_WB[modId]] || WB[modId] || null; }
 /* Rijen uit public.oefenitems omzetten naar het formaat van de woordenbank. */
-const laad = (modId, rijen, beeldUrl) => {
+const laad = (modId, rijen, beeldUrl, videoInfo) => {
   const B = { N: [], V: [], A: [], Z: [], S: [], T: [], W: {}, Q: [] };
-  (rijen || []).filter(r => r.actief !== false).forEach(r => { const x = r.inhoud || {}; const img = r.afbeelding && beeldUrl ? beeldUrl(r.afbeelding) : '';
+  (rijen || []).filter(r => r.actief !== false).forEach(r => { const x = r.inhoud || {}; const img = r.afbeelding && beeldUrl ? beeldUrl(r.afbeelding) : ''; const doel = r.leerdoel_id || null; const n0 = Object.values(B).reduce((n, a) => n + (Array.isArray(a) ? a.length : 0), 0);
     if (r.soort === 'woord') B.N.push({ id: r.id, img, raw: [r.niveau, x.lw || 'de', x.w || '', x.mv || '-', x.def || ''].join('|') });
     else if (r.soort === 'werkwoord') B.V.push({ id: r.id, raw: [r.niveau, x.inf || '', x.stam || '', x.part || '', x.pp || '', x.hulp || 'heb', x.wat || '', x.imp || ''] });
     else if (r.soort === 'tegenstelling') B.A.push({ id: r.id, raw: [r.niveau, x.a || '', x.b || ''].join('|') });
@@ -176,7 +178,10 @@ const laad = (modId, rijen, beeldUrl) => {
     else if (r.soort === 'situatie') B.S.push({ id: r.id, raw: [r.niveau, x.sit || '', x.opts || [], Number(x.goed) || 0, x.uitleg || ''] });
     else if (r.soort === 'instructie') B.T.push({ id: r.id, raw: [r.niveau, x.titel || '', x.stappen || []] });
     else if (r.soort === 'schrijf') B.W[r.niveau] = x.opdracht || '';
-    else if (r.soort === 'vraag') B.Q.push({ id: r.id, niv: r.niveau, vraag: x.vraag || '', ctx: x.ctx || '', opts: x.opts || [], goed: Number(x.goed) || 0, uitleg: x.uitleg || '', label: x.label || 'Vraag', img }); });
+    else if (r.soort === 'vraag') B.Q.push({ id: r.id, niv: r.niveau, vraag: x.vraag || '', ctx: x.ctx || '', opts: x.opts || [], goed: Number(x.goed) || 0, uitleg: x.uitleg || '', label: x.label || 'Vraag', img });
+    else if (r.soort === 'videovraag') { const vi = videoInfo ? videoInfo(x.materiaal_id) : null; if (vi && vi.src) B.Q.push({ id: r.id, niv: r.niveau, vraag: x.vraag || '', ctx: '', opts: x.opts || [], goed: Number(x.goed) || 0, uitleg: x.uitleg || '', label: x.label || 'Kijkvraag', img: '', video: vi }); }
+    const n1 = Object.values(B).reduce((n, a) => n + (Array.isArray(a) ? a.length : 0), 0);
+    if (n1 > n0) { for (const a of Object.values(B)) if (Array.isArray(a) && a.length && a[a.length - 1].id === r.id) a[a.length - 1].doel = doel; } });
   DB_BANK[modId] = B;
 };
 /* Startinhoud (versie v1 uit de demo) als rijen voor public.oefenitems. */
@@ -199,7 +204,8 @@ window.OEFENSTOF = {
   laad, startinhoud,
   bank: (modId) => oefBank(modId),
   tel: telBank,
-  ronde: (modId, niv, opties) => { opties = opties || {}; return oefMaakRonde(modId, niv, !!opties.spreken, opties.boxes || {}, opties.seed || Math.floor(Math.random() * 1e9), opties.aantal || 10); },
+  ronde: (modId, niv, opties) => { opties = opties || {}; return oefMaakRonde(modId, niv, !!opties.spreken, opties.boxes || {}, opties.seed || Math.floor(Math.random() * 1e9), opties.aantal || 10, opties.doel || null); },
+  doelTel: (modId, doel) => { const K = oefBank(modId); if (!K) return 0; return ['N', 'V', 'Z', 'A', 'S', 'T', 'Q'].reduce((n, k) => n + K[k].filter(x => x.doel === doel).length, 0); },
   norm: oefNorm, spreek: oefSpreek, kanSpreken: oefKanSpreken
 };
 })();
