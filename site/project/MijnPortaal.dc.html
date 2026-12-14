@@ -11,6 +11,7 @@
 <script src="vendor/supabase-2.120.0.js"></script>
 <script src="oefenstof/oefenstof-v1.js"></script>
 <script src="oefenstof/lesstof-v1.js"></script>
+<script src="oefenstof/lessen-v1.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0;background:#FAF7F2}
@@ -363,6 +364,54 @@ input,select,textarea,button{font:inherit}
 .p-tjtabs{margin-bottom:18px}
 
 /* echt portaal (stap 3a) */
+/* lessen */
+.fr-blok{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fr-play{display:inline-flex;align-items:center;gap:14px;padding:14px 26px 14px 14px;border-radius:999px;border:none;background:#1F5D5A;color:#FFFFFF;font:700 19px 'Outfit',system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 30px -16px rgba(31,93,90,.9)}
+.fr-play:hover{background:#174A47}
+.fr-playicoon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#F0862B;font-size:18px}
+.fr-uitleg{margin:0;font-size:15px;color:#4F6260;max-width:44ch}
+.fr-tekst{list-style:none;margin:0;padding:14px;border-radius:18px;background:#FFFFFF;border:1px solid #EAE2D6;width:100%;max-width:560px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.fr-tekst li{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:14px;background:#F4FAF8;max-width:85%}
+.fr-tekst li.sam{align-self:flex-end;background:#FFF4EA}
+.fr-tekst b{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#1F5D5A}
+.fr-tekst li.sam b{color:#8A4A12}
+.fr-tekst span{font-size:16px;line-height:1.5}
+.fr-tip{margin:0;font-size:13px;color:#4F6260;padding:10px 14px;border-radius:12px;background:#FAF7F2;border:1px dashed #D9CFC0;max-width:560px}
+.fr-na summary{cursor:pointer;font-weight:600;color:#1F5D5A}
+.fr-na .fr-tekst{margin-top:8px}
+
+.les-fasenbalk{flex:none;position:sticky;top:61px;z-index:2;background:#FFFFFF;border-bottom:1px solid #F1EBE1;padding:8px 12px;overflow-x:auto;height:48px;box-sizing:border-box}
+.lt-voortgang.oe-balk.onder-fasen{top:109px}
+.les-fasen{list-style:none;margin:0 auto;padding:0;display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;width:max-content}
+.les-fasen li{white-space:nowrap;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;font-size:13px;color:#6B7C7A;background:transparent}
+.les-fnr{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:#EAE2D6;color:#4F6260}
+.les-fasen li.klaar .les-fnr{background:#1F7A4D;color:#FFFFFF}
+.les-fasen li.klaar{color:#1F7A4D}
+.les-fasen li.nu{background:#E6F2EE;color:#1F5D5A;font-weight:700}
+.les-fasen li.nu .les-fnr{background:#1F5D5A;color:#FFFFFF}
+@media (max-width:760px){.les-fasen .les-flbl{display:none}.les-fasen li.nu .les-flbl{display:inline}.les-beeld{width:160px;height:160px}.les-beeld img{width:120px;height:120px}}
+.lt-kaart.les-kaart{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.les-beeld{width:200px;height:200px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(160deg,#FFFFFF,#EEF7F4);border:1px solid #D6EAE5}
+.les-beeld img{width:150px;height:150px}
+.les-lw{margin:0;font-weight:800;font-size:18px;letter-spacing:.04em;padding:2px 12px;border-radius:999px}
+.les-lw.de{background:#E1EEF5;color:#1B4A66}
+.les-lw.het{background:#FFF1E4;color:#8A4A12}
+.les-lw:empty{display:none}
+.les-titel{font-size:clamp(30px,5vw,44px)}
+.les-mv{margin:-6px 0 0;color:#4F6260;font-size:16px}
+.les-tekst{margin:0;font-size:20px;line-height:1.6;max-width:36ch}
+.les-nazeg{margin:0;padding:10px 16px;border-radius:999px;background:#FFF7DD;color:#7A5A00;font-weight:600}
+.les-toepas{width:100%;display:flex;flex-direction:column;gap:10px;align-items:center;padding:16px;border-radius:18px;background:#F4FAF8;border:1px dashed #9FD3C8}
+.lt-opties.beeld{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lt-opties.beeld .lt-optie{flex-direction:column;justify-content:center;align-items:center;padding:16px 10px;min-height:150px}
+.lt-optimg{width:96px;height:96px}
+.oe-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lp-lesinfo{align-self:center;font-size:13px;color:#4F6260}
+.dl-rij{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid #F1EBE1}
+.dl-rij:last-of-type{border-bottom:none}
+.dl-rij .dl-doel{flex:1;border-bottom:none}
+.dl-les{display:block;margin-top:3px;font-size:12px;color:#1F7A4D;font-weight:600}
+.dl-lesknop{flex:none;margin-top:4px}
 /* leerpad, video's, waardering */
 .lp-legenda{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:14px;color:#4F6260;margin:8px 0 0}
 .lp-tag{display:inline-block;margin:0;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#E6F2EE;color:#1F5D5A;width:max-content}
@@ -1073,7 +1122,7 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{m.kanStart}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{m.reikStart}}">★ Badge "Klaar om te starten" uitreiken</button></sc-if>
 <button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{m.lpToggle}}" aria-expanded="{{m.lpOpen}}">{{m.lpLabel}}</button></div>
 <sc-if value="{{m.lpOpen}}" hint-placeholder-val="{{ false }}"><div class="dl-niveaus"><sc-for list="{{m.perNiv}}" as="n" hint-placeholder-count="2"><fieldset class="dl-niv"><legend>{{n.niv}} · {{n.tel}} beheerst</legend>
-<sc-for list="{{n.doelen}}" as="d" hint-placeholder-count="3"><label class="dl-doel {{d.startCls}}" for="{{d.id}}"><input type="checkbox" id="{{d.id}}" checked="{{d.aanAttr}}" onChange="{{d.zet}}"><span>{{d.tekst}}</span><i class="lp-tag {{d.startCls}}">{{d.label}}</i></label></sc-for>
+<sc-for list="{{n.doelen}}" as="d" hint-placeholder-count="3"><div class="dl-rij"><label class="dl-doel {{d.startCls}}" for="{{d.id}}"><input type="checkbox" id="{{d.id}}" checked="{{d.aanAttr}}" onChange="{{d.zet}}"><span>{{d.tekst}}<sc-if value="{{d.les}}" hint-placeholder-val="{{ false }}"><small class="dl-les">{{d.les}}</small></sc-if></span><i class="lp-tag {{d.startCls}}">{{d.label}}</i></label><sc-if value="{{d.heeftLesKnop}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm dl-lesknop" onClick="{{d.lesKnop}}">Les samen doen</button></sc-if></div></sc-for>
 <div class="dl-badge"><sc-if value="{{n.badge}}" hint-placeholder-val="{{ false }}"><span class="wd-mini">Badge {{n.niv}} · {{n.badgeDatum}}</span></sc-if><sc-if value="{{n.kanBadge}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{n.reikUit}}">{{n.reikLabel}}</button></sc-if><sc-if value="{{n.badgeHint}}" hint-placeholder-val="{{ true }}"><span class="mp-uitleg" style="font-size:13px">{{n.badgeHint}}</span></sc-if></div>
 </fieldset></sc-for></div></sc-if>
 </sc-if>
@@ -1131,7 +1180,7 @@ input,select,textarea,button{font:inherit}
 <button type="button" class="p-linkbtn mp-terug" onClick="{{md.terug}}">← Alle trainingen</button>
 <div class="md-kop">
 <div><p class="p-label" style="margin:12px 0 8px">{{md.groep}}</p><h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin:0 0 8px">{{md.naam}}</h1><p class="mp-uitleg" style="max-width:70ch">Voor wie: {{md.voor}}</p></div>
-<sc-if value="{{md.heeft}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary" onClick="{{md.naarOefenen}}">Oefenen</button></sc-if>
+<sc-if value="{{md.heeft}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary" onClick="{{md.naarOefenen}}">{{md.kopKnop}}</button></sc-if>
 </div>
 <div class="p-tabs" role="group" aria-label="Onderdelen van de training"><sc-for list="{{md.tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.sel}}" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
 
@@ -1151,7 +1200,8 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{d.heeftUitleg}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{d.toggle}}" aria-expanded="{{d.open}}" aria-controls="{{d.uitlegId}}">📖 {{d.toggleLabel}}</button></sc-if>
 <sc-if value="{{d.heeftVideo}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{d.kijk}}" aria-label="{{d.kijkLabel}}">▶ Video</button></sc-if>
 <sc-if value="{{d.videoVolgt}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm lp-volgt" onClick="{{d.bekijkDraaiboek}}">🎬 Video nog opnemen</button></sc-if>
-<sc-if value="{{d.kanOefenen}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{d.oefen}}">{{d.oefenLabel}}</button></sc-if>
+<sc-if value="{{d.heeftLes}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{d.startLes}}">▶ Start de les</button><span class="lp-lesinfo">{{d.lesInfo}}</span></sc-if>
+<sc-if value="{{d.kanOefenen}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{d.oefen}}">{{d.oefenLabel}}</button></sc-if>
 </div>
 <sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}"><div class="lp-uitleg" id="{{d.uitlegId}}">
 <div class="mp-kop" style="margin:0 0 6px"><p class="lp-utitel">{{d.uitlegTitel}}</p><button type="button" class="md-luister" onClick="{{d.luister}}" aria-label="Luister naar de uitleg" disabled="{{lp.geenStem}}">🔊</button></div>
@@ -1301,6 +1351,7 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{md.t.oefenen}}" hint-placeholder-val="{{ false }}">
 <section class="p-card" aria-labelledby="md-oef">
 <h2 class="p-h2" id="md-oef" style="margin:0 0 6px">Oefenen</h2>
+<sc-if value="{{md.oefenUitleg}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" style="margin:0 0 12px">{{md.oefenUitleg}}</p></sc-if>
 <p class="mp-uitleg" style="margin:0 0 16px">Kies het niveau dat past. Na elke vraag zie je meteen of het goed is, met uitleg. Wat fout ging, komt later vaker terug.</p>
 <div class="md-niveaus" role="group" aria-label="Kies een niveau"><sc-for list="{{md.oefNiv}}" as="n" hint-placeholder-count="3"><button type="button" class="md-nivkaart" aria-pressed="{{n.sel}}" onClick="{{n.kies}}"><span class="md-nivcode">{{n.code}}</span><span class="md-nivnaam">{{n.naam}}</span><span class="md-nivzin">{{n.zin}}</span><span class="md-nivaantal">{{n.aantal}}</span></button></sc-for></div>
 <div class="mp-rij" style="align-items:flex-end;margin-top:16px">
@@ -1444,10 +1495,39 @@ input,select,textarea,button{font:inherit}
 <span class="oe-teller">{{oe.teller}}</span>
 <sc-if value="{{oe.vraagScherm}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{oe.stop}}">Stoppen</button></sc-if>
 </div>
-<div class="lt-voortgang oe-balk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{oe.pct}}" aria-label="Voortgang"><i style="width:{{oe.pct}}%"></i></div>
+<sc-if value="{{oe.isLes}}" hint-placeholder-val="{{ false }}"><div class="les-fasenbalk"><ol class="les-fasen" aria-label="Fasen van de les"><sc-for list="{{oe.fasen}}" as="f" hint-placeholder-count="6"><li class="{{f.cls}}" aria-current="{{f.huidig}}"><span class="les-fnr" aria-hidden="true">{{f.nr}}</span><span class="les-flbl">{{f.label}}</span></li></sc-for></ol></div></sc-if>
+<div class="lt-voortgang oe-balk {{oe.balkCls}}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{oe.pct}}" aria-label="Voortgang"><i style="width:{{oe.pct}}%"></i></div>
 <div class="lt-midden">
 
 <sc-if value="{{oe.vraagScherm}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{oe.isKaart}}" hint-placeholder-val="{{ false }}">
+<div class="lt-kaart les-kaart">
+<p class="lt-label">{{oe.q.soort}} · {{oe.niveau}}</p>
+<sc-if value="{{oe.q.toonBeeld}}" hint-placeholder-val="{{ false }}"><div class="les-beeld"><img src="{{oe.q.img}}" alt="" width="180" height="180"></div></sc-if>
+<sc-if value="{{oe.q.woordKaart}}" hint-placeholder-val="{{ false }}"><p class="les-lw {{oe.q.lwCls}}">{{oe.q.lw}}</p></sc-if>
+<h1 class="lt-h les-titel" id="oe-titel" tabindex="-1">{{oe.q.vraag}}</h1>
+<sc-if value="{{oe.q.mv}}" hint-placeholder-val="{{ false }}"><p class="les-mv">{{oe.q.mv}}</p></sc-if>
+<sc-if value="{{oe.q.ctx}}" hint-placeholder-val="{{ true }}"><p class="les-tekst">{{oe.q.ctx}}</p></sc-if>
+<div class="lt-acties" style="margin:0;justify-content:center">
+<sc-if value="{{oe.q.kanLuisteren}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost" onClick="{{oe.luister}}">🔊 Luister</button></sc-if>
+</div>
+<sc-if value="{{oe.q.fragment}}" hint-placeholder-val="{{ false }}"><div class="fr-blok">
+<sc-if value="{{oe.q.fragVideo}}" hint-placeholder-val="{{ false }}"><video class="vd-video" controls="" preload="metadata" playsinline="" crossorigin="anonymous" src="{{oe.q.videoSrc}}" aria-label="{{oe.q.videoTitel}}"><sc-if value="{{oe.q.videoHeeftVtt}}" hint-placeholder-val="{{ false }}"><track kind="subtitles" srclang="nl" label="Nederlands" src="{{oe.q.videoVtt}}" default=""></track></sc-if></video><p class="fr-uitleg">Kijk eerst de video. Daarna krijg je vragen. Je mag de video vaker bekijken.</p></sc-if>
+<sc-if value="{{oe.q.kanSpelen}}" hint-placeholder-val="{{ true }}"><button type="button" class="fr-play" onClick="{{oe.speel}}"><span class="fr-playicoon" aria-hidden="true">▶</span><span>Luister naar het gesprek</span></button><p class="fr-uitleg">Luister eerst zonder tekst. Daarna krijg je vragen. Je mag vaker luisteren.</p></sc-if>
+<sc-if value="{{oe.q.geenAudio}}" hint-placeholder-val="{{ false }}"><p class="fr-uitleg">Deze browser heeft geen Nederlandse voorleesstem. Lees het gesprek, of laat je begeleider het voorlezen.</p></sc-if>
+<sc-if value="{{oe.q.kanSpelen}}" hint-placeholder-val="{{ true }}"><sc-if value="{{oe.q.magTekst}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{oe.tekstWissel}}">{{oe.tekstLabel}}</button></sc-if></sc-if>
+<sc-if value="{{oe.q.toonTekst}}" hint-placeholder-val="{{ false }}"><ol class="fr-tekst"><sc-for list="{{oe.q.regels}}" as="r" hint-placeholder-count="4"><li class="{{r.cls}}"><b>{{r.wie}}</b><span>{{r.tekst}}</span></li></sc-for></ol></sc-if>
+<sc-if value="{{oe.q.beheerTip}}" hint-placeholder-val="{{ false }}"><p class="fr-tip">Voor beheerders: dit gesprek is ook het draaiboek voor een eigen video. Neem het op en koppel de video aan dit leerdoel bij Inhoud beheren → Uitleg en video’s. Dan kijken deelnemers de video in plaats van te luisteren.</p></sc-if>
+</div></sc-if>
+<sc-if value="{{oe.q.naZeggen}}" hint-placeholder-val="{{ false }}"><p class="les-nazeg">🗣️ Zeg de zin hardop na. Twee keer.</p></sc-if>
+<sc-if value="{{oe.q.toepas}}" hint-placeholder-val="{{ false }}">
+<div class="les-toepas"><p class="lt-label" style="margin:0">Samen met je begeleider</p><p style="margin:0">Doe de opdracht. Daarna kiest de begeleider:</p>
+<div class="lt-acties" style="margin:0"><button type="button" class="lt-knop" onClick="{{oe.toepasGelukt}}">✓ Gelukt</button><button type="button" class="p-btn p-btn-ghost" onClick="{{oe.toepasOefenen}}">Nog oefenen</button></div></div>
+</sc-if>
+<sc-if value="{{oe.q.kaartOfFragment}}" hint-placeholder-val="{{ true }}"><div class="lt-acties" style="margin:0;justify-content:center"><button type="button" class="lt-knop" id="oe-volgende" onClick="{{oe.volgende}}">{{oe.volgendeLabel}} →</button></div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{oe.isVraag}}" hint-placeholder-val="{{ true }}">
 <div class="lt-kaart">
 <p class="lt-label">{{oe.q.soort}} · {{oe.niveau}}</p>
 <sc-if value="{{oe.doelTekst}}" hint-placeholder-val="{{ false }}"><p class="oe-doel">Leerdoel: {{oe.doelTekst}}</p></sc-if>
@@ -1455,9 +1535,11 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{oe.q.heeftVideo}}" hint-placeholder-val="{{ false }}"><video class="oe-video" controls="" preload="metadata" playsinline="" crossorigin="anonymous" src="{{oe.q.videoSrc}}" aria-label="{{oe.q.videoTitel}}"><sc-if value="{{oe.q.videoHeeftVtt}}" hint-placeholder-val="{{ false }}"><track kind="subtitles" srclang="nl" label="Nederlands" src="{{oe.q.videoVtt}}" default=""></track></sc-if></video></sc-if>
 <h1 class="lt-h lt-vraag" id="oe-titel" tabindex="-1">{{oe.q.vraag}}</h1>
 <sc-if value="{{oe.q.ctx}}" hint-placeholder-val="{{ true }}"><p class="oe-ctx">{{oe.q.ctx}}</p></sc-if>
+<sc-if value="{{oe.q.fragmentVraag}}" hint-placeholder-val="{{ false }}"><sc-if value="{{oe.q.kanSpelen}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-ghost" onClick="{{oe.speel}}">🔊 Luister nog een keer naar het gesprek</button></sc-if></sc-if>
+<sc-if value="{{oe.q.geenAudioVraag}}" hint-placeholder-val="{{ false }}"><ol class="fr-tekst"><sc-for list="{{oe.q.regels}}" as="r" hint-placeholder-count="4"><li class="{{r.cls}}"><b>{{r.wie}}</b><span>{{r.tekst}}</span></li></sc-for></ol></sc-if>
 <sc-if value="{{oe.q.kanLuisteren}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost" onClick="{{oe.luister}}">🔊 Luister</button></sc-if>
 
-<sc-if value="{{oe.q.mc}}" hint-placeholder-val="{{ true }}"><div class="lt-opties" role="group" aria-label="Antwoorden"><sc-for list="{{oe.q.opts}}" as="o" hint-placeholder-count="3"><button type="button" class="lt-optie {{o.cls}}" onClick="{{o.kies}}" disabled="{{o.uit}}" aria-pressed="{{o.sel}}"><span class="lt-letter" aria-hidden="true">{{o.letter}}</span>{{o.tekst}}</button></sc-for></div></sc-if>
+<sc-if value="{{oe.q.mc}}" hint-placeholder-val="{{ true }}"><div class="lt-opties {{oe.q.optsCls}}" role="group" aria-label="Antwoorden"><sc-for list="{{oe.q.opts}}" as="o" hint-placeholder-count="3"><button type="button" class="lt-optie {{o.cls}}" onClick="{{o.kies}}" disabled="{{o.uit}}" aria-pressed="{{o.sel}}"><span class="lt-letter" aria-hidden="true">{{o.letter}}</span><sc-if value="{{o.img}}" hint-placeholder-val="{{ false }}"><img class="lt-optimg" src="{{o.img}}" alt="" width="96" height="96"></sc-if><span class="{{o.tekstCls}}">{{o.tekst}}</span></button></sc-for></div></sc-if>
 
 <sc-if value="{{oe.q.type}}" hint-placeholder-val="{{ false }}"><form class="oe-typ" onSubmit="{{oe.controleer}}" novalidate><label for="oe-in" class="oe-sr">Jouw antwoord</label><input id="oe-in" class="oe-invoer {{oe.invoerCls}}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="{{oe.invoer}}" onChange="{{oe.opInvoer}}" disabled="{{oe.uit}}"><sc-if value="{{oe.q.hint}}" hint-placeholder-val="{{ false }}"><p class="lt-sub">{{oe.q.hint}}</p></sc-if><sc-if value="{{oe.nogNiet}}" hint-placeholder-val="{{ true }}"><button type="submit" class="lt-knop">Controleer</button></sc-if></form></sc-if>
 
@@ -1473,18 +1555,21 @@ input,select,textarea,button{font:inherit}
 <p class="oe-fbkop"><span aria-hidden="true">{{oe.fb.icoon}}</span> {{oe.fb.kop}}</p>
 <sc-if value="{{oe.fb.juist}}" hint-placeholder-val="{{ false }}"><p class="oe-fbjuist">Het goede antwoord is: <b>{{oe.fb.juist}}</b></p></sc-if>
 <p class="oe-fbuitleg">{{oe.fb.uitleg}}</p>
+<sc-if value="{{oe.q.fragmentNa}}" hint-placeholder-val="{{ false }}"><details class="fr-na"><summary>Lees het gesprek</summary><ol class="fr-tekst"><sc-for list="{{oe.q.regels}}" as="r" hint-placeholder-count="4"><li class="{{r.cls}}"><b>{{r.wie}}</b><span>{{r.tekst}}</span></li></sc-for></ol></details></sc-if>
 <div class="lt-acties" style="margin:0"><button type="button" class="lt-knop" id="oe-volgende" onClick="{{oe.volgende}}">{{oe.volgendeLabel}}</button></div>
 </div></sc-if></div>
 </div>
 </sc-if>
+</sc-if>
 
 <sc-if value="{{oe.eindScherm}}" hint-placeholder-val="{{ false }}">
 <div class="lt-kaart lt-breed">
-<p class="lt-label">Ronde klaar · {{oe.niveau}}</p>
+<p class="lt-label">{{oe.e.label}} · {{oe.niveau}}</p>
 <div class="oe-eind">
 <div class="oe-ring" style="--p:{{oe.e.pct}}"><span>{{oe.e.pct}}%</span></div>
 <div><h1 class="lt-h" id="oe-titel" tabindex="-1">{{oe.e.kop}}</h1><p class="lt-groot" style="margin-top:8px">{{oe.e.zin}}</p></div>
 </div>
+<sc-if value="{{oe.e.toepasTekst}}" hint-placeholder-val="{{ false }}"><div class="lt-voorbeg" style="width:100%">{{oe.e.toepasTekst}}</div></sc-if>
 <sc-if value="{{oe.e.ster}}" hint-placeholder-val="{{ false }}"><div class="oe-ster" role="status"><span aria-hidden="true">⭐</span> Je hebt een ster verdiend! 80% of meer goed.</div></sc-if>
 <sc-if value="{{oe.e.advies}}" hint-placeholder-val="{{ true }}"><div class="lt-voorbeg" style="width:100%">{{oe.e.advies}}</div></sc-if>
 <sc-if value="{{oe.e.bewaard}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg">{{oe.e.bewaard}}</p></sc-if>
@@ -1494,7 +1579,7 @@ input,select,textarea,button{font:inherit}
 </sc-if>
 <div class="lt-acties">
 <sc-if value="{{oe.e.fouten.length}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-ghost" onClick="{{oe.foutenOpnieuw}}">Fouten opnieuw oefenen</button></sc-if>
-<button type="button" class="p-btn p-btn-ghost" onClick="{{oe.nieuweRonde}}">Nieuwe ronde</button>
+<button type="button" class="p-btn p-btn-ghost" onClick="{{oe.nieuweRonde}}">{{oe.nieuweLabel}}</button>
 <button type="button" class="lt-knop" onClick="{{oe.sluit}}">Klaar</button>
 </div>
 </div>
@@ -1675,6 +1760,9 @@ const LT_STAPPEN = (() => { const r = [{ soort: 'start' }]; LT.forEach((o, t) =>
 const husselen = n => { const a = [...Array(n).keys()]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const nlStem = () => { try { return (window.speechSynthesis && window.speechSynthesis.getVoices().find(v => /^nl/i.test(v.lang))) || null; } catch (e) { return null; } };
 const voorlezen = tekst => { try { const st = nlStem(); if (!st) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(tekst); u.voice = st; u.lang = st.lang; u.rate = 0.9; window.speechSynthesis.speak(u); } catch (e) {} };
+const dialoog = (regels) => { try { const stemmen = (window.speechSynthesis.getVoices() || []).filter(v => /^nl/i.test(v.lang)); if (!stemmen.length) return; window.speechSynthesis.cancel();
+  const wie = [...new Set(regels.map(r => r[0]))];
+  regels.forEach(r => { const k = wie.indexOf(r[0]); const u = new SpeechSynthesisUtterance(r[1]); const v = stemmen[k % stemmen.length]; u.voice = v; u.lang = v.lang; u.rate = 0.85; u.pitch = stemmen.length > 1 ? 1 : (k % 2 ? 0.8 : 1.2); window.speechSynthesis.speak(u); }); } catch (e) {} };
 const lesTekst = n => n === 1 ? '1 les' : n + ' lessen';
 const IB_VELDEN = {
   woord: [['lw', 'Lidwoord', 'select', ['de', 'het']], ['w', 'Woord (zonder de of het)', 'text'], ['mv', 'Meervoud (leeg laten als er geen meervoud is)', 'text'], ['def', 'Omschrijving in eenvoudige taal', 'area']],
@@ -1718,6 +1806,7 @@ const uitForm = (soort, v) => { const t = k => String(v[k] || '').trim();
   if (soort === 'videovraag') { if (!t('materiaal_id')) return 'Kies bij welke video de vraag hoort.'; const r = uitForm('vraag', Object.assign({}, v, { label: 'Kijkvraag' })); if (typeof r === 'string') return r; return { label: 'Kijkvraag', materiaal_id: t('materiaal_id'), vraag: r.vraag, opts: r.opts, goed: r.goed, uitleg: r.uitleg }; }
   return 'Onbekende soort.'; };
 const beeldUrl = pad => ((window.SITE_CONFIG || {}).supabaseUrl || '') + '/storage/v1/object/public/oefenbeelden/' + pad.split('/').map(encodeURIComponent).join('/');
+const LES_VAN = r => r.les || (r.resultaten && r.resultaten._les) || null;
 const VIDEO_URL = pad => ((window.SITE_CONFIG || {}).supabaseUrl || '') + '/storage/v1/object/public/lesvideos/' + String(pad).split('/').map(encodeURIComponent).join('/');
 const maandag = d => { const t = new Date(d); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); return t; };
 const weekReeks = rondes => { const weken = [...new Set((rondes || []).map(r => maandag(r.gedaan_op).toDateString()))].map(s => new Date(s)).sort((a, b) => b - a);
@@ -1843,7 +1932,7 @@ async laadDeelnemer(id) {
     sb.from('afspraken').select('id, titel, start, einde, locatie, online, status, toelichting, wijziging_verzoek, gedeeld_werkgever').eq('deelnemer_id', id).order('start'),
     sb.rpc('deelnemer_intake', { p_deelnemer: id }),
     sb.from('leertesten').select('id, afgenomen_op, afgenomen_door, uitkomst, profiel, score, nabespreking').eq('deelnemer_id', id).order('afgenomen_op', { ascending: false }),
-    sb.from('oefenrondes').select('module_id, niveau, score, gedaan_op').eq('deelnemer_id', id).order('gedaan_op', { ascending: false }).limit(200)
+    sb.from('oefenrondes').select('module_id, niveau, score, gedaan_op, les:resultaten->>_les, toepas:resultaten->>_toepas').eq('deelnemer_id', id).order('gedaan_op', { ascending: false }).limit(200)
   ]);
   const err = d.error || orgs.error || tw.error || dm.error || dl.error || ev.error || af.error || ik.error || lts.error || orr.error;
   if (err || !d.data) { this.setState({ melding: { soort: 'fout', tekst: err ? foutTekst(err) : 'Deze deelnemer is niet (meer) zichtbaar voor jou.' }, view: 'lijst' }); return; }
@@ -2048,8 +2137,23 @@ async herhaalVakken(deelnemerId, module, niveau) {
   const vak = {}; (data || []).forEach(r => Object.entries(r.resultaten || {}).forEach(([k, ok]) => { vak[k] = ok ? Math.min(4, (vak[k] || 0) + 1) : 0; }));
   return vak;
 }
+startLes(code, ldId, deelnemerId) {
+  const LSN = window.LESSEN; if (!LSN || !LSN.heeft(code)) return;
+  const ld = (this.state.ldRijen || []).find(x => x.id === ldId) || {};
+  const m = this.state.cat.find(x => x.id === ld.module_id) || { naam: '' };
+  const d = deelnemerId ? (this.state.deelnemers.find(x => x.id === deelnemerId) || (this.state.dt && this.state.dt.d && this.state.dt.d.id === deelnemerId ? this.state.dt.d : null)) : null;
+  const vm = (this.state.lmRijen || []).find(x => x.leerdoel_id === ldId && x.soort === 'video' && x.video && x.actief);
+  const ronde = LSN.stappen(code, { spreken: !!nlStem(), video: vm ? { src: VIDEO_URL(vm.video), vtt: vm.ondertitels ? VIDEO_URL(vm.ondertitels) : '', titel: vm.titel } : null });
+  this.setState({ oef: { les: code, module: ld.module_id, modNaam: m.naam + ' · les', doel: null, doelTekst: ld.tekst || '', niveau: ld.niveau, deelnemerId: deelnemerId || null, deelnemerNaam: d ? d.naam.split(/\s+/)[0] : '', ronde, i: 0, antw: {}, invoer: '', gebouwd: [], tekst: '', klaar: false, bewaardTekst: '', gespeeld: 0, toonTekst: false }, melding: null });
+  setTimeout(() => { const h = document.getElementById('oe-titel'); if (h) h.focus({ preventScroll: true }); }, 60);
+}
+toepasOordeel(oordeel) {
+  const O = this.state.oef; if (!O) return;
+  this.setState({ oef: Object.assign({}, O, { antw: Object.assign({}, O.antw, { [O.i]: { gegeven: oordeel, goed: null, toepas: true } }) }) });
+  setTimeout(() => this.volgendeVraag(), 0);
+}
 async startRonde(module, niveau, deelnemerId, aantal, vasteVragen, doel) {
-  const OS = window.OEFENSTOF; if (!OS || !OS.heeft(module)) return;
+  const OS = window.OEFENSTOF; if (!OS || (!OS.heeft(module) && !(window.LESSEN && window.LESSEN.heeftModule(module)))) return;
   const m = this.state.cat.find(x => x.id === module) || { naam: module };
   const d = deelnemerId ? (this.state.deelnemers.find(x => x.id === deelnemerId) || (this.state.dt && this.state.dt.d && this.state.dt.d.id === deelnemerId ? this.state.dt.d : null)) : null;
   let ronde;
@@ -2057,7 +2161,8 @@ async startRonde(module, niveau, deelnemerId, aantal, vasteVragen, doel) {
     ronde = vasteVragen.map((q, i) => Object.assign({}, q, { idx: i, pool: q.type === 'order' ? q.tokens.map((t, j) => ({ k: j, t })).sort(() => Math.random() - 0.5) : q.pool }));
   } else {
     const boxes = await this.herhaalVakken(deelnemerId, module, niveau);
-    ronde = OS.ronde(module, niveau, { aantal: aantal || 10, boxes, spreken: !!nlStem(), doel: doel || null });
+    ronde = !doel && window.LESSEN && window.LESSEN.heeftModule(module) ? window.LESSEN.herhaal(module, niveau, { aantal: aantal || 10, boxes, spreken: !!nlStem() }) : OS.ronde(module, niveau, { aantal: aantal || 10, boxes, spreken: !!nlStem(), doel: doel || null });
+    if (!ronde.length) { this.setState({ melding: { soort: 'fout', tekst: 'Er zijn nog geen lessen op niveau ' + niveau + ' om te herhalen.' } }); return; }
   }
   const ldD = doel ? (this.state.ldRijen || []).find(x => x.id === doel) : null;
   this.setState({ oef: { module, modNaam: m.naam + (ldD ? ' · leerdoel' : ''), doel: doel || null, doelTekst: ldD ? ldD.tekst : '', niveau, deelnemerId: deelnemerId || null, deelnemerNaam: d ? d.naam.split(/\s+/)[0] : '', ronde, i: 0, antw: {}, invoer: '', gebouwd: [], tekst: '', klaar: false, bewaardTekst: '' }, melding: null });
@@ -2084,16 +2189,17 @@ async volgendeVraag() {
   }
   const scored = O.ronde.map((q, i) => ({ q, a: O.antw[i] })).filter(x => x.a && x.a.goed !== null);
   const goed = scored.filter(x => x.a.goed).length; const score = scored.length ? Math.round(goed / scored.length * 100) : 0;
-  let bewaardTekst = O.doel ? 'Controleronde bij één leerdoel: niet bewaard. Laat de deelnemer het ook op de werkvloer zien en zet het leerdoel dan op beheerst.' : 'Proefronde: deze score wordt niet bewaard.';
+  const toepasA = O.ronde.map((q, i) => O.antw[i]).find(a => a && a.toepas);
+  let bewaardTekst = O.les ? 'Les gedaan zonder deelnemer: niet bewaard.' : O.doel ? 'Controleronde bij één leerdoel: niet bewaard. Laat de deelnemer het ook op de werkvloer zien en zet het leerdoel dan op beheerst.' : 'Proefronde: deze score wordt niet bewaard.';
   if (O.deelnemerId && !O.doel) {
-    const resultaten = {}; scored.forEach(x => { resultaten[x.q.key] = !!x.a.goed; });
+    const resultaten = {}; scored.forEach(x => { resultaten[x.q.key] = !!x.a.goed; }); if (O.les) { resultaten._les = O.les; if (toepasA) resultaten._toepas = toepasA.gegeven; }
     const schrijf = O.ronde.map((q, i) => ({ q, a: O.antw[i] })).find(x => x.q.type === 'write' && x.a);
-    const { error } = await client().from('oefenrondes').insert({ deelnemer_id: O.deelnemerId, module_id: O.module, niveau: O.niveau, aantal: Math.max(1, scored.length), goed, score, resultaten, tekst: schrijf && (schrijf.a.gegeven || '').trim() ? schrijf.a.gegeven.trim().slice(0, 2000) : null, samen: true, versie: window.OEFENSTOF.versie });
+    const { error } = await client().from('oefenrondes').insert({ deelnemer_id: O.deelnemerId, module_id: O.module, niveau: O.niveau, aantal: Math.max(1, scored.length), goed, score, resultaten, tekst: schrijf && (schrijf.a.gegeven || '').trim() ? schrijf.a.gegeven.trim().slice(0, 2000) : null, samen: true, versie: O.les ? window.LESSEN.versie : window.OEFENSTOF.versie });
     if (error) bewaardTekst = 'Let op: de score kon niet worden bewaard. ' + foutTekst(error);
     else {
-      const { data: eerder } = await client().from('oefenrondes').select('score').eq('deelnemer_id', O.deelnemerId).eq('module_id', O.module).eq('niveau', O.niveau);
+      const { data: eerder } = await client().from('oefenrondes').select('score').eq('deelnemer_id', O.deelnemerId).eq('module_id', O.module).eq('niveau', O.niveau).is('resultaten->>_les', null);
       const hoog = (eerder || []).filter(r => r.score >= 80).length;
-      bewaardTekst = 'De score is bewaard bij ' + (O.deelnemerNaam || 'de deelnemer') + '. ' + (hoog >= 2 ? 'Twee rondes of meer met 80% of hoger: klaar om te laten zien op de werkvloer.' : 'Nog ' + (2 - hoog) + (2 - hoog === 1 ? ' ronde' : ' rondes') + ' met 80% of meer, dan is dit niveau klaar om te laten zien op de werkvloer.');
+      bewaardTekst = O.les ? 'De les is bewaard bij ' + (O.deelnemerNaam || 'de deelnemer') + '. Laat het nu op het werk zien; daarna vink je het leerdoel af als beheerst.' : 'De score is bewaard bij ' + (O.deelnemerNaam || 'de deelnemer') + '. ' + (hoog >= 2 ? 'Twee rondes of meer met 80% of hoger: klaar om te laten zien op de werkvloer.' : 'Nog ' + (2 - hoog) + (2 - hoog === 1 ? ' ronde' : ' rondes') + ' met 80% of meer, dan is dit niveau klaar om te laten zien op de werkvloer.');
     }
   }
   this.setState({ oef: Object.assign({}, O, { klaar: true, bewaardTekst }) });
@@ -2149,8 +2255,8 @@ const dmItems = dt.dm.map(x => { const m = modNaam[x.module_id] || { naam: x.mod
   const beh = new Set((dt.dlg || []).filter(r => r.status === 'beheerst').map(r => r.leerdoel_id));
   const wM = (dt.waard || []).filter(w => w.module_id === x.module_id);
   const perNiv = ['A1', 'A2', 'B1'].map(n => { const ds = ldM.filter(d => d.niveau === n); if (!ds.length) return null; const nB = ds.filter(d => beh.has(d.id)).length;
-    const hoog = (dt.oefenrondes || []).filter(o => o.module_id === x.module_id && o.niveau === n && o.score >= 80).length; const badge = wM.find(w => w.soort === 'niveau' && w.niveau === n); const kan = !badge && nB === ds.length && hoog >= 2;
-    return { niv: n, tel: nB + ' van ' + ds.length, doelen: ds.map(d => ({ id: 'ld-' + x.module_id + '-' + d.id, tekst: d.tekst, startCls: d.start ? 'start' : 'groei', label: d.start ? 'start' : 'groei', aan: beh.has(d.id) ? 'true' : 'false', aanAttr: beh.has(d.id) ? 'checked' : undefined, zet: e => this.zetDoel(d.id, e.target.checked) })),
+    const hoog = (dt.oefenrondes || []).filter(o => o.module_id === x.module_id && o.niveau === n && o.score >= 80 && !LES_VAN(o)).length; const badge = wM.find(w => w.soort === 'niveau' && w.niveau === n); const kan = !badge && nB === ds.length && hoog >= 2;
+    return { niv: n, tel: nB + ' van ' + ds.length, doelen: ds.map(d => { const lr = (dt.oefenrondes || []).filter(o => LES_VAN(o) === d.code); const lb = lr.length ? lr.reduce((a, b) => (a.score >= b.score ? a : b)) : null; return { les: lb ? 'Les gedaan · ' + lb.score + '%' + (lr.some(o => (o.toepas || (o.resultaten || {})._toepas) === 'gelukt') ? ' · toepassen gelukt' : '') : '', heeftLesKnop: !!(window.LESSEN && window.LESSEN.heeft(d.code)), lesKnop: () => this.startLes(d.code, d.id, this.state.sel), id: 'ld-' + x.module_id + '-' + d.id, tekst: d.tekst, startCls: d.start ? 'start' : 'groei', label: d.start ? 'start' : 'groei', aan: beh.has(d.id) ? 'true' : 'false', aanAttr: beh.has(d.id) ? 'checked' : undefined, zet: e => this.zetDoel(d.id, e.target.checked) }; }),
       badge: !!badge, badgeDatum: badge ? dKort(badge.created_at) : '', kanBadge: kan, badgeHint: badge || kan ? '' : 'Badge ' + n + ': alle doelen beheerst en 2 rondes van 80% of meer (nu ' + Math.min(hoog, 2) + ' van 2).', reikUit: () => this.reikUit('niveau', x.module_id, n), reikLabel: 'Badge ' + n + ' uitreiken' }; }).filter(Boolean);
   const startDs = ldM.filter(d => d.start); const startB = startDs.filter(d => beh.has(d.id)).length; const startBadge = wM.find(w => w.soort === 'start');
   const lpOpen = st.dmOpen === x.module_id;
@@ -2359,7 +2465,8 @@ const lp = { niv: ['A1', 'A2', 'B1'].map(n => ({ label: n + ' · ' + ldMod.filte
       heeftUitleg: !!uitleg, open, uitlegTitel: uitleg ? uitleg.titel : '', uitlegTekst: uitleg ? uitleg.tekst : '', toggle: () => this.setState({ lpOpen: open ? null : d.id }), toggleLabel: open ? 'Uitleg sluiten' : 'Lees de uitleg', uitlegId: 'lp-u-' + d.id,
       luister: spreekTekst(uitleg ? uitleg.titel + '. ' + uitleg.tekst : d.tekst),
       heeftVideo: !!(vid && vid.video), videoVolgt: !!(vid && !vid.video) && isBeheerder, kijk: () => { if (vid) this.setState({ vid: vid.id }); }, kijkLabel: vid ? 'Bekijk de video: ' + vid.titel : '', bekijkDraaiboek: () => { if (vid) this.setState({ vid: vid.id }); },
-      kanOefenen: nOef > 0, oefen: () => this.startRonde(modM.id, d.niveau, st.oefWie || null, Math.min(10, nOef), null, d.id), oefenLabel: 'Oefen dit doel · ' + nOef + (nOef === 1 ? ' vraag' : ' vragen') }; }) };
+      heeftLes: !!(window.LESSEN && window.LESSEN.heeft(d.code)), startLes: () => this.startLes(d.code, d.id, st.oefWie || null), lesInfo: (() => { const I = window.LESSEN && window.LESSEN.info(d.code); return I ? I.woorden + ' woorden · ' + I.zinnen + ' zinnen · oefenen · toepassen' : ''; })(),
+      kanOefenen: nOef > 0 && !(window.LESSEN && window.LESSEN.heeft(d.code)), oefen: () => this.startRonde(modM.id, d.niveau, st.oefWie || null, Math.min(10, nOef), null, d.id), oefenLabel: 'Oefen dit doel · ' + nOef + (nOef === 1 ? ' vraag' : ' vragen') }; }) };
 lp.geen = !lp.doelen.length;
 const mdVideos = lmModAlle.filter(m => m.soort === 'video' && (m.actief || isBeheerder) && (m.video || isBeheerder)).map(m => { const d = (st.ldRijen || []).find(x => x.id === m.leerdoel_id);
   return { titel: m.titel, niveau: m.niveau, doel: d ? d.tekst : '', klaar: !!m.video, status: m.video ? (m.ondertitels ? 'Met ondertitels' : 'Zonder ondertitels') : 'Nog opnemen', statusCls: m.video ? 'p-ok' : 'p-warn', open: () => this.setState({ vid: m.id }) }; });
@@ -2386,7 +2493,7 @@ const md = modM ? { naam: modM.naam, groep: modM.groep === 'sector' ? 'Sector en
   oefNiv: ['A1', 'A2', 'B1'].map(n => ({ code: n, naam: NIV_INFO[n][0], zin: '"' + NIV_INFO[n][1] + '"', aantal: bank ? (bank.N.filter(x => x.niv === n).length + bank.V.filter(x => x.niv === n).length) + ' woorden · ' + bank.Z.filter(x => x.niv === n).length + ' zinnen' : '', sel: (st.oefNiv || 'A1') === n ? 'true' : 'false', kies: () => this.setState({ oefNiv: n }) })),
   deelnemers: st.deelnemers.filter(d => ['intake', 'actief'].includes(d.status)).map(d => ({ id: d.id, naam: d.naam })), wie: st.oefWie || '', opWie: e => this.setState({ oefWie: e.target.value }),
   aantal: String(st.oefAantal || 10), opAantal: e => this.setState({ oefAantal: Number(e.target.value) || 10 }),
-  naarOefenen: () => this.setState({ modTab: 'oefenen' }), terug: () => this.naar('trainingen'),
+  oefenUitleg: heeftLp ? 'Herhalen: hier komen vragen terug uit de lessen van het gekozen niveau. Wat fout ging, komt vaker terug. Nieuw in deze training? Begin bij het Leerpad met de eerste les.' : '', naarOefenen: () => this.setState({ modTab: heeftLp ? 'leerpad' : 'oefenen' }), kopKnop: heeftLp ? 'Begin met de lessen' : 'Oefenen', terug: () => this.naar('trainingen'),
   start: () => this.startRonde(modM.id, st.oefNiv || 'A1', st.oefWie || null, st.oefAantal || 10) } : { t: {}, tabs: [], nivFilter: [], oefNiv: [], deelnemers: [], w: mdW, lessen: [], doelen: [] };
 /* ---- Oefenscherm ---- */
 const O = st.oef;
@@ -2394,18 +2501,22 @@ const oq = O && !O.klaar ? O.ronde[O.i] : null;
 const oa = O && oq ? O.antw[O.i] : null;
 const oZet = patch => this.setState({ oef: Object.assign({}, this.state.oef, patch) });
 const nagekeken = !!oa;
-const stippen = O ? O.ronde.map((q, i) => { const a = O.antw[i]; return a ? (a.goed === true ? 'goed' : a.goed === false ? 'fout' : 'schrijf') : (i === O.i && !O.klaar ? 'nu' : ''); }) : [];
+const isLes = !!(O && O.les);
+const stippen = O && !isLes ? O.ronde.map((q, i) => { const a = O.antw[i]; return a ? (a.goed === true ? 'goed' : a.goed === false ? 'fout' : 'schrijf') : (i === O.i && !O.klaar ? 'nu' : ''); }) : [];
+const faseNu = oq ? oq.fase : (O && O.klaar ? 'Klaar' : '');
+const fasenL = isLes && window.LESSEN ? window.LESSEN.FASEN.concat(['Klaar']) : [];
+const lesFasen = fasenL.map((f, j) => ({ label: f, nr: j + 1, cls: f === faseNu ? 'nu' : (j < fasenL.indexOf(faseNu) ? 'klaar' : ''), huidig: f === faseNu ? 'step' : undefined }));
 let qV = { soort: '', vraag: '', ctx: '', mc: false, type: false, order: false, write: false, opts: [], pool: [], gebouwd: [] };
 if (oq) {
-  qV = { soort: oq.soort, vraag: oq.vraag, ctx: oq.ctx || '', img: oq.img || '', heeftVideo: !!(oq.video && oq.video.src), videoSrc: oq.video ? oq.video.src : '', videoVtt: oq.video ? oq.video.vtt : '', videoHeeftVtt: !!(oq.video && oq.video.vtt), videoTitel: oq.video ? oq.video.titel : '', imgAlt: oq.imgAlt || '', hint: oq.hint || '', mc: oq.type === 'mc', type: oq.type === 'type', order: oq.type === 'order', write: oq.type === 'write', kanLuisteren: !!(oq.luister) && !geenStem,
-    opts: (oq.opts || []).map((t, p) => ({ letter: 'ABCD'[p], tekst: t, sel: oa && oa.gegeven === t ? 'true' : 'false', uit: nagekeken ? 'disabled' : undefined, cls: nagekeken ? (t === oq.goed ? 'juist' : (oa.gegeven === t ? 'onjuist' : 'dim')) : '', kies: () => this.nakijken(t) })) };
+  qV = { soort: oq.soort, vraag: oq.vraag, ctx: oq.ctx || '', img: oq.img || '', heeftVideo: !!(oq.video && oq.video.src), videoSrc: oq.video ? oq.video.src : '', videoVtt: oq.video ? oq.video.vtt : '', videoHeeftVtt: !!(oq.video && oq.video.vtt), videoTitel: oq.video ? oq.video.titel : '', imgAlt: oq.imgAlt || '', hint: oq.hint || '', mc: oq.type === 'mc', type: oq.type === 'type', order: oq.type === 'order', write: oq.type === 'write', kaart: oq.type === 'kaart', toepas: oq.type === 'toepas', fragment: oq.type === 'fragment', fragmentVraag: !!oq.fragmentVraag && !oq.video, kanSpelen: !!(oq.regels && oq.spreken && !geenStem && !oq.video), geenAudio: !!(oq.regels && !oq.video && (!oq.spreken || geenStem)), fragVideo: !!(oq.type === 'fragment' && oq.video), toonTekst: !!(O.toonTekst || (oq.regels && !oq.video && (!oq.spreken || geenStem))), magTekst: !!(oq.regels && (O.gespeeld > 0 || oq.video || !oq.spreken || geenStem)), gespeeld: O.gespeeld || 0, regels: (oq.regels || []).map(r => ({ wie: r[0], tekst: r[1], cls: r[0] === 'Sam' ? 'sam' : 'ander' })), beheerTip: isBeheerder && oq.type === 'fragment' && !oq.video, toonBeeld: !!oq.img && !(oq.type === 'fragment' && oq.video), kaartOfFragment: oq.type === 'kaart' || oq.type === 'fragment', fragmentNa: !!oq.fragmentVraag && !oq.video && !!oa && !(!oq.spreken || geenStem), geenAudioVraag: !!oq.fragmentVraag && !oq.video && (!oq.spreken || geenStem), woordKaart: oq.kaartSoort === 'woord', zinKaart: oq.kaartSoort === 'zin', lw: oq.lw || '', lwCls: oq.lw === 'het' ? 'het' : 'de', mv: oq.mv || '', naZeggen: !!oq.naZeggen, optsCls: oq.optBeeld ? 'beeld' : '', kanLuisteren: !!(oq.luister) && !geenStem,
+    opts: (oq.opts || []).map((t, p) => ({ letter: 'ABCD'[p], tekst: t, sel: oa && oa.gegeven === t ? 'true' : 'false', uit: nagekeken ? 'disabled' : undefined, cls: nagekeken ? (t === oq.goed ? 'juist' : (oa.gegeven === t ? 'onjuist' : 'dim')) : '', kies: () => this.nakijken(t), img: oq.optBeeld ? oq.optBeeld[(oq.opts || []).indexOf(t)] : '', tekstCls: oq.alleenBeeld ? 'oe-sr' : '' })) };
   if (oq.type === 'order') { const gebouwd = O.gebouwd || [];
     qV.gebouwd = gebouwd.map((k, j) => ({ tekst: (oq.pool.find(p => p.k === k) || {}).t, weg: () => oZet({ gebouwd: gebouwd.filter((_, x) => x !== j) }) }));
     qV.pool = oq.pool.filter(p => !gebouwd.includes(p.k)).map(p => ({ tekst: p.t, kies: () => oZet({ gebouwd: gebouwd.concat(p.k) }) }));
     qV.leegGebouwd = !gebouwd.length; qV.kanControleren = !nagekeken && gebouwd.length === oq.pool.length; qV.stappenCls = oq.stappen ? 'stappen' : ''; }
 }
 const juistTekst = q => q.type === 'order' ? (q.stappen ? q.tokens.map((t, j) => (j + 1) + '. ' + t).join('  ') : q.tokens.join(' ') + (q.eind || '')) : q.goed;
-const fb = oa ? (oa.goed === true ? { cls: 'goed', icoon: '✓', kop: ['Goed zo!', 'Heel goed!', 'Klopt!'][O.i % 3], juist: '', uitleg: oq.uitleg || '' }
+const fb = oq && (oq.type === 'kaart' || oq.type === 'toepas' || oq.type === 'fragment') ? null : oa ? (oa.goed === true ? { cls: 'goed', icoon: '✓', kop: ['Goed zo!', 'Heel goed!', 'Klopt!'][O.i % 3], juist: '', uitleg: oq.uitleg || '' }
   : oa.goed === false ? { cls: 'fout', icoon: '!', kop: 'Bijna. Kijk nog even mee.', juist: juistTekst(oq), uitleg: oq.uitleg || '' }
   : { cls: 'schrijf', icoon: '✎', kop: 'Bewaard.', juist: '', uitleg: oq.uitleg || '' }) : null;
 const gescoord = O ? O.ronde.map((q, i) => ({ q, a: O.antw[i] })).filter(x => x.a && x.a.goed !== null) : [];
@@ -2413,24 +2524,25 @@ const nGoed = gescoord.filter(x => x.a.goed).length;
 const pctE = gescoord.length ? Math.round(nGoed / gescoord.length * 100) : 0;
 const volgendNiv = { A1: 'A2', A2: 'B1' }, vorigNiv = { A2: 'A1', B1: 'A2' };
 const eAdvies = !O || !O.klaar ? '' : pctE >= 90 && volgendNiv[O.niveau] ? 'Heel goed! Probeer de volgende keer niveau ' + volgendNiv[O.niveau] + '.' : pctE < 50 && vorigNiv[O.niveau] ? 'Dit niveau is nog moeilijk. Oefen eerst niveau ' + vorigNiv[O.niveau] + ', of doe je fouten nog een keer.' : pctE < 50 ? 'Doe je fouten nog een keer. Herhalen helpt.' : '';
-const oe = O ? { open: true, kop: (O.modNaam || 'Oefenen') + (O.deelnemerNaam ? ' · samen met ' + O.deelnemerNaam : ''), niveau: O.niveau, stippen, teller: O.klaar ? 'Klaar' : 'Vraag ' + (O.i + 1) + ' van ' + O.ronde.length,
-  pct: Math.round((Object.keys(O.antw).length) / O.ronde.length * 100), vraagScherm: !O.klaar, eindScherm: !!O.klaar, q: qV, fb, uit: nagekeken ? 'disabled' : undefined, nogNiet: !nagekeken,
+const isKaart = !!(oq && (oq.type === 'kaart' || oq.type === 'toepas' || oq.type === 'fragment'));
+const oe = O ? { speel: () => { if (oq && oq.regels) { dialoog(oq.regels); oZet({ gespeeld: (this.state.oef.gespeeld || 0) + 1 }); } }, tekstWissel: () => oZet({ toonTekst: !this.state.oef.toonTekst }), tekstLabel: O.toonTekst ? 'Verberg de tekst' : 'Lees mee', open: true, balkCls: isLes ? 'onder-fasen' : '', isLes, fasen: lesFasen, isKaart, isVraag: !isKaart, toepasGelukt: () => this.toepasOordeel('gelukt'), toepasOefenen: () => this.toepasOordeel('oefenen'), samenNaam: O.deelnemerNaam || '', kop: (O.modNaam || 'Oefenen') + (O.deelnemerNaam ? ' · samen met ' + O.deelnemerNaam : ''), niveau: O.niveau, stippen, teller: O.klaar ? 'Klaar' : isLes ? 'Stap ' + (O.i + 1) + ' van ' + O.ronde.length : 'Vraag ' + (O.i + 1) + ' van ' + O.ronde.length,
+  pct: isLes ? Math.round((O.klaar ? O.ronde.length : O.i) / O.ronde.length * 100) : Math.round((Object.keys(O.antw).length) / O.ronde.length * 100), vraagScherm: !O.klaar, eindScherm: !!O.klaar, q: qV, fb, uit: nagekeken ? 'disabled' : undefined, nogNiet: !nagekeken,
   invoer: O.invoer || '', opInvoer: e => oZet({ invoer: e.target.value }), invoerCls: oa ? (oa.goed ? 'juist' : 'onjuist') : '', tekst: O.tekst || '', opTekst: e => oZet({ tekst: e.target.value }),
   luister: () => { if (OS && oq && oq.luister) OS.spreek(oq.luister); },
   controleer: (e) => { if (e && e.preventDefault) e.preventDefault(); if (!oq || nagekeken) return;
     if (oq.type === 'type') { if (!(this.state.oef.invoer || '').trim()) return; this.nakijken(this.state.oef.invoer); }
     else if (oq.type === 'order') this.nakijken(this.state.oef.gebouwd || []);
     else if (oq.type === 'write') this.nakijken(this.state.oef.tekst || ''); },
-  volgende: () => this.volgendeVraag(), volgendeLabel: O.i + 1 >= O.ronde.length ? 'Bekijk je score' : 'Volgende vraag',
+  volgende: () => this.volgendeVraag(), volgendeLabel: O.i + 1 >= O.ronde.length ? (isLes ? 'Les afronden' : 'Bekijk je score') : oq && oq.type === 'fragment' ? 'Naar de vragen' : isKaart ? 'Verder' : (isLes && O.ronde[O.i + 1] && O.ronde[O.i + 1].fase !== (oq || {}).fase ? 'Verder naar: ' + O.ronde[O.i + 1].fase.toLowerCase() : 'Volgende vraag'),
   stop: () => { if (Object.keys(O.antw).length && !O.klaar && !window.confirm('Stoppen met deze ronde? Je antwoorden worden niet bewaard.')) return; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (x) {} this.setState({ oef: null }); },
   doelTekst: O.doelTekst || '',
-  e: { ster: pctE >= 80 && gescoord.length > 0, pct: pctE, kop: pctE >= 80 ? 'Goed gedaan!' : pctE >= 50 ? 'Op de goede weg!' : 'Blijf oefenen!', zin: nGoed + ' van de ' + gescoord.length + ' vragen goed.', advies: eAdvies, bewaard: O.bewaardTekst || '',
+  e: { label: isLes ? 'Les klaar' : 'Ronde klaar', isLes, toepasTekst: isLes ? (() => { const a = O.ronde.map((q, i) => O.antw[i]).find(x => x && x.toepas); return a ? (a.gegeven === 'gelukt' ? 'Toepassen: gelukt. Laat het nu ook op het werk zien.' : 'Toepassen: nog oefenen. Doe de toepasopdracht nog een keer samen.') : ''; })() : '', ster: pctE >= 80 && gescoord.length > 0, pct: pctE, kop: isLes ? (pctE >= 80 ? 'Les klaar. Goed gedaan!' : 'Les klaar!') : pctE >= 80 ? 'Goed gedaan!' : pctE >= 50 ? 'Op de goede weg!' : 'Blijf oefenen!', zin: nGoed + ' van de ' + gescoord.length + ' vragen goed.', advies: eAdvies, bewaard: O.bewaardTekst || '',
     fouten: gescoord.filter(x => !x.a.goed).map(x => ({ vraag: x.q.vraag + (x.q.ctx ? ' — ' + x.q.ctx : ''), juist: juistTekst(x.q), uitleg: x.q.uitleg || '' })) },
   foutenOpnieuw: () => { const fout = gescoord.filter(x => !x.a.goed).map(x => Object.assign({}, x.q)); this.startRonde(O.module, O.niveau, O.deelnemerId, fout.length, fout, O.doel); },
-  nieuweRonde: () => this.startRonde(O.module, O.niveau, O.deelnemerId, O.ronde.length, null, O.doel),
-  sluit: () => { this.setState({ oef: null }); if (O.deelnemerId && this.state.view === 'deelnemer') this.laadDeelnemer(this.state.sel); } } : { open: false, stippen: [], q: qV, e: { fouten: [] } };
+  nieuweRonde: () => { if (O.les) { const ld = (this.state.ldRijen || []).find(x => x.code === O.les); this.startLes(O.les, ld ? ld.id : null, O.deelnemerId); } else this.startRonde(O.module, O.niveau, O.deelnemerId, O.ronde.length, null, O.doel); }, nieuweLabel: isLes ? 'Les opnieuw doen' : 'Nieuwe ronde',
+  sluit: () => { this.setState({ oef: null }); if (O.deelnemerId && this.state.view === 'deelnemer') this.laadDeelnemer(this.state.sel); } } : { open: false, stippen: [], fasen: [], q: qV, e: { fouten: [] } };
 /* voortgang per module bij de deelnemer */
-const rondesPer = {}; (dt.oefenrondes || []).forEach(r => { const k = r.module_id + '|' + r.niveau; (rondesPer[k] = rondesPer[k] || []).push(r); });
+const rondesPer = {}; (dt.oefenrondes || []).filter(r => !LES_VAN(r)).forEach(r => { const k = r.module_id + '|' + r.niveau; (rondesPer[k] = rondesPer[k] || []).push(r); });
 /* ---- Waardering bij de deelnemer ---- */
 const rondesD = dt.oefenrondes || [];
 const waardD = dt.waard || [];
