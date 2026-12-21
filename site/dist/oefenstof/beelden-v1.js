@@ -4,7 +4,7 @@
    Veiligheidsborden en GHS-symbolen blijven exacte tekeningen (norm); die staan hier niet in. */
 (function () {
 'use strict';
-const STIJL = 'Maak één vierkante illustratie (1024 × 1024) in de vaste stijl van Verbind&GO: vlakke, rustige vectorstijl met zachte afgeronde vormen en een lichte schaduw. Kleuren: donker petrol (#1F5D5A), turquoise (#2E9C8A), warm wit (#FAF7F2) als achtergrond, oranje (#F0862B) alleen als klein accent. Het onderwerp staat groot in het midden met ruimte eromheen. Geen tekst, letters, cijfers, logo’s of merknamen in het beeld (tenzij hieronder gevraagd). Mensen: eenvoudig getekend, divers, vriendelijk, geen echte of herkenbare personen. Duidelijk te begrijpen zonder taal, ook voor iemand die net Nederlands leert.';
+const STIJL = 'Maak één vierkante, realistische afbeelding (1024 × 1024) in de vaste stijl van Verbind&GO: een realistische foto, zoals een heldere productfoto of een rustige foto op de werkvloer. Echte materialen en verhoudingen, natuurlijk zacht licht, scherp onderwerp. Achtergrond: rustig en licht, warm wit (#FAF7F2) of een onscherpe, lichte werkomgeving. Kleuraccenten waar het past: donker petrol (#1F5D5A), turquoise (#2E9C8A) en een klein oranje accent (#F0862B). Het onderwerp staat groot in het midden met ruimte eromheen. Geen tekst, letters, cijfers, logo’s of merknamen in het beeld (tenzij hieronder gevraagd). Mensen: realistisch, divers, vriendelijk, gewone werkkleding, geen echte of herkenbare personen, niemand kijkt in de camera. Duidelijk te begrijpen zonder taal, ook voor iemand die net Nederlands leert.';
 const PERSONEN = 'Vaste personages (als ze in beeld zijn): Sam = nieuwe medewerker, donkergroen werkshirt met oranje streep. Linda = leidinggevende, petrol blouse met lanyard. Mo = collega, grijs werkshirt en geel veiligheidshesje.';
 /* [sleutel, groep, onderwerp, beschrijving voor ChatGPT] */
 const B = [
@@ -93,3 +93,5 @@ const NORM = ['verbod', 'waarschuwing', 'gebod', 'nooduitgang', 'blusser', 'verz
 const prompt = (b) => STIJL + '\n' + PERSONEN + '\n\nOnderwerp: ' + b[2] + '.\n' + b[3];
 window.BEELDEN = { versie: 'beelden-v1-2026-12', STIJL, PERSONEN, NORM, lijst: B.map(b => ({ sleutel: b[0], groep: b[1], onderwerp: b[2], beschrijving: b[3], bestand: b[0] + '.png', prompt: prompt(b) })) };
 })();
+/* Beeldbank (21 dec 2026): realistische beelden, gemaakt met ChatGPT, staan als vaste bestanden in oefenstof/beelden/. Een upload in het portaal gaat voor. */
+(function () { const B = window.BEELDEN; if (!B || !window.LESSEN || !window.LESSEN.zetStandaard) return; const m = {}; B.lijst.forEach(b => { m[b.sleutel] = 'oefenstof/beelden/' + b.sleutel + '.webp?v=1'; }); window.LESSEN.zetStandaard(m); })();

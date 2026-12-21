@@ -48,7 +48,8 @@ const PICTO = {
   laden: S('<rect x="28" y="16" width="30" height="30" fill="' + LICHT + '"/><path d="M6 32h18M18 26l6 6-6 6" stroke="' + ACC + '"/>')
 };
 const EIGEN = {}; /* eigen beelden (bijv. ChatGPT), sleutel → url */
-const pictoUrl = (k) => EIGEN[k] || (PICTO[k] ? 'data:image/svg+xml;utf8,' + encodeURIComponent(PICTO[k]) : '');
+const STANDAARD = {}; /* vaste beeldbank in de site (oefenstof/beelden) */
+const pictoUrl = (k) => EIGEN[k] || STANDAARD[k] || (PICTO[k] ? 'data:image/svg+xml;utf8,' + encodeURIComponent(PICTO[k]) : '');
 
 /* ---------- Lessen ----------
    w: [woord, lidwoord ('' bij geen), meervoud, pictogram, voorbeeldzin]
@@ -348,7 +349,7 @@ function herhaal(modId, niv, opties) {
   return pool.slice(0, opties.aantal || 10).map(q => Object.assign({}, q, { fase: '' }));
 }
 
-window.LESSEN = { versie: 'lessen-v1-2026-12', FASEN, zetBeelden: (map) => { Object.keys(EIGEN).forEach(k => delete EIGEN[k]); Object.assign(EIGEN, map || {}); }, pictogram: (k) => PICTO[k] ? 'data:image/svg+xml;utf8,' + encodeURIComponent(PICTO[k]) : '', heeftEigen: (k) => !!EIGEN[k], voegToe: (L2, F2, P2) => { Object.assign(PICTO, P2 || {}); Object.assign(L, L2 || {}); Object.assign(F, F2 || {}); }, S, ACC, LICHT, codes: (m, niv) => Object.keys(L).filter(c => L[c].m === m && (!niv || L[c].niv === niv)), duur: (code) => L[code] ? Math.round((L[code].w.length * 0.7 + L[code].z.length * 0.7 + L[code].o.length * 1.5 + 8)) : 0, titel: (code) => F[code] ? F[code][0] : '', heeft: (code) => !!L[code], heeftModule: (m) => Object.keys(L).some(c => L[c].m === m),
+window.LESSEN = { versie: 'lessen-v1-2026-12', FASEN, zetBeelden: (map) => { Object.keys(EIGEN).forEach(k => delete EIGEN[k]); Object.assign(EIGEN, map || {}); }, pictogram: (k) => PICTO[k] ? 'data:image/svg+xml;utf8,' + encodeURIComponent(PICTO[k]) : '', heeftEigen: (k) => !!EIGEN[k], zetStandaard: (map) => { Object.assign(STANDAARD, map || {}); }, standaard: (k) => STANDAARD[k] || '', voegToe: (L2, F2, P2) => { Object.assign(PICTO, P2 || {}); Object.assign(L, L2 || {}); Object.assign(F, F2 || {}); }, S, ACC, LICHT, codes: (m, niv) => Object.keys(L).filter(c => L[c].m === m && (!niv || L[c].niv === niv)), duur: (code) => L[code] ? Math.round((L[code].w.length * 0.7 + L[code].z.length * 0.7 + L[code].o.length * 1.5 + 8)) : 0, titel: (code) => F[code] ? F[code][0] : '', heeft: (code) => !!L[code], heeftModule: (m) => Object.keys(L).some(c => L[c].m === m),
   stappen, herhaal, picto: pictoUrl, fragment: (code) => F[code] ? { titel: F[code][0], regels: F[code][1] } : null, info: (code) => L[code] ? { niv: L[code].niv, woorden: L[code].w.length, zinnen: L[code].z.length, oefeningen: L[code].o.length, toepassen: L[code].t[0] } : null,
   beeld: (code) => L[code] ? pictoUrl(L[code].p) : '', module: (code) => L[code] ? L[code].m : null, niveau: (code) => L[code] ? L[code].niv : null,
   zinnen: (m) => Object.keys(L).filter(c => L[c].m === m).flatMap(c => L[c].z.map(z => ({ niv: L[c].niv, zin: z[0], wanneer: z[1], img: beeldVoor(L[c], [z[0], z[1]], z[2]) }))),

@@ -1360,7 +1360,7 @@ input,select,textarea,button{font:inherit}
 <p class="bb-onderwerp">{{b.onderwerp}}</p>
 <p class="bb-best"><code>{{b.bestand}}</code> · {{b.groep}}</p>
 <p class="bb-besch">{{b.beschrijving}}</p>
-<div class="bb-acties"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.kopieerKort}}">Kopieer onderwerp</button><label class="p-btn p-btn-ghost p-btn-sm" for="{{b.uploadId}}">Upload</label><input id="{{b.uploadId}}" class="oe-sr" type="file" accept="image/png,image/jpeg,image/webp" onChange="{{b.opEen}}" disabled="{{busyAttr}}"><sc-if value="{{b.eigen}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-linkbtn" onClick="{{b.terug}}">Terug naar pictogram</button></sc-if></div>
+<div class="bb-acties"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.kopieerKort}}">Kopieer onderwerp</button><label class="p-btn p-btn-ghost p-btn-sm" for="{{b.uploadId}}">Upload</label><input id="{{b.uploadId}}" class="oe-sr" type="file" accept="image/png,image/jpeg,image/webp" onChange="{{b.opEen}}" disabled="{{busyAttr}}"><sc-if value="{{b.eigen}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-linkbtn" onClick="{{b.terug}}">Upload weghalen</button></sc-if></div>
 <details class="bb-vol"><summary>Volledige opdracht (zonder startbericht)</summary><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.kopieerVol}}" style="margin-top:6px">Kopieer volledige opdracht</button></details>
 </li></sc-for></ul>
 
@@ -2303,12 +2303,12 @@ async beeldenUploaden(files) {
 }
 async beeldTerug(sleutel) {
   const oud = (this.state.bbRijen || []).find(r => r.sleutel === sleutel); if (!oud) return;
-  if (!window.confirm('Het eigen beeld weghalen? De les gebruikt dan weer het pictogram.')) return;
+  if (!window.confirm('Het eigen beeld weghalen? De les gebruikt dan weer het beeld uit de beeldbank.')) return;
   this.setState({ busy: true });
   const r = await client().from('lesbeelden').delete().eq('sleutel', sleutel);
   if (!r.error) await client().storage.from('oefenbeelden').remove([oud.pad]);
   await this.laadBeelden();
-  this.setState({ busy: false, melding: r.error ? { soort: 'fout', tekst: foutTekst(r.error) } : { soort: 'ok', tekst: 'Terug naar het pictogram.' } });
+  this.setState({ busy: false, melding: r.error ? { soort: 'fout', tekst: foutTekst(r.error) } : { soort: 'ok', tekst: 'Upload weggehaald. De les gebruikt weer de beeldbank.' } });
 }
 async laadLesstof() {
   const sb = client();
@@ -2952,16 +2952,16 @@ const ib2 = { deel: [['vragen', 'Oefenvragen'], ['doelen', 'Leerdoelen'], ['mate
 const BL = window.BEELDEN || null;
 const bbGroep = st.bbGroep || 'Alle';
 const bbEigen = {}; (st.bbRijen || []).forEach(r => { bbEigen[r.sleutel] = r; });
-const startBericht = BL ? 'Je maakt illustraties voor Nederlandse taallessen op het werk (NT2, niveau A1–B1). Houd je bij elk beeld dat ik vraag aan deze vaste stijl:\n\n' + BL.STIJL + '\n' + BL.PERSONEN + '\n\nIk stuur je steeds een onderwerp. Maak dan telkens één beeld. Zeg niets, maak alleen het beeld.' : '';
+const startBericht = BL ? 'Je maakt realistische afbeeldingen voor Nederlandse taallessen op het werk (NT2, niveau A1–B1). Houd je bij elk beeld dat ik vraag aan deze vaste stijl:\n\n' + BL.STIJL + '\n' + BL.PERSONEN + '\n\nIk stuur je steeds een onderwerp. Maak dan telkens één beeld. Zeg niets, maak alleen het beeld.' : '';
 const meldKopie = ok => this.setState({ melding: { soort: ok ? 'ok' : 'fout', tekst: ok ? 'Gekopieerd. Plak het in ChatGPT.' : 'Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.' } });
-const bb = BL ? { magBeheren: isBeheerder, totaal: BL.lijst.length, gedaan: BL.lijst.filter(b => bbEigen[b.sleutel]).length,
+const bb = BL ? { magBeheren: isBeheerder, totaal: BL.lijst.length, gedaan: BL.lijst.filter(b => bbEigen[b.sleutel] || (window.LESSEN && window.LESSEN.standaard && window.LESSEN.standaard(b.sleutel))).length,
   groepen: ['Alle', 'Nog te maken', 'Werktaal', 'Veiligheid', 'Logistiek', 'Schoonmaak', 'Algemeen'].map(g => ({ label: g, sel: bbGroep === g ? 'true' : 'false', kies: () => this.setState({ bbGroep: g }) })),
   startBericht, kopieerStart: () => kopieer(startBericht).then(meldKopie),
   download: () => downloadTekst('verbindengo-beelden-chatgpt.txt', startBericht + '\n\n==========\n\n' + BL.lijst.map((b, i) => (i + 1) + '. Bestandsnaam: ' + b.bestand + '\nOnderwerp: ' + b.onderwerp + '. ' + b.beschrijving).join('\n\n')),
   opBestanden: e => { const fs = e.target.files; this.beeldenUploaden(fs); e.target.value = ''; },
-  items: BL.lijst.filter(b => bbGroep === 'Alle' || (bbGroep === 'Nog te maken' ? !bbEigen[b.sleutel] : b.groep === bbGroep)).map(b => { const eigen = bbEigen[b.sleutel];
-    return { sleutel: b.sleutel, bestand: b.bestand, onderwerp: b.onderwerp, beschrijving: b.beschrijving, groep: b.groep, img: eigen ? beeldUrl(eigen.pad) : (window.LESSEN ? window.LESSEN.pictogram(b.sleutel) : ''), oud: window.LESSEN ? window.LESSEN.pictogram(b.sleutel) : '',
-      eigen: !!eigen, status: eigen ? 'Eigen beeld' : 'Pictogram', statusCls: eigen ? 'p-ok' : 'p-warn', kortOnderwerp: 'Onderwerp: ' + b.onderwerp + '. ' + b.beschrijving,
+  items: BL.lijst.filter(b => bbGroep === 'Alle' || (bbGroep === 'Nog te maken' ? !bbEigen[b.sleutel] && !(window.LESSEN && window.LESSEN.standaard && window.LESSEN.standaard(b.sleutel)) : b.groep === bbGroep)).map(b => { const eigen = bbEigen[b.sleutel]; const std = window.LESSEN && window.LESSEN.standaard ? window.LESSEN.standaard(b.sleutel) : '';
+    return { sleutel: b.sleutel, bestand: b.bestand, onderwerp: b.onderwerp, beschrijving: b.beschrijving, groep: b.groep, img: eigen ? beeldUrl(eigen.pad) : (std || (window.LESSEN ? window.LESSEN.pictogram(b.sleutel) : '')), oud: window.LESSEN ? window.LESSEN.pictogram(b.sleutel) : '',
+      eigen: !!eigen, status: eigen ? 'Eigen upload' : (std ? 'Beeldbank' : 'Pictogram'), statusCls: eigen || std ? 'p-ok' : 'p-warn', kortOnderwerp: 'Onderwerp: ' + b.onderwerp + '. ' + b.beschrijving,
       kopieerKort: () => kopieer('Onderwerp: ' + b.onderwerp + '. ' + b.beschrijving).then(meldKopie), kopieerVol: () => kopieer(b.prompt).then(meldKopie),
       uploadId: 'bb-up-' + b.sleutel, opEen: e => { const f = e.target.files && e.target.files[0]; if (!f) return; const kopie = new File([f], b.sleutel + '.' + (f.name.split('.').pop() || 'png'), { type: f.type }); this.beeldenUploaden([kopie]); e.target.value = ''; },
       terug: () => this.beeldTerug(b.sleutel) }; }),
