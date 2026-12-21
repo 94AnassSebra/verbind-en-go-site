@@ -12,6 +12,9 @@
 <script src="oefenstof/oefenstof-v1.js"></script>
 <script src="oefenstof/lesstof-v1.js"></script>
 <script src="oefenstof/lessen-v1.js"></script>
+<script src="oefenstof/lessen-basis-v1.js"></script>
+<script src="oefenstof/lessen-schoonmaak-v1.js"></script>
+<script src="oefenstof/beelden-v1.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0;background:#FAF7F2}
@@ -365,6 +368,104 @@ input,select,textarea,button{font:inherit}
 
 /* echt portaal (stap 3a) */
 /* lessen */
+/* oefenplan */
+.op-inhoud{padding:12px 14px;border-radius:16px;background:#FFFFFF;border:1px solid #EAE2D6}
+.op-sectoren{border:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.op-sectoren legend{margin-bottom:6px;width:100%}
+.op-sector{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px}
+.op-sector input{width:20px;height:20px;accent-color:#1F7A4D}
+.op-sector small{color:#6B7C7A;margin-left:4px}
+.op-sector input:disabled+span{color:#6B7C7A}
+
+.op-kaart{background:linear-gradient(150deg,#FFFFFF 55%,#EEF7F4)}
+.op-week{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.op-weeklbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7C7A}
+.op-stippen{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.op-stippen li{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;border:2px dashed #C9D8D4;color:#6B7C7A;background:#FFFFFF}
+.op-stippen li.gedaan{border:2px solid #1F7A4D;background:#1F7A4D;color:#FFFFFF}
+.op-stippen li.nu{border:2px solid #F0862B;color:#8A4A12;background:#FFF4EA}
+.op-weektekst{font-size:14px;color:#33504D}
+.op-volgende{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#FFFFFF;border:1px solid #D6EAE5}
+.op-volgende img{width:64px;height:64px;border-radius:16px;background:#F4FAF8;border:1px solid #D6EAE5;padding:5px;box-sizing:border-box;flex:none}
+.op-volgende>div:nth-child(2){flex:1 1 220px;min-width:0}
+.op-lbl{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7C7A}
+.op-titel{margin:2px 0 0;font:700 18px 'Outfit',system-ui,sans-serif}
+.op-sub{margin:2px 0 0;font-size:14px;color:#4F6260}
+.op-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tr-dag{font-size:11px;font-weight:800;color:#1B2A2A;letter-spacing:.04em}
+.tr-modchip.mod-herhalen{color:#6B7C7A}
+
+/* afbeeldingen (ChatGPT) */
+.bb-uitleg{background:linear-gradient(150deg,#FFFFFF 60%,#FFF4EA)}
+.bb-stappen{margin:0 0 14px;padding-left:22px;display:flex;flex-direction:column;gap:8px;line-height:1.55}
+.bb-stappen .p-btn{margin-left:8px;vertical-align:middle}
+.bb-upload{cursor:pointer}
+.bb-voortgang{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:#33504D}
+.bb-voortgang .dl-balk{flex:0 0 200px}
+.bb-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.bb-tegel{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:20px;background:#FFFFFF;border:1px solid #EAE2D6}
+.bb-beeld{position:relative;aspect-ratio:1/1;border-radius:16px;background:#FAF7F2;border:1px solid #F1EBE1;display:grid;place-items:center;overflow:hidden}
+.bb-beeld img{width:100%;height:100%;object-fit:contain}
+.bb-status{position:absolute;top:8px;left:8px;font-size:11px}
+.bb-onderwerp{margin:4px 0 0;font:700 16px 'Outfit',system-ui,sans-serif}
+.bb-best{margin:0;font-size:12px;color:#6B7C7A}
+.bb-best code{background:#F4FAF8;padding:1px 6px;border-radius:6px;color:#1F5D5A}
+.bb-besch{margin:0;font-size:13px;color:#4F6260;line-height:1.45}
+.bb-acties{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:6px}
+.bb-acties label{cursor:pointer}
+.bb-vol summary{cursor:pointer;font-size:12px;color:#6B7C7A}
+.bb-norm{display:flex;flex-wrap:wrap;gap:10px}
+.bb-norm img{width:56px;height:56px;border-radius:12px;background:#FFFFFF;border:1px solid #EAE2D6;padding:4px;box-sizing:border-box}
+
+/* trainingen: niveau eerst */
+.tr-stappen{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tr-stappen li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:#FFFFFF;border:1px solid #EAE2D6;font-size:14px;color:#6B7C7A}
+.tr-stappen li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#EAE2D6;color:#4F6260;font-weight:700;font-size:13px}
+.tr-stappen li.nu{background:#E6F2EE;border-color:#9FD3C8;color:#1F5D5A;font-weight:700}
+.tr-stappen li.nu span{background:#1F5D5A;color:#FFFFFF}
+.tr-stappen li.klaar span{background:#1F7A4D;color:#FFFFFF}
+.tr-niveaus{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.tr-nivkaart{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:22px;border-radius:24px;border:1px solid #EAE2D6;background:#FFFFFF;cursor:pointer;font:inherit;color:#1B2A2A;transition:transform .15s ease,box-shadow .15s ease}
+.tr-nivkaart:hover{transform:translateY(-2px);box-shadow:0 20px 40px -28px rgba(31,93,90,.6);border-color:#9FD3C8}
+.tr-nivletter{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:800 24px 'Outfit',system-ui,sans-serif;color:#FFFFFF;background:#2E9C8A}
+.tr-nivletter.klein{width:44px;height:44px;border-radius:14px;font-size:18px;flex:none}
+.niv-a2 .tr-nivletter{background:#2167A8}
+.niv-b1 .tr-nivletter{background:#6B4FA8}
+.tr-nivtitel{font:700 20px/1.25 'Outfit',system-ui,sans-serif}
+.tr-nivkan{font-size:15px;line-height:1.55;color:#33504D}
+.tr-nivmeta{font-size:13px;color:#6B7C7A}
+.tr-nivknop{margin-top:auto;font-weight:700;color:#1F5D5A}
+.tr-onder{margin-top:16px}
+.tr-nivbalk{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#FFFFFF;border:1px solid #EAE2D6;margin-bottom:16px}
+.tr-nivbalk>div{flex:1;min-width:180px}
+.tr-nivbalk-lbl{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7C7A;font-weight:700}
+.tr-nivbalk-naam{margin:0;font:700 18px 'Outfit',system-ui,sans-serif;color:#1B2A2A}
+.tr-plan{background:linear-gradient(150deg,#FFFFFF 60%,#EEF7F4)}
+.tr-weken{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tr-weken>li{padding:12px 14px;border-radius:16px;background:#FFFFFF;border:1px solid #EAE2D6}
+.tr-week{margin:0 0 6px;font-weight:800;color:#1F5D5A}
+.tr-weken ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tr-weken ul li{font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:2px}
+.tr-modchip{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4F6260}
+.tr-modchip.mod-werktaal{color:#2167A8}.tr-modchip.mod-veilig-werken{color:#B83A30}.tr-modchip.mod-logistiek{color:#8A4A12}.tr-modchip.mod-schoonmaak{color:#2E8B44}.tr-modchip.mod-afronden{color:#6B4FA8}
+.tr-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tr-kaart2{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:#FFFFFF;border:1px solid #EAE2D6}
+.tr-kop2{display:flex;gap:14px;align-items:center}
+.tr-kop2 img{width:64px;height:64px;border-radius:16px;background:#F4FAF8;border:1px solid #D6EAE5;padding:6px;box-sizing:border-box}
+.tr-naam2{margin:0;font:700 20px 'Outfit',system-ui,sans-serif}
+.tr-meta2{margin:2px 0 0;font-size:13px;color:#6B7C7A}
+.tr-leslijst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tr-leslijst li{display:flex;gap:10px;align-items:center;font-size:15px}
+.tr-leslijst span{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:#F4FAF8;color:#1F5D5A;font-weight:700;font-size:12px;border:1px solid #D6EAE5}
+.tr-kaart2 .p-btn{align-self:flex-start;margin-top:auto}
+.tr-binnenkort{margin-top:22px;padding:12px 16px;border-radius:16px;background:#FAF7F2;border:1px solid #F1EBE1}
+.tr-binnenkort summary{cursor:pointer;font-weight:600;color:#4F6260}
+.tr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lp-kop{display:flex;gap:12px;align-items:flex-start}
+.lp-beeld{width:56px;height:56px;flex:none;border-radius:14px;background:#F4FAF8;border:1px solid #D6EAE5;padding:5px;box-sizing:border-box}
+.lp-duur{font:500 13px 'Outfit',system-ui,sans-serif;color:#6B7C7A;margin-left:6px}
+.lp-doeltekst{margin:2px 0 0;font-size:14px;color:#4F6260}
+
 .fr-blok{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
 .fr-play{display:inline-flex;align-items:center;gap:14px;padding:14px 26px 14px 14px;border-radius:999px;border:none;background:#1F5D5A;color:#FFFFFF;font:700 19px 'Outfit',system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 30px -16px rgba(31,93,90,.9)}
 .fr-play:hover{background:#174A47}
@@ -1107,6 +1208,25 @@ input,select,textarea,button{font:inherit}
 </sc-if>
 
 <sc-if value="{{tab.trainingen}}" hint-placeholder-val="{{ false }}">
+<section class="p-card mp-form op-kaart" aria-labelledby="op-kop" style="margin-bottom:16px">
+<div class="mp-kop" style="margin:0"><h2 class="p-h2" id="op-kop" style="margin:0">Oefenplan</h2>
+<div class="mp-rij"><div class="p-field" style="min-width:150px"><label for="op-niv">Niveau</label><select id="op-niv" value="{{op.niveau}}" onChange="{{op.opNiveau}}"><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option></select></div><div class="p-field" style="min-width:190px"><label for="op-dagen">Oefendagen per week</label><select id="op-dagen" value="{{op.dagen}}" onChange="{{op.opDagen}}"><option value="4">4 dagen</option><option value="3">3 dagen</option></select></div></div></div>
+<p class="mp-uitleg" style="margin:0">{{op.ritme}} Elke oefendag duurt ongeveer 30 minuten.</p>
+<div class="op-inhoud"><p class="op-lbl">Voor iedereen</p><p style="margin:2px 0 10px">{{op.basisTekst}}</p>
+<fieldset class="op-sectoren"><legend class="op-lbl">Sector (afhankelijk van de plaatsing)</legend>
+<sc-for list="{{op.sectoren}}" as="x" hint-placeholder-count="4"><label class="op-sector" for="{{x.id}}"><input type="checkbox" id="{{x.id}}" checked="{{x.aanAttr}}" disabled="{{x.uit}}" onChange="{{x.zet}}"><span>{{x.naam}}<small>{{x.extra}}</small></span></label></sc-for>
+<sc-if value="{{op.magSector}}" hint-placeholder-val="{{ true }}"><p class="mp-uitleg" style="margin:6px 0 0;font-size:13px">Vink de sector aan zodra bekend is waar de deelnemer geplaatst wordt. Zonder sector oefent de deelnemer alleen de trainingen voor iedereen.</p></sc-if>
+<sc-if value="{{op.geenMagSector}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" style="margin:6px 0 0;font-size:13px">Alleen een beheerder kiest de sector.</p></sc-if>
+</fieldset></div>
+<sc-if value="{{op.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Voeg hieronder een training met lessen toe (Werktaal, Veilig werken, Logistiek of Schoonmaak) en kies het niveau. Dan verschijnt hier het oefenplan.</div></sc-if>
+<sc-if value="{{op.heeft}}" hint-placeholder-val="{{ true }}">
+<div class="op-week"><span class="op-weeklbl">Deze week</span><ol class="op-stippen" aria-label="{{op.dezeWeek}}"><sc-for list="{{op.stippen}}" as="s" hint-placeholder-count="4"><li class="{{s.cls}}">{{s.label}}</li></sc-for></ol><span class="op-weektekst">{{op.dezeWeek}}</span></div>
+<div class="op-volgende"><img src="{{op.volgendeBeeld}}" alt="" width="64" height="64"><div><p class="op-lbl">Volgende oefendag</p><p class="op-titel">{{op.volgendeTitel}}</p><p class="op-sub">{{op.volgendeSub}}</p></div>
+<div class="op-knoppen"><button type="button" class="p-btn p-btn-primary" onClick="{{op.start}}">{{op.startLabel}}</button><sc-if value="{{op.magExtra}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{op.extraHerhaal}}">Eerst herhalen</button></sc-if></div></div>
+<div class="bb-voortgang" style="margin-top:4px"><div class="dl-balk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{op.pct}}" aria-label="Lessen op dit niveau"><i style="width:{{op.pct}}%"></i></div><span>{{op.voortgang}}</span></div>
+<p class="mp-uitleg" style="margin:0;font-size:13px">L = nieuwe les · H = herhalen en toepassen. Telt mee als je samen oefent in het portaal. Thuis oefenen komt later (stap 3e, de deelnemer logt dan zelf in).</p>
+</sc-if>
+</section>
 <section class="p-card mp-form" aria-labelledby="mt-kop">
 <h2 class="p-h2" id="mt-kop">Trainingen van deze deelnemer</h2>
 <p class="mp-uitleg">Een training afronden is niet hetzelfde als de vaardigheid beheersen. Dat beoordeel je in de praktijk.</p>
@@ -1157,27 +1277,100 @@ input,select,textarea,button{font:inherit}
 
 <sc-if value="{{v.trainingen}}" hint-placeholder-val="{{ false }}">
 <p class="p-label" style="margin:0 0 8px">Trainingen</p>
-<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Trainingen voor taal en werk</h1>
-<p style="margin:0 0 16px;color:#4F6260;line-height:1.6;max-width:70ch">Kies een training. Je ziet wat de deelnemer leert, de woorden en zinnen per niveau, en je kunt meteen oefenen. Verbind&amp;GO bereidt voor; examens zoals VCA Basis neemt een erkende instelling af.</p>
-<div class="p-tabs" role="group" aria-label="Soort training"><sc-for list="{{tr.filters}}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.sel}}" onClick="{{f.kies}}">{{f.label}}</button></sc-for></div>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Leren voor taal en werk</h1>
+<ol class="tr-stappen" aria-label="Zo werkt het">
+<li class="{{tr.stap1Cls}}"><span>1</span>Kies het niveau</li>
+<li class="{{tr.stap2Cls}}"><span>2</span>Kies de training</li>
+<li><span>3</span>Doe de lessen</li>
+</ol>
+
 <sc-if value="{{tr.isVideo}}" hint-placeholder-val="{{ false }}">
-<section class="p-card" aria-labelledby="vb-kop" style="margin-top:12px"><div class="mp-kop" style="margin:0 0 12px"><h2 class="p-h2" id="vb-kop" style="margin:0">Videobibliotheek</h2><div class="mp-rij"><div class="p-field" style="min-width:200px"><label for="vb-mod">Training</label><select id="vb-mod" value="{{vb.mod}}" onChange="{{vb.opMod}}"><option value="">Alle trainingen</option><sc-for list="{{vb.modules}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.naam}}</option></sc-for></select></div><div class="p-field" style="min-width:140px"><label for="vb-niv">Niveau</label><select id="vb-niv" value="{{vb.niv}}" onChange="{{vb.opNiv}}"><option value="">Alle niveaus</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option></select></div></div></div>
+<button type="button" class="p-linkbtn mp-terug" onClick="{{tr.terugVideo}}">← Terug naar de trainingen</button>
+<section class="p-card" aria-labelledby="vb-kop" style="margin-top:8px"><div class="mp-kop" style="margin:0 0 12px"><h2 class="p-h2" id="vb-kop" style="margin:0">Videobibliotheek</h2><div class="mp-rij"><div class="p-field" style="min-width:200px"><label for="vb-mod">Training</label><select id="vb-mod" value="{{vb.mod}}" onChange="{{vb.opMod}}"><option value="">Alle trainingen</option><sc-for list="{{vb.modules}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.naam}}</option></sc-for></select></div><div class="p-field" style="min-width:140px"><label for="vb-niv">Niveau</label><select id="vb-niv" value="{{vb.niv}}" onChange="{{vb.opNiv}}"><option value="">Alle niveaus</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option></select></div></div></div>
 <sc-if value="{{vb.nogOpnemen}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" style="margin:0 0 12px">Nog {{vb.nogOpnemen}} video’s op te nemen. Bij elke video staat een draaiboek en de tekst die je hoort.</p></sc-if>
 <sc-if value="{{vb.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Nog geen video’s. Beheerders zetten de lesstof klaar bij een training → Inhoud beheren.</div></sc-if>
 <ul class="vb-grid"><sc-for list="{{vb.items}}" as="x" hint-placeholder-count="3"><li><button type="button" class="vb-kaart" onClick="{{x.open}}"><span class="vb-play" aria-hidden="true">▶</span><span class="vb-titel">{{x.titel}}</span><span class="vb-meta">{{x.module}} · {{x.niveau}}</span><span class="p-pill {{x.statusCls}}">{{x.status}}</span></button></li></sc-for></ul>
 </section>
 </sc-if>
-<sc-if value="{{tr.isKaarten}}" hint-placeholder-val="{{ true }}"><div class="tr-grid"><sc-for list="{{tr.kaarten}}" as="m" hint-placeholder-count="6"><button type="button" class="tr-kaart {{m.cls}}" onClick="{{m.open}}">
-<span class="tr-groep">{{m.groep}}</span>
-<span class="tr-naam">{{m.naam}}</span>
-<span class="tr-voor">{{m.voor}}</span>
-<span class="tr-meta">{{m.meta}}</span>
-<span class="tr-niv"><sc-for list="{{m.niveaus}}" as="n" hint-placeholder-count="3"><i>{{n}}</i></sc-for><sc-if value="{{m.oefenen}}" hint-placeholder-val="{{ true }}"><b class="tr-oef">Oefenen</b></sc-if><sc-if value="{{m.volgt}}" hint-placeholder-val="{{ false }}"><b class="tr-volgt">Oefenstof volgt</b></sc-if></span>
-</button></sc-for></div></sc-if>
+
+<sc-if value="{{tr.isOverzicht}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{tr.stap1}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="tr-niv-kop">
+<h2 class="p-h2" id="tr-niv-kop" style="margin:8px 0 6px">Stap 1 · Op welk niveau begint de deelnemer?</h2>
+<p class="mp-uitleg" style="margin:0 0 16px;max-width:70ch">Het startniveau volgt uit de intake en de leerbaarheidstest. Twijfel je? Kies het lagere niveau: herhalen is beter dan vastlopen.</p>
+<div class="tr-niveaus"><sc-for list="{{tr.niveaus}}" as="n" hint-placeholder-count="3"><button type="button" class="tr-nivkaart {{n.cls}}" onClick="{{n.kies}}">
+<span class="tr-nivletter" aria-hidden="true">{{n.niv}}</span>
+<span class="tr-nivtitel">{{n.niv}} · {{n.titel}}</span>
+<span class="tr-nivkan">“{{n.kan}}”</span>
+<span class="tr-nivmeta">{{n.meta}}</span>
+<span class="tr-nivknop">Kies {{n.niv}} →</span>
+</button></sc-for></div>
+<div class="tr-onder"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.video}}">▶ Alle video’s bekijken</button><sc-if value="{{tr.magBeelden}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.beelden}}">🖼 Afbeeldingen (ChatGPT)</button></sc-if></div>
+</section>
+</sc-if>
+
+<sc-if value="{{tr.stap2}}" hint-placeholder-val="{{ false }}">
+<div class="tr-nivbalk"><span class="tr-nivletter klein" aria-hidden="true">{{tr.niv}}</span><div><p class="tr-nivbalk-lbl">Gekozen niveau</p><p class="tr-nivbalk-naam">{{tr.niv}} · {{tr.nivNaam}}</p></div><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.wissel}}">Ander niveau</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.video}}">▶ Video’s</button><sc-if value="{{tr.magBeelden}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.beelden}}">🖼 Afbeeldingen</button></sc-if></div>
+
+<section class="p-card tr-plan" aria-labelledby="tr-plan-kop">
+<div class="mp-kop" style="margin:0"><h2 class="p-h2" id="tr-plan-kop" style="margin:0">Leerplan op {{tr.niv}}</h2>
+<div class="mp-rij"><div class="p-field" style="min-width:180px"><label for="tr-dagen">Oefendagen per week</label><select id="tr-dagen" value="{{tr.dagenKeuze}}" onChange="{{tr.opDagen}}"><sc-for list="{{tr.dagenOpties}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div><div class="p-field" style="min-width:200px"><label for="tr-sector">Sector in het plan</label><select id="tr-sector" value="{{tr.sectorKeuze}}" onChange="{{tr.opSector}}"><sc-for list="{{tr.sectorOpties}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div></div></div>
+<p class="mp-uitleg" style="margin:6px 0 4px;max-width:75ch">{{tr.planTekst}}</p>
+<p class="mp-uitleg" style="margin:0 0 4px;max-width:75ch"><b>Ritme:</b> {{tr.ritme}}</p>
+<p class="mp-uitleg" style="margin:0 0 10px;max-width:75ch">{{tr.routeTekst}}</p>
+<div><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.planWissel}}" aria-expanded="{{tr.planOpen}}">{{tr.planLabel}}</button></div>
+<sc-if value="{{tr.planOpen}}" hint-placeholder-val="{{ false }}"><ol class="tr-weken"><sc-for list="{{tr.plan}}" as="w" hint-placeholder-count="4"><li><p class="tr-week">{{w.week}}</p><ul><sc-for list="{{w.lessen}}" as="l" hint-placeholder-count="3"><li><span class="tr-dag">{{l.dag}}</span><span class="tr-modchip {{l.modCls}}">{{l.module}}</span>{{l.titel}}</li></sc-for></ul></li></sc-for></ol></sc-if>
+</section>
+
+<h2 class="p-h2" style="margin:22px 0 10px">Stap 2 · Voor iedereen</h2>
+<div class="tr-grid2"><sc-for list="{{tr.basis}}" as="m" hint-placeholder-count="2"><article class="tr-kaart2"><div class="tr-kop2"><img src="{{m.beeld}}" alt="" width="64" height="64"><div><h3 class="tr-naam2">{{m.naam}}</h3><p class="tr-meta2">{{m.meta}}</p></div></div>
+<ol class="tr-leslijst"><sc-for list="{{m.lessen}}" as="l" hint-placeholder-count="4"><li><span>{{l.nr}}</span>{{l.titel}}</li></sc-for></ol>
+<button type="button" class="p-btn p-btn-primary" onClick="{{m.open}}">Open de lessen</button></article></sc-for></div>
+<h2 class="p-h2" style="margin:22px 0 4px">Sectoren</h2><p class="mp-uitleg" style="margin:0 0 10px">Alleen als de deelnemer in die sector geplaatst wordt. De beheerder vinkt de sector aan bij de deelnemer (tabblad Trainingen → Oefenplan).</p>
+<div class="tr-grid2"><sc-for list="{{tr.sector}}" as="m" hint-placeholder-count="2"><article class="tr-kaart2"><div class="tr-kop2"><img src="{{m.beeld}}" alt="" width="64" height="64"><div><h3 class="tr-naam2">{{m.naam}}</h3><p class="tr-meta2">{{m.meta}}</p></div></div>
+<ol class="tr-leslijst"><sc-for list="{{m.lessen}}" as="l" hint-placeholder-count="4"><li><span>{{l.nr}}</span>{{l.titel}}</li></sc-for></ol>
+<button type="button" class="p-btn p-btn-primary" onClick="{{m.open}}">Open de lessen</button></article></sc-for></div>
+<details class="tr-binnenkort"><summary>Andere trainingen (lessen in voorbereiding)</summary><div class="tr-chips"><sc-for list="{{tr.binnenkort}}" as="b" hint-placeholder-count="4"><button type="button" class="wd-chip" onClick="{{b.open}}">{{b.naam}}</button></sc-for></div></details>
+</sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{v.beelden}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="p-linkbtn mp-terug" onClick="{{tr.terugNaarTr}}">← Trainingen</button>
+<p class="p-label" style="margin:12px 0 8px">Trainingen · beheer</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Afbeeldingen voor de lessen</h1>
+<sc-if value="{{bb.magBeheren}}" hint-placeholder-val="{{ true }}">
+<section class="p-card bb-uitleg" aria-labelledby="bb-hoe">
+<h2 class="p-h2" id="bb-hoe" style="margin:0 0 10px">Zo maak je de beelden met ChatGPT</h2>
+<ol class="bb-stappen">
+<li><b>Open ChatGPT</b> en plak eerst het startbericht. Daarin staat de vaste stijl. <button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{bb.kopieerStart}}">Kopieer startbericht</button></li>
+<li><b>Kopieer per beeld het onderwerp</b> (knop bij elk beeld hieronder) en plak het in hetzelfde gesprek. ChatGPT maakt het beeld.</li>
+<li><b>Download het beeld</b> en geef het de naam die erbij staat, bijvoorbeeld <code>pallet.png</code>.</li>
+<li><b>Upload</b> alle beelden in één keer. Het portaal herkent ze aan de naam, maakt ze kleiner en zet ze meteen in de lessen.</li>
+</ol>
+<div class="mp-acts" style="align-items:center"><label class="p-btn p-btn-primary bb-upload" for="bb-alle">⬆ Beelden uploaden (meerdere tegelijk)</label><input id="bb-alle" class="oe-sr" type="file" accept="image/png,image/jpeg,image/webp" multiple="" onChange="{{bb.opBestanden}}" disabled="{{busyAttr}}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{bb.download}}">Download alle opdrachten (.txt)</button></div>
+<p class="mp-uitleg" style="margin:10px 0 0">Let op: de beelden zijn openbaar te zien via een link. Gebruik geen foto’s van echte personen en geen logo’s. Controleer elk beeld: klopt het met de les, en zou een deelnemer het begrijpen zonder uitleg?</p>
+<div class="bb-voortgang"><div class="dl-balk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{bb.pct}}" aria-label="Eigen beelden"><i style="width:{{bb.pct}}%"></i></div><span>{{bb.gedaan}} van {{bb.totaal}} beelden vervangen</span></div>
+</section>
+
+<div class="p-tabs" role="group" aria-label="Groep" style="margin:16px 0 12px"><sc-for list="{{bb.groepen}}" as="g" hint-placeholder-count="5"><button type="button" aria-pressed="{{g.sel}}" onClick="{{g.kies}}">{{g.label}}</button></sc-for></div>
+<sc-if value="{{bb.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Alles in deze groep heeft al een eigen beeld.</div></sc-if>
+<ul class="bb-grid"><sc-for list="{{bb.items}}" as="b" hint-placeholder-count="6"><li class="bb-tegel">
+<div class="bb-beeld"><img src="{{b.img}}" alt="" width="160" height="160" loading="lazy"><span class="p-pill {{b.statusCls}} bb-status">{{b.status}}</span></div>
+<p class="bb-onderwerp">{{b.onderwerp}}</p>
+<p class="bb-best"><code>{{b.bestand}}</code> · {{b.groep}}</p>
+<p class="bb-besch">{{b.beschrijving}}</p>
+<div class="bb-acties"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.kopieerKort}}">Kopieer onderwerp</button><label class="p-btn p-btn-ghost p-btn-sm" for="{{b.uploadId}}">Upload</label><input id="{{b.uploadId}}" class="oe-sr" type="file" accept="image/png,image/jpeg,image/webp" onChange="{{b.opEen}}" disabled="{{busyAttr}}"><sc-if value="{{b.eigen}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-linkbtn" onClick="{{b.terug}}">Terug naar pictogram</button></sc-if></div>
+<details class="bb-vol"><summary>Volledige opdracht (zonder startbericht)</summary><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.kopieerVol}}" style="margin-top:6px">Kopieer volledige opdracht</button></details>
+</li></sc-for></ul>
+
+<section class="p-card" style="margin-top:20px" aria-labelledby="bb-norm"><h2 class="p-h2" id="bb-norm" style="margin:0 0 6px">Deze blijven een vaste tekening</h2><p class="mp-uitleg" style="margin:0 0 10px">Veiligheidsborden, gevaarsymbolen en het alarmnummer moeten precies kloppen met de norm. Die laten we niet door ChatGPT tekenen.</p><div class="bb-norm"><sc-for list="{{bb.norm}}" as="n" hint-placeholder-count="6"><img src="{{n.img}}" alt="" width="56" height="56"></sc-for></div></section>
+</sc-if>
+<sc-if value="{{bb.geenBeheer}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Alleen beheerders kunnen afbeeldingen beheren.</div></sc-if>
 </sc-if>
 
 <sc-if value="{{v.module}}" hint-placeholder-val="{{ false }}">
-<button type="button" class="p-linkbtn mp-terug" onClick="{{md.terug}}">← Alle trainingen</button>
+<button type="button" class="p-linkbtn mp-terug" onClick="{{md.terug}}">{{md.terugLabel}}</button>
 <div class="md-kop">
 <div><p class="p-label" style="margin:12px 0 8px">{{md.groep}}</p><h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin:0 0 8px">{{md.naam}}</h1><p class="mp-uitleg" style="max-width:70ch">Voor wie: {{md.voor}}</p></div>
 <sc-if value="{{md.heeft}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary" onClick="{{md.naarOefenen}}">{{md.kopKnop}}</button></sc-if>
@@ -1194,8 +1387,8 @@ input,select,textarea,button{font:inherit}
 <ol class="lp-lijst"><sc-for list="{{lp.doelen}}" as="d" hint-placeholder-count="4"><li class="lp-doel {{d.startCls}}">
 <span class="lp-nr" aria-hidden="true">{{d.nr}}</span>
 <div class="lp-inhoud">
-<p class="lp-tag {{d.startCls}}">{{d.labelStart}}</p>
-<h3 class="lp-tekst">{{d.tekst}}</h3>
+<div class="lp-kop"><sc-if value="{{d.lesBeeld}}" hint-placeholder-val="{{ false }}"><img class="lp-beeld" src="{{d.lesBeeld}}" alt="" width="56" height="56"></sc-if><div><p class="lp-tag {{d.startCls}}">{{d.labelStart}}</p>
+<sc-if value="{{d.lesTitel}}" hint-placeholder-val="{{ false }}"><h3 class="lp-tekst">{{d.lesTitel}} <span class="lp-duur">{{d.lesDuur}}</span></h3><p class="lp-doeltekst">{{d.tekst}}</p></sc-if><sc-if value="{{d.geenLesTitel}}" hint-placeholder-val="{{ true }}"><h3 class="lp-tekst">{{d.tekst}}</h3></sc-if></div></div>
 <div class="lp-acties">
 <sc-if value="{{d.heeftUitleg}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{d.toggle}}" aria-expanded="{{d.open}}" aria-controls="{{d.uitlegId}}">📖 {{d.toggleLabel}}</button></sc-if>
 <sc-if value="{{d.heeftVideo}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{d.kijk}}" aria-label="{{d.kijkLabel}}">▶ Video</button></sc-if>
@@ -1814,6 +2007,25 @@ const weekReeks = rondes => { const weken = [...new Set((rondes || []).map(r => 
   let n = 1; for (let i = 1; i < weken.length; i++) { if (Math.round((weken[i - 1] - weken[i]) / 6048e5) === 1) n++; else break; } return n; };
 const dKort = s => { try { return new Date(s).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
 const splitsVideoTekst = t => { const s = String(t || ''); const i = s.indexOf('\n\nDraaiboek'); const hoor = (i >= 0 ? s.slice(0, i) : s).replace(/^Wat je hoort:\n/, ''); return [hoor, i >= 0 ? s.slice(i + 2) : '']; };
+const verklein = (file) => new Promise((ok, nee) => { if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { nee(new Error('geen afbeelding')); return; }
+  const img = new Image(); const url = URL.createObjectURL(file);
+  img.onload = () => { const max = 720; const sc = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+    const g = c.getContext('2d'); g.fillStyle = '#FAF7F2'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    c.toBlob(b => (b && b.size < 1900000) ? ok(b) : nee(new Error('te groot')), 'image/webp', 0.86); };
+  img.onerror = () => { URL.revokeObjectURL(url); nee(new Error('geen afbeelding')); }; img.src = url; });
+const kopieer = (tekst) => { try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(tekst).then(() => true, () => false); } catch (e) {}
+  try { const t = document.createElement('textarea'); t.value = tekst; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); document.body.removeChild(t); return Promise.resolve(ok); } catch (e) { return Promise.resolve(false); } };
+const downloadTekst = (naam, tekst) => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([tekst], { type: 'text/plain;charset=utf-8' })); a.download = naam; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); } catch (e) {} };
+/* Oefenritme: 3 of 4 oefendagen per week. Elke dag ± 30 minuten. */
+/* A1 heeft meer herhaling nodig: na elke nieuwe les een herhaaldag, en twee afrondweken. A2 en B1 gaan sneller. */
+const RITMES = { A1: { 4: ['les', 'herhaal', 'les', 'herhaal'], 3: ['les', 'herhaal', 'les'] }, A2: { 4: ['les', 'les', 'les', 'herhaal'], 3: ['les', 'les', 'herhaal'] }, B1: { 4: ['les', 'les', 'les', 'herhaal'], 3: ['les', 'les', 'herhaal'] } };
+const ritmeVan = (niv, d) => (RITMES[niv] || RITMES.A2)[d === 3 ? 3 : 4];
+const lesPerWeek = (d, niv) => niv === 'A1' ? d / 2 : ritmeVan(niv, d).filter(x => x === 'les').length;
+/* Dagen achter elkaar: op A1 wisselen les en herhalen elkaar steeds af, ook over de weekgrens heen. */
+const dagSoorten = (niv, d, aantalDagen) => { const uit = []; for (let i = 0; i < aantalDagen; i++) uit.push(niv === 'A1' ? (i % 2 ? 'herhaal' : 'les') : ritmeVan(niv, d)[i % d]); return uit; };
+const afrondWeken = niv => niv === 'A1' ? 2 : 1;
+const ritmeTekst = (niv, d) => { if (niv === 'A1') return d + ' dagen per week, om en om: een dag een nieuwe les, de volgende oefendag herhalen en toepassen op het werk. Zo krijgt elke les op A1 een herhaaldag. Het niveau eindigt met twee afrondweken.'; const r = ritmeVan(niv, d); const l = r.filter(x => x === 'les').length; return d + ' dagen: ' + l + ' dagen een nieuwe les, ' + (d - l) + (d - l === 1 ? ' dag' : ' dagen') + ' herhalen en toepassen op het werk.'; };
+const RITME = { 4: RITMES.A2[4], 3: RITMES.A2[3] };
 const MOD_STATUS = { nog_starten: 'Nog starten', bezig: 'Bezig', afgerond: 'Afgerond', gestopt: 'Gestopt' };
 const ICON = {
   dash: 'M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-4H4v4Zm10-16v4h6V4h-6Z',
@@ -1833,6 +2045,7 @@ function client() {
 }
 function foutTekst(err) {
   const m = (err && (err.message || '')) || '';
+  if (/sector_alleen_beheerder/.test(m)) return 'Alleen een beheerder kiest de sector van een deelnemer.';
   if (/geen_toegang|permission|42501|JWT|jwt/i.test(m + (err && err.code || ''))) return 'Je hebt hiervoor geen toegang. Log opnieuw in.';
   if (/naam_ongeldig/.test(m)) return 'Vul een naam in (maximaal 120 tekens).';
   if (/laatste_begeleider/.test(m)) return 'Dit is de laatste begeleider. Koppel eerst een andere begeleider.';
@@ -1852,7 +2065,7 @@ const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten:
 function vanDeelnemer(d) { return { naam: d.naam || '', status: d.status || 'intake', fase: d.fase || '', focus: d.focus || '', werk: d.functie_werkplek || '', start: d.startdatum || '' }; }
 
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null, trFilter: 'alle', modSel: null, modTab: 'leren', wNiv: 'A1', oefNiv: 'A1', oefWie: '', oefAantal: 10, oef: null, ibRijen: [], ibNiv: 'alle', ibSoort: 'alle', ibForm: null, ibNieuwSoort: 'vraag', ibToon: 60, wisId: '', ldRijen: [], lmRijen: [], lpNiv: 'A1', lpOpen: null, vid: null, vbMod: '', vbNiv: '', ibDeel: 'vragen', ldForm: null, lmForm: null, compliment: '', bewijs: false, dmOpen: null }; this._stil = 0; }
+constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null, trFilter: '', trNiv: '', trSector: '', trPlan: false, modSel: null, modTab: 'leren', wNiv: 'A1', oefNiv: 'A1', oefWie: '', oefAantal: 10, oef: null, ibRijen: [], ibNiv: 'alle', ibSoort: 'alle', ibForm: null, ibNieuwSoort: 'vraag', ibToon: 60, wisId: '', ldRijen: [], lmRijen: [], lpNiv: 'A1', lpOpen: null, vid: null, vbMod: '', vbNiv: '', ibDeel: 'vragen', ldForm: null, lmForm: null, compliment: '', bewijs: false, dmOpen: null, bbRijen: [], bbGroep: 'Alle' }; this._stil = 0; }
 componentDidMount() { try { window.speechSynthesis && window.speechSynthesis.getVoices(); window.speechSynthesis && window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener('voiceschanged', () => this.forceUpdate()); } catch (e) {} this.start(); }
 uit(melding) {
   clearTimeout(this._stil);
@@ -1923,7 +2136,7 @@ async laadDeelnemer(id) {
   const sb = client(); const me = this.state.me;
   const isBeh = me.rol === 'beheerder';
   const [d, orgs, tw, dm, dl, ev, af, ik, lts, orr] = await Promise.all([
-    sb.from('deelnemers').select('id, naam, status, fase, focus, functie_werkplek, startdatum, werkgever_org_id, gemeente_org_id').eq('id', id).maybeSingle(),
+    sb.from('deelnemers').select('id, naam, status, fase, focus, functie_werkplek, startdatum, werkgever_org_id, gemeente_org_id, oefendagen, leerniveau').eq('id', id).maybeSingle(),
     sb.from('organisaties').select('id, naam, soort, plaats').in('soort', ['werkgever', 'gemeente']).order('naam'),
     sb.from('toewijzingen').select('profiel_id, rol, hoofd, created_at').eq('deelnemer_id', id).eq('rol', 'begeleider').order('created_at'),
     sb.from('deelnemer_modules').select('module_id, status, oefenniveau').eq('deelnemer_id', id).order('created_at'),
@@ -2053,6 +2266,50 @@ async ibOpslaan() {
   }, 'Opgeslagen. De oefeningen gebruiken dit meteen.');
   if (ok) this.setState({ ibForm: null });
 }
+async laadBeelden() {
+  const { data, error } = await client().from('lesbeelden').select('sleutel, pad, bijgewerkt_op');
+  if (error) return;
+  const map = {}; (data || []).forEach(r => { map[r.sleutel] = beeldUrl(r.pad); });
+  if (window.LESSEN) window.LESSEN.zetBeelden(map);
+  this.setState({ bbRijen: data || [] });
+}
+async beeldenUploaden(files) {
+  const BL = window.BEELDEN; if (!BL || !files || !files.length) return;
+  const sleutels = BL.lijst.map(b => b.sleutel);
+  const lijst = Array.from(files).map(f => ({ f, k: f.name.toLowerCase().replace(/\.(png|jpe?g|webp)$/, '').replace(/[^a-z0-9]/g, '') }));
+  const onbekend = lijst.filter(x => !sleutels.includes(x.k)).map(x => x.f.name);
+  const goed = lijst.filter(x => sleutels.includes(x.k));
+  if (!goed.length) { this.setState({ melding: { soort: 'fout', tekst: 'Geen bestand herkend. Geef elk bestand de naam van het beeld, bijvoorbeeld pallet.png.' } }); return; }
+  this.setState({ busy: true, melding: { soort: 'info', tekst: 'Bezig met uploaden: 0 van ' + goed.length + '…' } });
+  let klaar = 0; const mis = [];
+  for (const x of goed) {
+    try {
+      const blob = await verklein(x.f);
+      const pad = 'lessen/' + x.k + '-' + Date.now().toString(36) + '.webp';
+      const up = await client().storage.from('oefenbeelden').upload(pad, blob, { contentType: 'image/webp', cacheControl: '31536000', upsert: false });
+      if (up.error) throw up.error;
+      const oud = (this.state.bbRijen || []).find(r => r.sleutel === x.k);
+      const r = await client().from('lesbeelden').upsert({ sleutel: x.k, pad }, { onConflict: 'sleutel' });
+      if (r.error) throw r.error;
+      if (oud && oud.pad) await client().storage.from('oefenbeelden').remove([oud.pad]);
+      klaar++; this.setState({ melding: { soort: 'info', tekst: 'Bezig met uploaden: ' + klaar + ' van ' + goed.length + '…' } });
+    } catch (e) { mis.push(x.f.name); }
+  }
+  await this.laadBeelden();
+  const delen = [klaar + (klaar === 1 ? ' beeld' : ' beelden') + ' geplaatst.'];
+  if (mis.length) delen.push('Niet gelukt: ' + mis.join(', ') + '.');
+  if (onbekend.length) delen.push('Niet herkend (naam klopt niet): ' + onbekend.join(', ') + '.');
+  this.setState({ busy: false, melding: { soort: mis.length || onbekend.length ? 'fout' : 'ok', tekst: delen.join(' ') } });
+}
+async beeldTerug(sleutel) {
+  const oud = (this.state.bbRijen || []).find(r => r.sleutel === sleutel); if (!oud) return;
+  if (!window.confirm('Het eigen beeld weghalen? De les gebruikt dan weer het pictogram.')) return;
+  this.setState({ busy: true });
+  const r = await client().from('lesbeelden').delete().eq('sleutel', sleutel);
+  if (!r.error) await client().storage.from('oefenbeelden').remove([oud.pad]);
+  await this.laadBeelden();
+  this.setState({ busy: false, melding: r.error ? { soort: 'fout', tekst: foutTekst(r.error) } : { soort: 'ok', tekst: 'Terug naar het pictogram.' } });
+}
 async laadLesstof() {
   const sb = client();
   const [ld, lm] = await Promise.all([
@@ -2061,6 +2318,7 @@ async laadLesstof() {
   ]);
   if (ld.error || lm.error) { this.setState({ melding: { soort: 'fout', tekst: foutTekst(ld.error || lm.error) } }); return; }
   this.setState({ ldRijen: ld.data || [], lmRijen: lm.data || [] });
+  await this.laadBeelden();
 }
 async lesstofOvernemen(modId) {
   const LS = window.LESSTOF; const R = LS && LS.rijen(modId); if (!R || !R.length) return;
@@ -2126,8 +2384,8 @@ async lmOpslaan() {
   }, F.bestand ? 'Opgeslagen. De video staat erop.' : 'Opgeslagen.');
   if (ok) this.setState({ lmForm: null });
 }
-openModule(id) {
-  this.setState({ view: 'module', modSel: id, modTab: 'leerpad', wNiv: 'A1', lpNiv: 'A1', lpOpen: null, ibDeel: 'vragen', ldForm: null, lmForm: null, ibForm: null, melding: null });
+openModule(id, niv) {
+  this.setState({ view: 'module', modSel: id, modTab: 'leerpad', wNiv: niv || 'A1', lpNiv: niv || 'A1', oefNiv: niv || this.state.oefNiv || 'A1', lpOpen: null, ibDeel: 'vragen', ldForm: null, lmForm: null, ibForm: null, melding: null });
   setTimeout(() => { const h = document.getElementById('mp-titel'); if (h) h.focus(); }, 60);
 }
 /* Gespreide herhaling: hoe vaak achter elkaar goed per vraagsleutel (0–4), uit eerdere rondes van deze deelnemer. */
@@ -2139,7 +2397,7 @@ async herhaalVakken(deelnemerId, module, niveau) {
 }
 startLes(code, ldId, deelnemerId) {
   const LSN = window.LESSEN; if (!LSN || !LSN.heeft(code)) return;
-  const ld = (this.state.ldRijen || []).find(x => x.id === ldId) || {};
+  const ld = (this.state.ldRijen || []).find(x => x.id === ldId) || (() => { const r = window.LESSTOF && window.LESSTOF.rijen(LSN.module(code)); const d = r && r.find(x => x.doel.code === code); return { module_id: LSN.module(code), niveau: LSN.niveau(code), tekst: d ? d.doel.tekst : '' }; })();
   const m = this.state.cat.find(x => x.id === ld.module_id) || { naam: '' };
   const d = deelnemerId ? (this.state.deelnemers.find(x => x.id === deelnemerId) || (this.state.dt && this.state.dt.d && this.state.dt.d.id === deelnemerId ? this.state.dt.d : null)) : null;
   const vm = (this.state.lmRijen || []).find(x => x.leerdoel_id === ldId && x.soort === 'video' && x.video && x.actief);
@@ -2206,7 +2464,7 @@ async volgendeVraag() {
   setTimeout(() => { const h = document.getElementById('oe-titel'); if (h) h.focus({ preventScroll: true }); }, 80);
 }
 naar(view) {
-  if (view === 'trainingen') this.laadCatalogus();
+  if (view === 'trainingen' || view === 'beelden') this.laadCatalogus();
   if (view === 'agenda') this.laadAgenda();
   if (view === 'lijst' || view === 'dash') this.laad();
   this.setState({ view, wisId: '', melding: null, busy: false, f: view === 'nieuw' ? Object.assign({}, LEEG) : this.state.f });
@@ -2216,7 +2474,7 @@ renderVals() {
 const st = this.state, me = st.me || { naam: '', voornaam: '', init: '', rol: '' };
 const s = { laden: st.scr === 'laden', uit: st.scr === 'uit', app: st.scr === 'app' };
 const begeleidend = BEGELEIDEND.includes(me.rol);
-const v = { dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort', deelnemer: st.view === 'deelnemer', trainingen: st.view === 'trainingen', agenda: st.view === 'agenda', module: st.view === 'module' };
+const v = { dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort', deelnemer: st.view === 'deelnemer', trainingen: st.view === 'trainingen', beelden: st.view === 'beelden', agenda: st.view === 'agenda', module: st.view === 'module' };
 const naamVan = {}; st.deelnemers.forEach(d => { naamVan[d.id] = d.naam; });
 const rij = d => {
   const [sn, cls] = STATUS[d.status] || [d.status, 'p-mute'];
@@ -2246,6 +2504,44 @@ const begItems = dt.tw.map(t => ({ naam: (dt.namen[t.profiel_id] || 'Begeleider'
 const kandidaten = dt.kandidaten.filter(k => !gekoppeld.includes(k.id)).map(k => ({ id: k.id, naam: k.naam }));
 const modNaam = {}; st.cat.forEach(m => { modNaam[m.id] = m; });
 const gekozen = dt.dm.map(x => x.module_id);
+/* ---- Oefenplan van de deelnemer ---- */
+const opDagen = (dd && dd.oefendagen) === 3 ? 3 : 4;
+const opL = window.LESSEN || null;
+const opGedaan = new Set((dt.oefenrondes || []).map(LES_VAN).filter(Boolean));
+const opWeekStart = maandag(new Date()); opWeekStart.setHours(0, 0, 0, 0);
+const opDezeWeek = [...new Set((dt.oefenrondes || []).filter(o => o.gedaan_op && new Date(o.gedaan_op) >= opWeekStart).map(o => new Date(o.gedaan_op).toDateString()))].length;
+const opLeerNiv = (dd && dd.leerniveau) || ((dt.dm.find(x => x.oefenniveau) || {}).oefenniveau) || 'A1';
+const opGestopt = new Set(dt.dm.filter(x => x.status === 'afgerond' || x.status === 'gestopt').map(x => x.module_id));
+const opBasis = st.cat.filter(m => m.groep !== 'sector' && opL && opL.heeftModule(m.id) && !opGestopt.has(m.id));
+const opSectoren = st.cat.filter(m => m.groep === 'sector' && dt.dm.some(x => x.module_id === m.id) && opL && opL.heeftModule(m.id) && !opGestopt.has(m.id));
+const opRij = opBasis.concat(opSectoren).map(m => ({ m: m.id, niv: opLeerNiv, sector: m.groep === 'sector', codes: opL.codes(m.id, opLeerNiv) }));
+const opRoute = []; (() => { const max = Math.max(0, ...opRij.map(r => r.codes.length)); for (let i = 0; i < max; i++) opRij.forEach(r => { if (r.codes[i]) opRoute.push(r.codes[i]); }); })();
+const opOpen = opRoute.filter(c => !opGedaan.has(c));
+const opVolgende = opOpen[0] || null;
+const opNiv = opVolgende ? opL.niveau(opVolgende) : (opRij[0] ? opRij[0].niv : 'A2');
+const opRitme = ritmeVan(opNiv, opDagen);
+const opLaatsteWasLes = (() => { const r = (dt.oefenrondes || []).slice().sort((a, b) => String(b.gedaan_op).localeCompare(String(a.gedaan_op)))[0]; return !!(r && LES_VAN(r)); })();
+const opDagSoort = opNiv === 'A1' ? (opLaatsteWasLes ? 'herhaal' : 'les') : opRitme[Math.min(opDezeWeek, opDagen - 1)];
+const opHerhaalMod = (() => { const laatste = (dt.oefenrondes || []).slice().sort((a, b) => String(b.gedaan_op).localeCompare(String(a.gedaan_op))).find(o => LES_VAN(o)); return laatste ? { m: laatste.module_id, niv: laatste.niveau } : (opRij[0] ? { m: opRij[0].m, niv: opRij[0].niv } : null); })();
+const opWekenNog = opOpen.length ? Math.ceil(opOpen.length / lesPerWeek(opDagen, opNiv)) + afrondWeken(opNiv) : 0;
+const op = { niveau: opLeerNiv, opNiveau: e => this.doe(() => client().from('deelnemers').update({ leerniveau: e.target.value }).eq('id', st.sel), 'Niveau van het oefenplan aangepast.'),
+  basisTekst: opBasis.map(m => m.naam).join(', ') || 'Nog geen trainingen met lessen', magSector: isBeheerder, geenMagSector: !isBeheerder,
+  sectoren: st.cat.filter(m => m.groep === 'sector').map(m => { const aan = dt.dm.some(x => x.module_id === m.id); const les = !!(opL && opL.heeftModule(m.id));
+    return { id: 'sec-' + m.id, naam: m.naam, aanAttr: aan ? 'checked' : undefined, uit: isBeheerder ? undefined : 'disabled', extra: les ? '' : ' (lessen in voorbereiding)',
+      zet: e => { const nu = e.target.checked; this.doe(() => nu ? client().from('deelnemer_modules').insert({ deelnemer_id: st.sel, module_id: m.id, oefenniveau: opLeerNiv }) : client().from('deelnemer_modules').delete().eq('deelnemer_id', st.sel).eq('module_id', m.id), nu ? m.naam + ' toegevoegd aan het plan.' : m.naam + ' uit het plan gehaald.'); } }; }),
+  geenSector: !opSectoren.length,
+  heeft: opRij.length > 0, geen: !opRij.length, dagen: String(opDagen), opDagen: e => this.doe(() => client().from('deelnemers').update({ oefendagen: Number(e.target.value) }).eq('id', st.sel), 'Oefendagen aangepast.'),
+  ritme: ritmeTekst(opNiv, opDagen), dezeWeek: opDezeWeek + ' van ' + opDagen + ' oefendagen gedaan deze week', klaarWeek: opDezeWeek >= opDagen,
+  stippen: Array.from({ length: opDagen }, (_, i) => ({ cls: i < opDezeWeek ? 'gedaan' : (i === opDezeWeek ? 'nu' : ''), label: i < opDezeWeek ? '✓' : opNiv === 'A1' ? (((i - opDezeWeek) + (opDagSoort === 'les' ? 0 : 1)) % 2 === 0 ? 'L' : 'H') : (opRitme[i] === 'herhaal' ? 'H' : 'L') })),
+  voortgang: opRoute.length ? (opRoute.length - opOpen.length) + ' van ' + opRoute.length + ' lessen gedaan' + (opWekenNog ? ' · nog ± ' + opWekenNog + (opWekenNog === 1 ? ' week' : ' weken') + ' op ' + opNiv + ' (met afronden)' : '') : '',
+  pct: opRoute.length ? Math.round((opRoute.length - opOpen.length) / opRoute.length * 100) : 0,
+  volgendeTitel: opDezeWeek >= opDagen ? 'Deze week is klaar' : (opDagSoort === 'herhaal' || !opVolgende) ? 'Herhalen en toepassen' : 'Nieuwe les: ' + opL.titel(opVolgende),
+  volgendeSub: opDezeWeek >= opDagen ? 'Alle oefendagen van deze week zijn gedaan. Extra herhalen mag altijd.' : (opDagSoort === 'herhaal' || !opVolgende) ? (opVolgende ? 'Herhaal 10 vragen uit de lessen. Oefen daarna één toepasopdracht op het werk.' : 'Alle lessen op dit niveau zijn gedaan. Herhaal, toets op het werk en bespreek of het volgende niveau kan.') : (({ werktaal: 'Werktaal', 'veilig-werken': 'Veilig werken', logistiek: 'Logistiek', schoonmaak: 'Schoonmaak' })[opL.module(opVolgende)] || opL.module(opVolgende)) + ' · ' + opL.niveau(opVolgende) + ' · ± ' + opL.duur(opVolgende) + ' minuten',
+  volgendeBeeld: opVolgende && opDagSoort !== 'herhaal' && opDezeWeek < opDagen ? opL.beeld(opVolgende) : (opL ? opL.picto('checklist') : ''),
+  isLes: !!(opVolgende && opDagSoort !== 'herhaal' && opDezeWeek < opDagen),
+  start: () => { if (opVolgende && opDagSoort !== 'herhaal' && opDezeWeek < opDagen) { const ld = (st.ldRijen || []).find(x => x.code === opVolgende); this.startLes(opVolgende, ld ? ld.id : null, st.sel); } else if (opHerhaalMod) this.startRonde(opHerhaalMod.m, opHerhaalMod.niv, st.sel, 10); },
+  startLabel: (opVolgende && opDagSoort !== 'herhaal' && opDezeWeek < opDagen) ? '▶ Start de les samen' : '↻ Herhalen samen',
+  extraHerhaal: () => { if (opHerhaalMod) this.startRonde(opHerhaalMod.m, opHerhaalMod.niv, st.sel, 10); }, magExtra: !!opHerhaalMod && !!(opVolgende && opDagSoort !== 'herhaal' && opDezeWeek < opDagen) };
 const dmItems = dt.dm.map(x => { const m = modNaam[x.module_id] || { naam: x.module_id, groep: '', lessen: [] };
   const zet = veldnaam => e => { const val = e.target.value || null; this.doe(() => client().from('deelnemer_modules').update({ [veldnaam]: val }).eq('deelnemer_id', st.sel).eq('module_id', x.module_id), 'Opgeslagen.'); };
   const nivNu = x.oefenniveau || 'A1'; const kan = !!(window.OEFENSTOF && window.OEFENSTOF.heeft(x.module_id));
@@ -2268,7 +2564,7 @@ const dmItems = dt.dm.map(x => { const m = modNaam[x.module_id] || { naam: x.mod
     voortgang: vg.map(v => ({ tekst: v.tekst + (v.klaar ? ' · klaar om te laten zien' : ''), cls: v.klaar ? 'p-ok' : 'p-info' })), geenVoortgang: kan && !vg.length, niveau: x.oefenniveau || '',
     idS: 'ms-' + x.module_id, idN: 'mn-' + x.module_id, zetStatus: zet('status'), zetNiveau: zet('oefenniveau'), wegLabel: 'Verwijder ' + m.naam,
     weg: () => { if (!window.confirm('Training "' + m.naam + '" weghalen bij deze deelnemer?')) return; this.doe(() => client().from('deelnemer_modules').delete().eq('deelnemer_id', st.sel).eq('module_id', x.module_id), 'Training verwijderd.'); } }; });
-const modKandidaten = st.cat.filter(m => !gekozen.includes(m.id)).map(m => ({ id: m.id, label: (m.groep === 'sector' ? 'Sector: ' : 'Basis: ') + m.naam }));
+const modKandidaten = st.cat.filter(m => !gekozen.includes(m.id) && (isBeheerder || m.groep !== 'sector')).map(m => ({ id: m.id, label: (m.groep === 'sector' ? 'Sector: ' : 'Basis: ') + m.naam }));
 const catGroepen = [['basis', 'Basis voor iedereen'], ['sector', 'Sector en vaktaal']].map(([g, naam]) => ({ naam, modules: st.cat.filter(m => m.groep === g).map(m => ({ naam: m.naam, voor: m.voor_wie || '', cert: m.certificaat || '', lesTekst: lesTekst(m.lessen.length), minuten: m.lessen.reduce((a, l) => a + (l.duur_minuten || 0), 0), lessen: m.lessen.map(l => ({ titel: l.titel, soort: l.soort || '', duur: l.duur_minuten || '' })) })) }));
 const zetIn = (sleutel) => k => e => { const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value; this.setState({ [sleutel]: Object.assign({}, this.state[sleutel], { [k]: val }) }); };
 const velden = (sleutel, lijst) => { const o = {}; lijst.forEach(k => { o[k] = zetIn(sleutel)(k); }); return o; };
@@ -2433,11 +2729,45 @@ const lt = Object.assign({}, ltV, { items: ltItems, geen: !ltItems.length,
 const OS = window.OEFENSTOF || null;
 const heeftOef = id => !!(OS && OS.heeft(id));
 const NIV_INFO = { A1: ['Woorden', 'Ik begrijp en gebruik losse woorden en heel korte zinnen op het werk.'], A2: ['Korte zinnen', 'Ik begrijp korte opdrachten en kan eenvoudige vragen stellen en melden.'], B1: ['Vertellen en melden', 'Ik kan vertellen wat ik heb gedaan, een probleem uitleggen en een kort bericht schrijven.'] };
-const trFilter = st.trFilter || 'alle';
-const tr = { isVideo: trFilter === 'video', isKaarten: trFilter !== 'video', filters: [['alle', 'Alle'], ['basis', 'Basis voor iedereen'], ['sector', 'Sector en vaktaal'], ['video', 'Video’s']].map(([id, label]) => ({ label, sel: trFilter === id ? 'true' : 'false', kies: () => this.setState({ trFilter: id }) })),
-  kaarten: st.cat.filter(m => trFilter === 'alle' || m.groep === trFilter).map(m => { const t = heeftOef(m.id) ? OS.tel(m.id) : null; const min = m.lessen.reduce((a, l) => a + (l.duur_minuten || 0), 0);
-    return { naam: m.naam, groep: m.groep === 'sector' ? 'Sector en vaktaal' : 'Basis voor iedereen', voor: m.voor_wie || '', meta: lesTekst(m.lessen.length) + ' · ' + min + ' minuten' + (t ? ' · ' + (t.woorden.A1 + t.woorden.A2 + t.woorden.B1) + ' woorden' : ''),
-      niveaus: t ? ['A1', 'A2', 'B1'] : [], oefenen: !!t, volgt: !t, cls: t ? 'heeft' : '', open: () => this.openModule(m.id) }; }) };
+/* ---- Trainingen: niveau eerst ---- */
+const LSN = window.LESSEN || null;
+const NIV_KAART = {
+  A1: ['Starten met werktaal', 'Ik begrijp losse woorden en korte opdrachten. Ik kan groeten, iets vragen en om hulp vragen.'],
+  A2: ['Korte gesprekken op het werk', 'Ik begrijp korte instructies. Ik kan iets melden, me ziek melden en vertellen wat ik heb gedaan.'],
+  B1: ['Vertellen, melden en meedenken', 'Ik kan iets uitleggen, meedoen in overleg, een bericht schrijven en reageren op klanten en feedback.']
+};
+let trNiv = st.trNiv; if (!trNiv) { try { trNiv = localStorage.getItem('vg-trniv') || ''; } catch (e) { trNiv = ''; } }
+const zetNiv = n => { try { if (n) localStorage.setItem('vg-trniv', n); else localStorage.removeItem('vg-trniv'); } catch (e) {} this.setState({ trNiv: n || '', trPlan: false }); };
+const lesModules = st.cat.filter(m => LSN && LSN.heeftModule(m.id));
+const sectorMods = lesModules.filter(m => m.groep === 'sector');
+const trSector = st.trSector && sectorMods.some(m => m.id === st.trSector) ? st.trSector : '';
+const lesCodes = (m, n) => LSN ? LSN.codes(m, n) : [];
+const minuten = codes => codes.reduce((a, c) => a + LSN.duur(c), 0);
+const routeCodes = (n) => { const basis = lesModules.filter(m => m.groep !== 'sector').map(m => lesCodes(m.id, n)); const sec = trSector ? lesCodes(trSector, n) : [];
+  const rijen = basis.concat([sec]); const uit = []; const max = Math.max(0, ...rijen.map(r => r.length)); for (let i = 0; i < max; i++) rijen.forEach(r => { if (r[i]) uit.push(r[i]); }); return uit; };
+let trDagen = st.trDagen; if (!trDagen) { try { trDagen = Number(localStorage.getItem('vg-trdagen')) || 4; } catch (e) { trDagen = 4; } } trDagen = trDagen === 3 ? 3 : 4;
+const weken = n => Math.ceil(routeCodes(n).length / lesPerWeek(trDagen, n)) + afrondWeken(n);
+const KORT = { werktaal: 'Werktaal', 'veilig-werken': 'Veilig werken', logistiek: 'Logistiek', schoonmaak: 'Schoonmaak' };
+const MOD_BEELD = { werktaal: 'overleg', 'veilig-werken': 'waarschuwing', logistiek: 'stelling', schoonmaak: 'kar' };
+const trModNaam = id => KORT[id] || (st.cat.find(m => m.id === id) || {}).naam || id;
+const trKaart = m => { const cs = lesCodes(m.id, trNiv); const min = minuten(cs);
+  return { naam: m.naam, voor: m.voor_wie || '', meta: cs.length + (cs.length === 1 ? ' les' : ' lessen') + ' · ± ' + Math.round(min / 5) * 5 + ' minuten', beeld: MOD_BEELD[m.id] ? LSN.picto(MOD_BEELD[m.id]) : (cs.length ? LSN.beeld(cs[0]) : ''),
+    lessen: cs.map((c, i) => ({ nr: i + 1, titel: LSN.titel(c) })), open: () => this.openModule(m.id, trNiv) }; };
+const tr = { stap1Cls: !trNiv ? 'nu' : 'klaar', stap2Cls: trNiv ? 'nu' : '', stap1: !trNiv, stap2: !!trNiv, niv: trNiv, nivNaam: trNiv && NIV_KAART[trNiv] ? NIV_KAART[trNiv][0] : '', wissel: () => zetNiv(''),
+  niveaus: ['A1', 'A2', 'B1'].map(n => { const aantal = lesModules.reduce((a, m) => a + lesCodes(m.id, n).length, 0); return { niv: n, titel: NIV_KAART[n][0], kan: NIV_KAART[n][1], meta: aantal + ' lessen · route ± ' + weken(n) + ' weken', kies: () => zetNiv(n), cls: 'niv-' + n.toLowerCase() }; }),
+  basis: trNiv ? lesModules.filter(m => m.groep !== 'sector').map(trKaart) : [],
+  sector: trNiv ? sectorMods.map(trKaart) : [],
+  binnenkort: st.cat.filter(m => !(LSN && LSN.heeftModule(m.id))).map(m => ({ naam: m.naam, open: () => this.openModule(m.id, trNiv) })),
+  sectorOpties: [{ v: '', t: 'Geen sector (alleen voor iedereen)' }].concat(sectorMods.map(m => ({ v: m.id, t: m.naam }))), sectorKeuze: trSector, opSector: e => this.setState({ trSector: e.target.value }),
+  dagenOpties: [['4', '4 dagen per week'], ['3', '3 dagen per week']].map(([v, t]) => ({ v, t })), dagenKeuze: String(trDagen), opDagen: e => { const d = Number(e.target.value); try { localStorage.setItem('vg-trdagen', String(d)); } catch (x) {} this.setState({ trDagen: d }); }, ritme: ritmeTekst(trNiv || 'A2', trDagen),
+  planTekst: trNiv ? 'Op ' + trNiv + ' doet een deelnemer ' + routeCodes(trNiv).length + ' lessen: ' + lesModules.filter(m => m.groep !== 'sector').map(m => KORT[m.id] || m.naam).join(' en ') + ' voor iedereen' + (trSector ? ', plus ' + (KORT[trSector] || trSector) : '') + '. Bij ' + trDagen + ' oefendagen per week (± 30 minuten per dag) is dat ± ' + weken(trNiv) + ' weken, inclusief ' + (afrondWeken(trNiv) === 2 ? 'twee afrondweken' : 'een afrondweek') + '.' : '',
+  routeTekst: (() => { const w = weken('A1') + weken('A2') + weken('B1'); return 'Hele route A1 → A2 → B1: ± ' + w + ' weken (± ' + Math.round(w / 4.3) + ' maanden), plus nazorg. Begint iemand op A2, dan is het korter.'; })(),
+  planOpen: !!st.trPlan, planWissel: () => this.setState({ trPlan: !st.trPlan }), planLabel: st.trPlan ? 'Weekplan verbergen' : 'Bekijk het weekplan',
+  plan: trNiv ? (() => { const cs = routeCodes(trNiv); const R = ritmeVan(trNiv, trDagen); const w = []; let k = 0; let dagNr = 0;
+    while (k < cs.length) { const dagen = dagSoorten(trNiv, trDagen, dagNr + trDagen).slice(dagNr).map((soort, d) => { if (soort === 'les' && k < cs.length) { const c = cs[k++]; return { dag: 'Dag ' + (d + 1), titel: LSN.titel(c), module: trModNaam(LSN.module(c)), modCls: 'mod-' + LSN.module(c) }; } return { dag: 'Dag ' + (d + 1), titel: 'Herhalen (10 vragen) en een toepasopdracht op het werk', module: 'Herhalen', modCls: 'mod-herhalen' }; }); dagNr += trDagen; w.push({ week: 'Week ' + (w.length + 1), lessen: dagen }); }
+    for (let a = 0; a < afrondWeken(trNiv); a++) { const laatste = a === afrondWeken(trNiv) - 1; w.push({ week: 'Week ' + (w.length + 1), lessen: R.map((x, d) => ({ dag: 'Dag ' + (d + 1), titel: laatste && d === R.length - 1 ? 'Evaluatie met de begeleider: beheerst op het werk? Badge?' : (d % 2 ? 'Toepassen op het werk: één opdracht uit een les' : 'Herhalen wat nog fout gaat'), module: 'Afronden ' + trNiv, modCls: 'mod-afronden' })) }); } return w; })() : [],
+  beelden: () => this.naar('beelden'), terugNaarTr: () => this.naar('trainingen'), magBeelden: isBeheerder, video: () => this.setState({ trFilter: 'video' }), isVideo: st.trFilter === 'video', terugVideo: () => this.setState({ trFilter: '' }) };
+tr.isOverzicht = !tr.isVideo;
 const modM = st.cat.find(m => m.id === st.modSel) || null;
 const bank = modM && heeftOef(modM.id) ? OS.bank(modM.id) : null;
 const wNiv = st.wNiv || 'A1';
@@ -2448,10 +2778,12 @@ const mdW = bank ? { n: bank.N.filter(x => x.niv === wNiv).map(x => ({ img: x.im
   v: bank.V.filter(x => x.niv === wNiv).map(x => ({ inf: x.inf, stam: x.stam, pp: x.pp, wat: x.wat, imp: x.imp, niv: x.niv, luister: spreek(x.inf + '. ' + x.imp), luisterLabel: 'Luister: ' + x.inf })),
   z: bank.Z.filter(x => x.niv === wNiv).map(x => ({ zin: markeer(x.zin), soort: ({ veilig: 'Veiligheid', instructie: 'Instructie', vraag: 'Vraag', melden: 'Melden', collega: 'Collega' })[x.soort] || x.soort || '', niv: x.niv, luister: spreek(markeer(x.zin)), luisterLabel: 'Luister naar de zin' })),
   s: bank.S.filter(x => x.niv === wNiv).map(x => ({ sit: x.sit, goed: x.goed, uitleg: x.uitleg, niv: x.niv })) } : { n: [], v: [], z: [], s: [] };
+if (modM && LSN && LSN.heeftModule(modM.id)) { mdW.n = LSN.woorden(modM.id).filter(x => x.niv === wNiv).map(x => ({ img: x.img, lw: x.lw, w: x.w, mv: wNiv !== 'A1' && x.mv ? (x.lw ? 'de ' : '') + x.mv : '', def: x.zin, niv: x.niv, luister: spreek((x.lw ? x.lw + ' ' : '') + x.w + '. ' + x.zin), luisterLabel: 'Luister: ' + x.w })); mdW.v = []; mdW.s = []; mdW.z = LSN.zinnen(modM.id).filter(x => x.niv === wNiv).map(x => ({ zin: x.zin, soort: x.wanneer, niv: x.niv, luister: spreek(x.zin), luisterLabel: 'Luister naar de zin' })); }
 mdW.leeg = !mdW.n.length && !mdW.v.length && !mdW.z.length && !mdW.s.length;
 /* ---- Leerpad, video's ---- */
 const LS = window.LESSTOF || null;
-const ldMod = modM ? (st.ldRijen || []).filter(d => d.module_id === modM.id && d.actief) : [];
+const ldDb = modM ? (st.ldRijen || []).filter(d => d.module_id === modM.id && d.actief) : [];
+const ldMod = ldDb.length || !modM || !LS || !LS.heeft(modM.id) ? ldDb : LS.rijen(modM.id).map((x, i) => ({ id: 'ls-' + x.doel.code, module_id: modM.id, niveau: x.doel.niveau, code: x.doel.code, tekst: x.doel.tekst, start: x.doel.start, actief: true, volgorde: i }));
 const lmModAlle = modM ? (st.lmRijen || []).filter(m => m.module_id === modM.id) : [];
 const lmMod = lmModAlle.filter(m => m.actief);
 const heeftLp = ldMod.length > 0;
@@ -2465,6 +2797,7 @@ const lp = { niv: ['A1', 'A2', 'B1'].map(n => ({ label: n + ' · ' + ldMod.filte
       heeftUitleg: !!uitleg, open, uitlegTitel: uitleg ? uitleg.titel : '', uitlegTekst: uitleg ? uitleg.tekst : '', toggle: () => this.setState({ lpOpen: open ? null : d.id }), toggleLabel: open ? 'Uitleg sluiten' : 'Lees de uitleg', uitlegId: 'lp-u-' + d.id,
       luister: spreekTekst(uitleg ? uitleg.titel + '. ' + uitleg.tekst : d.tekst),
       heeftVideo: !!(vid && vid.video), videoVolgt: !!(vid && !vid.video) && isBeheerder, kijk: () => { if (vid) this.setState({ vid: vid.id }); }, kijkLabel: vid ? 'Bekijk de video: ' + vid.titel : '', bekijkDraaiboek: () => { if (vid) this.setState({ vid: vid.id }); },
+      geenLesTitel: !(window.LESSEN && window.LESSEN.heeft(d.code)), lesTitel: window.LESSEN && window.LESSEN.heeft(d.code) ? window.LESSEN.titel(d.code) : '', lesBeeld: window.LESSEN && window.LESSEN.heeft(d.code) ? window.LESSEN.beeld(d.code) : '', lesDuur: window.LESSEN && window.LESSEN.heeft(d.code) ? '± ' + window.LESSEN.duur(d.code) + ' min' : '',
       heeftLes: !!(window.LESSEN && window.LESSEN.heeft(d.code)), startLes: () => this.startLes(d.code, d.id, st.oefWie || null), lesInfo: (() => { const I = window.LESSEN && window.LESSEN.info(d.code); return I ? I.woorden + ' woorden · ' + I.zinnen + ' zinnen · oefenen · toepassen' : ''; })(),
       kanOefenen: nOef > 0 && !(window.LESSEN && window.LESSEN.heeft(d.code)), oefen: () => this.startRonde(modM.id, d.niveau, st.oefWie || null, Math.min(10, nOef), null, d.id), oefenLabel: 'Oefen dit doel · ' + nOef + (nOef === 1 ? ' vraag' : ' vragen') }; }) };
 lp.geen = !lp.doelen.length;
@@ -2486,14 +2819,14 @@ const modTab = st.modTab || 'leren';
 const md = modM ? { naam: modM.naam, groep: modM.groep === 'sector' ? 'Sector en vaktaal' : 'Basis voor iedereen', voor: modM.voor_wie || '', heeft: !!bank, cert: modM.certificaat || '', doelen: modM.doelen || [],
   lesMeta: '· ' + lesTekst(modM.lessen.length) + ', ' + modM.lessen.reduce((a, l) => a + (l.duur_minuten || 0), 0) + ' minuten',
   lessen: modM.lessen.map((l, i) => ({ nr: i + 1, titel: l.titel, soort: l.soort || '', duur: l.duur_minuten || '' })),
-  tabs: [['leerpad', 'Leerpad'], ['leren', 'Wat leer je'], ['videos', 'Video’s'], ['woorden', 'Woorden en zinnen'], ['oefenen', 'Oefenen'], ['beheer', 'Inhoud beheren']].filter(([id]) => id === 'leren' || (id === 'beheer' ? isBeheerder : id === 'leerpad' ? heeftLp : id === 'videos' ? mdVideos.length > 0 : !!bank)).map(([id, label]) => ({ label, sel: modTab === id ? 'true' : 'false', go: () => this.setState({ modTab: id }) })),
+  tabs: [['leerpad', 'Lessen'], ['oefenen', 'Herhalen'], ['woorden', 'Woorden en zinnen'], ['videos', 'Video’s'], ['leren', 'Over de training'], ['beheer', 'Inhoud beheren']].filter(([id]) => id === 'leren' || (id === 'beheer' ? isBeheerder : id === 'leerpad' ? heeftLp : id === 'videos' ? mdVideos.length > 0 : !!bank)).map(([id, label]) => ({ label, sel: modTab === id ? 'true' : 'false', go: () => this.setState({ modTab: id }) })),
   t: { leerpad: modTab === 'leerpad' && heeftLp, leren: modTab === 'leren' || (modTab === 'leerpad' && !heeftLp), videos: modTab === 'videos', woorden: modTab === 'woorden' && !!bank, oefenen: modTab === 'oefenen' && !!bank, beheer: modTab === 'beheer' && isBeheerder },
   videos: mdVideos,
   nivFilter: ['A1', 'A2', 'B1'].map(n => ({ label: n, sel: wNiv === n ? 'true' : 'false', kies: () => this.setState({ wNiv: n }) })), nivUitleg: wNiv + ' · ' + NIV_INFO[wNiv][0] + '.', w: mdW, geenStem,
   oefNiv: ['A1', 'A2', 'B1'].map(n => ({ code: n, naam: NIV_INFO[n][0], zin: '"' + NIV_INFO[n][1] + '"', aantal: bank ? (bank.N.filter(x => x.niv === n).length + bank.V.filter(x => x.niv === n).length) + ' woorden · ' + bank.Z.filter(x => x.niv === n).length + ' zinnen' : '', sel: (st.oefNiv || 'A1') === n ? 'true' : 'false', kies: () => this.setState({ oefNiv: n }) })),
   deelnemers: st.deelnemers.filter(d => ['intake', 'actief'].includes(d.status)).map(d => ({ id: d.id, naam: d.naam })), wie: st.oefWie || '', opWie: e => this.setState({ oefWie: e.target.value }),
   aantal: String(st.oefAantal || 10), opAantal: e => this.setState({ oefAantal: Number(e.target.value) || 10 }),
-  oefenUitleg: heeftLp ? 'Herhalen: hier komen vragen terug uit de lessen van het gekozen niveau. Wat fout ging, komt vaker terug. Nieuw in deze training? Begin bij het Leerpad met de eerste les.' : '', naarOefenen: () => this.setState({ modTab: heeftLp ? 'leerpad' : 'oefenen' }), kopKnop: heeftLp ? 'Begin met de lessen' : 'Oefenen', terug: () => this.naar('trainingen'),
+  oefenUitleg: heeftLp ? 'Herhalen: hier komen vragen terug uit de lessen van het gekozen niveau. Wat fout ging, komt vaker terug. Nieuw in deze training? Begin bij het Leerpad met de eerste les.' : '', naarOefenen: () => this.setState({ modTab: heeftLp ? 'leerpad' : 'oefenen' }), kopKnop: heeftLp ? 'Begin met de lessen' : 'Oefenen', terug: () => this.naar('trainingen'), terugLabel: '← Trainingen' + (trNiv ? ' · niveau ' + trNiv : ''),
   start: () => this.startRonde(modM.id, st.oefNiv || 'A1', st.oefWie || null, st.oefAantal || 10) } : { t: {}, tabs: [], nivFilter: [], oefNiv: [], deelnemers: [], w: mdW, lessen: [], doelen: [] };
 /* ---- Oefenscherm ---- */
 const O = st.oef;
@@ -2615,6 +2948,26 @@ const ib2 = { deel: [['vragen', 'Oefenvragen'], ['doelen', 'Leerdoelen'], ['mate
   bezigTekst: st.busy && LMF && LMF.bestand ? 'De video wordt geüpload. Dit kan een paar minuten duren. Sluit dit venster niet.' : '',
   /* oefenvraag: koppeling aan leerdoel */
   vrDoel: st.ibForm ? (st.ibForm.leerdoel_id || '') : '', opVrDoel: e => this.setState({ ibForm: Object.assign({}, this.state.ibForm, { leerdoel_id: e.target.value }) }) };
+/* ---- Afbeeldingen (ChatGPT) ---- */
+const BL = window.BEELDEN || null;
+const bbGroep = st.bbGroep || 'Alle';
+const bbEigen = {}; (st.bbRijen || []).forEach(r => { bbEigen[r.sleutel] = r; });
+const startBericht = BL ? 'Je maakt illustraties voor Nederlandse taallessen op het werk (NT2, niveau A1–B1). Houd je bij elk beeld dat ik vraag aan deze vaste stijl:\n\n' + BL.STIJL + '\n' + BL.PERSONEN + '\n\nIk stuur je steeds een onderwerp. Maak dan telkens één beeld. Zeg niets, maak alleen het beeld.' : '';
+const meldKopie = ok => this.setState({ melding: { soort: ok ? 'ok' : 'fout', tekst: ok ? 'Gekopieerd. Plak het in ChatGPT.' : 'Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.' } });
+const bb = BL ? { magBeheren: isBeheerder, totaal: BL.lijst.length, gedaan: BL.lijst.filter(b => bbEigen[b.sleutel]).length,
+  groepen: ['Alle', 'Nog te maken', 'Werktaal', 'Veiligheid', 'Logistiek', 'Schoonmaak', 'Algemeen'].map(g => ({ label: g, sel: bbGroep === g ? 'true' : 'false', kies: () => this.setState({ bbGroep: g }) })),
+  startBericht, kopieerStart: () => kopieer(startBericht).then(meldKopie),
+  download: () => downloadTekst('verbindengo-beelden-chatgpt.txt', startBericht + '\n\n==========\n\n' + BL.lijst.map((b, i) => (i + 1) + '. Bestandsnaam: ' + b.bestand + '\nOnderwerp: ' + b.onderwerp + '. ' + b.beschrijving).join('\n\n')),
+  opBestanden: e => { const fs = e.target.files; this.beeldenUploaden(fs); e.target.value = ''; },
+  items: BL.lijst.filter(b => bbGroep === 'Alle' || (bbGroep === 'Nog te maken' ? !bbEigen[b.sleutel] : b.groep === bbGroep)).map(b => { const eigen = bbEigen[b.sleutel];
+    return { sleutel: b.sleutel, bestand: b.bestand, onderwerp: b.onderwerp, beschrijving: b.beschrijving, groep: b.groep, img: eigen ? beeldUrl(eigen.pad) : (window.LESSEN ? window.LESSEN.pictogram(b.sleutel) : ''), oud: window.LESSEN ? window.LESSEN.pictogram(b.sleutel) : '',
+      eigen: !!eigen, status: eigen ? 'Eigen beeld' : 'Pictogram', statusCls: eigen ? 'p-ok' : 'p-warn', kortOnderwerp: 'Onderwerp: ' + b.onderwerp + '. ' + b.beschrijving,
+      kopieerKort: () => kopieer('Onderwerp: ' + b.onderwerp + '. ' + b.beschrijving).then(meldKopie), kopieerVol: () => kopieer(b.prompt).then(meldKopie),
+      uploadId: 'bb-up-' + b.sleutel, opEen: e => { const f = e.target.files && e.target.files[0]; if (!f) return; const kopie = new File([f], b.sleutel + '.' + (f.name.split('.').pop() || 'png'), { type: f.type }); this.beeldenUploaden([kopie]); e.target.value = ''; },
+      terug: () => this.beeldTerug(b.sleutel) }; }),
+  norm: BL.NORM.map(k => ({ img: window.LESSEN ? window.LESSEN.pictogram(k) : '' })) } : { magBeheren: false, items: [], groepen: [], norm: [] };
+bb.geen = !bb.items.length; bb.geenBeheer = !isBeheerder;
+bb.pct = bb.totaal ? Math.round(bb.gedaan / bb.totaal * 100) : 0;
 /* ---- Inhoud beheren (alleen beheerders) ---- */
 const SOORT_NAAM = { woord: 'Woord', werkwoord: 'Werkwoord', tegenstelling: 'Tegenstelling', zin: 'Werkzin', situatie: 'Situatie', instructie: 'Werkinstructie', schrijf: 'Schrijfopdracht', vraag: 'Eigen vraag', videovraag: 'Kijkvraag' };
 const ibItems = (st.ibRijen || []).filter(r => r.module_id === st.modSel && (st.ibNiv === 'alle' || r.niveau === st.ibNiv) && (st.ibSoort === 'alle' || r.soort === st.ibSoort));
@@ -2656,7 +3009,7 @@ const ib = { magBeheren: isBeheerder, startNodig: !!(isBeheerder && OS && modM &
 return {
   s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
   vandaag: DAGFMT.format(new Date()), groet: groet(),
-  nav: nav.map(([id, label, icon]) => ({ label, icon, current: (st.view === id || (id === 'lijst' && (st.view === 'nieuw' || st.view === 'deelnemer')) || (id === 'trainingen' && st.view === 'module')) ? 'page' : undefined, go: () => this.naar(id) })),
+  nav: nav.map(([id, label, icon]) => ({ label, icon, current: (st.view === id || (id === 'lijst' && (st.view === 'nieuw' || st.view === 'deelnemer')) || (id === 'trainingen' && (st.view === 'module' || st.view === 'beelden'))) ? 'page' : undefined, go: () => this.naar(id) })),
   afspr: { geen: !afsprItems.length, items: afsprItems }, tel,
   lijst: { top: alle.slice(0, 5), meer: alle.length > 5, n: alle.length, geen: !alle.length, gefilterd, geenGevonden: !gefilterd.length, leegTekst: z ? 'Geen deelnemer gevonden met deze naam.' : 'Je hebt nog geen deelnemers.' },
   zoek: st.zoek, opZoek: e => this.setState({ zoek: e.target.value }),
@@ -2664,7 +3017,7 @@ return {
   busyAttr: st.busy ? 'disabled' : undefined, busyAria: st.busy ? 'true' : undefined, opslaanLabel: st.busy ? 'Bezig met opslaan…' : 'Deelnemer opslaan',
   naarNieuw: () => this.naar('nieuw'), naarLijst: () => this.naar('lijst'),
   isBeheerder, dt: dtv, tabs, tab, orgs,
-  tr, md, oe, ib, ib2, lp, vb, vd, wd, bw,
+  tr, md, oe, ib, ib2, bb, lp, vb, vd, wd, bw,
   wis: (() => { const wisId = st.wisId || (st.view === 'deelnemer' && dd ? dd.id : '');
     const doel = (st.deelnemers || []).find(x => x.id === wisId);
     return { mag: isBeheerder, keuze: wisId, opKeuze: e => this.setState({ wisId: e.target.value }),
@@ -2690,6 +3043,7 @@ return {
   fb: st.fb, opb: { wie: zetIn('fb')('wie'), hoofd: zetIn('fb')('hoofd') },
   ft: st.ft, opt: { mod: zetIn('ft')('mod'), niv: zetIn('ft')('niv') },
   beg: { items: begItems, kandidaten, kanToevoegen: kandidaten.length > 0, geenKandidaten: kandidaten.length === 0 },
+  op,
   dm: { items: dmItems, geen: !dmItems.length, kandidaten: modKandidaten },
   cat: { groepen: catGroepen },
   opslaanLabelG: st.busy ? 'Bezig met opslaan…' : 'Gegevens opslaan',

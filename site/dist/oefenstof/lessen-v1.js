@@ -44,9 +44,11 @@ const PICTO = {
   oog: S('<path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32z" fill="' + LICHT + '"/><circle cx="32" cy="32" r="7" stroke="' + ACC + '"/>'),
   telefoon: S('<rect x="20" y="6" width="24" height="52" rx="4" fill="' + LICHT + '"/><path d="M28 50h8"/>'),
   schade: S('<rect x="10" y="18" width="44" height="32" fill="' + LICHT + '"/><path d="M30 18l-4 12 8 4-6 16" stroke="' + ACC + '"/>'),
+  samen: S('<circle cx="22" cy="20" r="7" fill="' + LICHT + '"/><circle cx="42" cy="20" r="7" fill="#FFE5CC" stroke="' + ACC + '"/><path d="M10 52c0-10 5-17 12-17 4 0 7 2 10 6 3-4 6-6 10-6 7 0 12 7 12 17"/><path d="M28 44l4 4 4-4" stroke="' + ACC + '"/>'),
   laden: S('<rect x="28" y="16" width="30" height="30" fill="' + LICHT + '"/><path d="M6 32h18M18 26l6 6-6 6" stroke="' + ACC + '"/>')
 };
-const pictoUrl = (k) => PICTO[k] ? 'data:image/svg+xml;utf8,' + encodeURIComponent(PICTO[k]) : '';
+const EIGEN = {}; /* eigen beelden (bijv. ChatGPT), sleutel → url */
+const pictoUrl = (k) => EIGEN[k] || (PICTO[k] ? 'data:image/svg+xml;utf8,' + encodeURIComponent(PICTO[k]) : '');
 
 /* ---------- Lessen ----------
    w: [woord, lidwoord ('' bij geen), meervoud, pictogram, voorbeeldzin]
@@ -277,11 +279,20 @@ const tok = (zin) => { const m = zin.match(/^(.*?)([.?!]?)$/); return { tokens: 
 const woordNaam = (w) => (w[1] ? w[1] + ' ' : '') + w[0];
 const FASEN = ['Kijken en luisteren', 'Woorden', 'Zinnen', 'Oefenen', 'Toepassen'];
 
+const norm = (t) => String(t || '').toLowerCase();
+/* Elke vraag krijgt een beeld: eigen pictogram (#sleutel), anders het pictogram van een lesswoord dat in de vraag staat, anders het pictogram van de les. */
+function beeldVoor(les, teksten, eigen) {
+  if (eigen && PICTO[eigen]) return pictoUrl(eigen);
+  const t = norm(teksten.join(' '));
+  const w = les.w.slice().sort((a, b) => b[0].length - a[0].length).find(x => PICTO[x[3]] && t.indexOf(norm(x[0])) >= 0);
+  return pictoUrl(w ? w[3] : les.p);
+}
 function oefenStappen(code, les, r, spreken) {
   const uit = []; let n = 0; const key = () => 'les:' + code + ':' + (n++);
   const ws = les.w;
   /* 1. herkennen: beeld → woord (alleen woorden met een eigen pictogram) */
-  const metBeeld = ws.filter((w, i) => ws.findIndex(x => x[3] === w[3]) === i);
+  /* Herkennen alleen met concrete zelfstandige naamwoorden (met lidwoord) die elk een eigen pictogram hebben. */
+  const metBeeld = ws.filter(w => w[1] && ws.filter(x => x[3] === w[3]).length === 1);
   metBeeld.slice(0, 3).forEach(w => {
     const fout = schud(metBeeld.filter(x => x !== w), r).slice(0, 2).map(woordNaam);
     if (fout.length < 2) return;
@@ -295,8 +306,9 @@ function oefenStappen(code, les, r, spreken) {
     uit.push({ key: key(), fase: 'Oefenen', soort: 'Luisteren', type: 'mc', vraag: 'Luister. Welk plaatje hoort erbij?', luister: woordNaam(w), opts: opts.map(woordNaam), optBeeld: opts.map(x => pictoUrl(x[3])), alleenBeeld: true, goed: woordNaam(w), uitleg: 'Je hoorde: ' + woordNaam(w) + '.' });
   });
   /* 3. geschreven oefeningen */
-  les.o.forEach(o => {
-    const s = o[0];
+  les.o.forEach(o0 => {
+    let eigen = null; let o = o0; if (typeof o0[o0.length - 1] === 'string' && o0[o0.length - 1].charAt(0) === '#') { eigen = o0[o0.length - 1].slice(1); o = o0.slice(0, -1); }
+    const s = o[0]; const before = uit.length;
     if (s === 'gat') { const goed = o[1].match(/\[(.+?)\]/)[1]; uit.push({ key: key(), fase: 'Oefenen', soort: 'Zin aanvullen', type: 'mc', vraag: 'Welk woord past?', ctx: o[1].replace(/\[.+?\]/, '___'), opts: schud(o[2], r), goed, uitleg: o[3], luister: o[1].replace(/[[\]]/g, '') }); }
     else if (s === 'bouw') { const t = tok(o[1]); uit.push({ key: key(), fase: 'Oefenen', soort: 'Zin bouwen', type: 'order', vraag: 'Maak de zin. Tik de woorden in de goede volgorde.', tokens: t.tokens, eind: t.eind, pool: schud(t.tokens.map((x, j) => ({ k: j, t: x })), r), uitleg: o[2], luister: o[1] }); }
     else if (s === 'mc') uit.push({ key: key(), fase: 'Oefenen', soort: 'Begrijpen', type: 'mc', vraag: o[1], ctx: o[2], opts: schud(o[3], r), goed: o[3][0], uitleg: o[4], img: o[5] ? pictoUrl(o[5]) : '' });
@@ -305,6 +317,7 @@ function oefenStappen(code, les, r, spreken) {
     else if (s === 'volg') uit.push({ key: key(), fase: 'Oefenen', soort: 'Werkinstructie', type: 'order', stappen: true, vraag: 'Zet de stappen in de goede volgorde: ' + o[1].toLowerCase(), tokens: o[2].slice(), pool: schud(o[2].map((x, j) => ({ k: j, t: x })), r), uitleg: o[3] });
     else if (s === 'typ') uit.push({ key: key(), fase: 'Oefenen', soort: 'Schrijven', type: 'type', vraag: o[1], ctx: o[2], goed: o[3], uitleg: o[4], hint: o[5] || '' });
     else if (s === 'schrijf') uit.push({ key: key(), fase: 'Oefenen', soort: 'Schrijfopdracht', type: 'write', vraag: 'Schrijfopdracht', ctx: o[1], uitleg: o[2] });
+    for (let k = before; k < uit.length; k++) if (!uit[k].img) uit[k].img = beeldVoor(les, [uit[k].vraag, uit[k].ctx || '', uit[k].goed || '', (uit[k].tokens || []).join(' ')], eigen);
   });
   return uit;
 }
@@ -316,13 +329,13 @@ function stappen(code, opties) {
   const f = F[code]; const video = opties.video && opties.video.src ? opties.video : null;
   if (f) {
     st.push({ key: 'les:' + code + ':frag', fase: 'Kijken en luisteren', soort: video ? 'Kijken' : 'Luisteren', type: 'fragment', vraag: f[0], ctx: les.sit, img: pictoUrl(les.p), regels: f[1], video, spreken });
-    f[2].forEach((v, i) => { const r2 = schud(v[1], r); st.push({ key: 'les:' + code + ':f' + i, fase: 'Kijken en luisteren', soort: video ? 'Kijkvraag ' + (i + 1) + ' van ' + f[2].length : 'Luistervraag ' + (i + 1) + ' van ' + f[2].length, type: 'mc', vraag: v[0], opts: r2, goed: v[1][0], uitleg: v[2], regels: f[1], fragmentVraag: true, video, spreken }); });
+    f[2].forEach((v, i) => { const r2 = schud(v[1], r); st.push({ key: 'les:' + code + ':f' + i, fase: 'Kijken en luisteren', soort: video ? 'Kijkvraag ' + (i + 1) + ' van ' + f[2].length : 'Luistervraag ' + (i + 1) + ' van ' + f[2].length, type: 'mc', vraag: v[0], opts: r2, goed: v[1][0], uitleg: v[2], regels: f[1], fragmentVraag: true, video, spreken, img: video ? '' : beeldVoor(les, [v[0], v[1][0]], v[3]) }); });
   } else st.push({ key: 'les:' + code + ':sit', fase: 'Kijken en luisteren', soort: 'Op het werk', type: 'kaart', vraag: 'Op het werk', ctx: les.sit, img: pictoUrl(les.p), luister: les.sit });
   les.w.forEach((w, i) => st.push({ key: 'les:' + code + ':w' + i, fase: 'Woorden', soort: 'Nieuw woord ' + (i + 1) + ' van ' + les.w.length, type: 'kaart', kaartSoort: 'woord',
     vraag: w[0], lw: w[1], mv: les.niv !== 'A1' && w[2] ? 'meervoud: ' + (w[1] ? 'de ' : '') + w[2] : '', ctx: w[4], img: pictoUrl(w[3]), luister: woordNaam(w) + '. ' + w[4] }));
-  les.z.forEach((z, i) => st.push({ key: 'les:' + code + ':z' + i, fase: 'Zinnen', soort: 'Zin ' + (i + 1) + ' van ' + les.z.length, type: 'kaart', kaartSoort: 'zin', vraag: z[0], ctx: 'Wanneer zeg je dit? ' + z[1], luister: z[0], naZeggen: true }));
+  les.z.forEach((z, i) => st.push({ key: 'les:' + code + ':z' + i, fase: 'Zinnen', soort: 'Zin ' + (i + 1) + ' van ' + les.z.length, type: 'kaart', kaartSoort: 'zin', img: beeldVoor(les, [z[0], z[1]], z[2]), vraag: z[0], ctx: 'Wanneer zeg je dit? ' + z[1], luister: z[0], naZeggen: true }));
   oefenStappen(code, les, r, spreken).forEach(x => st.push(x));
-  st.push({ key: 'les:' + code + ':toepas', fase: 'Toepassen', soort: les.t[0], type: 'toepas', vraag: les.t[0], ctx: les.t[1] });
+  st.push({ key: 'les:' + code + ':toepas', fase: 'Toepassen', soort: les.t[0], type: 'toepas', vraag: les.t[0], ctx: les.t[1], img: pictoUrl('samen') || pictoUrl(les.p) });
   return st;
 }
 
@@ -335,7 +348,9 @@ function herhaal(modId, niv, opties) {
   return pool.slice(0, opties.aantal || 10).map(q => Object.assign({}, q, { fase: '' }));
 }
 
-window.LESSEN = { versie: 'lessen-v1-2026-12', FASEN, heeft: (code) => !!L[code], heeftModule: (m) => Object.keys(L).some(c => L[c].m === m),
+window.LESSEN = { versie: 'lessen-v1-2026-12', FASEN, zetBeelden: (map) => { Object.keys(EIGEN).forEach(k => delete EIGEN[k]); Object.assign(EIGEN, map || {}); }, pictogram: (k) => PICTO[k] ? 'data:image/svg+xml;utf8,' + encodeURIComponent(PICTO[k]) : '', heeftEigen: (k) => !!EIGEN[k], voegToe: (L2, F2, P2) => { Object.assign(PICTO, P2 || {}); Object.assign(L, L2 || {}); Object.assign(F, F2 || {}); }, S, ACC, LICHT, codes: (m, niv) => Object.keys(L).filter(c => L[c].m === m && (!niv || L[c].niv === niv)), duur: (code) => L[code] ? Math.round((L[code].w.length * 0.7 + L[code].z.length * 0.7 + L[code].o.length * 1.5 + 8)) : 0, titel: (code) => F[code] ? F[code][0] : '', heeft: (code) => !!L[code], heeftModule: (m) => Object.keys(L).some(c => L[c].m === m),
   stappen, herhaal, picto: pictoUrl, fragment: (code) => F[code] ? { titel: F[code][0], regels: F[code][1] } : null, info: (code) => L[code] ? { niv: L[code].niv, woorden: L[code].w.length, zinnen: L[code].z.length, oefeningen: L[code].o.length, toepassen: L[code].t[0] } : null,
-  woorden: (m) => Object.keys(L).filter(c => L[c].m === m).flatMap(c => L[c].w.map(w => ({ niv: L[c].niv, lw: w[1], w: w[0], mv: w[2], zin: w[4], img: pictoUrl(w[3]) }))) };
+  beeld: (code) => L[code] ? pictoUrl(L[code].p) : '', module: (code) => L[code] ? L[code].m : null, niveau: (code) => L[code] ? L[code].niv : null,
+  zinnen: (m) => Object.keys(L).filter(c => L[c].m === m).flatMap(c => L[c].z.map(z => ({ niv: L[c].niv, zin: z[0], wanneer: z[1], img: beeldVoor(L[c], [z[0], z[1]], z[2]) }))),
+  woorden: (m) => { const gezien = {}; return Object.keys(L).filter(c => L[c].m === m).flatMap(c => L[c].w.map(w => ({ niv: L[c].niv, lw: w[1], w: w[0], mv: w[2], zin: w[4], img: pictoUrl(w[3]) }))).filter(x => { const k = x.niv + x.lw + x.w; if (gezien[k]) return false; gezien[k] = 1; return true; }); } };
 })();

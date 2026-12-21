@@ -505,6 +505,98 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 .v-route .v-ic.or,.v-roles .v-ic.or{color:#B4530F}
 .v-tk-next .v-ic{color:#9FD3C8}
 .v-ic svg{display:block;flex:none}
+
+/* ==========================================================================
+   v5 — rustiger en moderner (21 dec 2026)
+   Minder achtergrondwissels, meer lucht, één accent per blok, beeldvakken.
+   ========================================================================== */
+.v-sec{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)}
+.v-mint{background:#F7F4EE}
+.v-head p{font-size:17.5px;line-height:1.7}
+.l-rv{will-change:auto}
+@supports (animation-timeline: view()){@keyframes l-rise{from{opacity:.35;transform:translateY(18px)}to{opacity:1;transform:none}}}
+.v5-eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12.5px/1 'Figtree',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--petrol)}
+.v5-eyebrow b{display:inline-grid;place-items:center;min-width:44px;height:26px;padding:0 10px;border-radius:999px;background:var(--orange);color:#fff;letter-spacing:.04em}
+.v5-sub{margin:0;max-width:60ch;color:var(--ink-2);line-height:1.7;font-size:17.5px}
+/* nieuw-in-2027 */
+.v5-nieuw{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 0% 0%,#1E5E5A 0%,#0D3534 60%,#082625 100%);color:#DCEDE9}
+.v5-nieuw::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,179,163,.28),transparent);pointer-events:none}
+.v5-nieuw .v-wrap{position:relative;z-index:1}
+.v5-nieuw .l-h{color:#fff}
+.v5-nieuw .v5-eyebrow{color:#9FD3C8}
+.v5-nieuw-grid{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:1fr;align-items:start}
+@media (min-width:980px){.v5-nieuw-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.v5-nieuw h2{font-size:clamp(32px,4.4vw,54px);margin:16px 0 0;max-width:15ch}
+.v5-nieuw .v5-sub{color:#CFE3DF;margin-top:18px}
+.v5-feiten{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.v5-feit{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.v5-feit time,.v5-feit .v5-wanneer{grid-row:span 2;align-self:start;font:700 12.5px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#0D3534;background:#9FD3C8;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.v5-feit .v5-wanneer.plan{background:rgba(255,255,255,.14);color:#E4F1EE}
+.v5-feit b{color:#fff;font-size:17px;line-height:1.35}
+.v5-feit span{color:#C3DBD6;line-height:1.6;font-size:15.5px}
+.v5-bron{margin:18px 0 0;font-size:13.5px;color:#9EC0BA}
+.v5-bron a{color:#CFE3DF}
+.v5-nieuw .v-link{color:#fff}
+/* verbinden: bento met beelden */
+.v5-bento{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.v5-bento{grid-template-columns:repeat(12,minmax(0,1fr))}.v5-b-a{grid-column:span 7}.v5-b-b{grid-column:span 5}.v5-b-c{grid-column:span 5}.v5-b-d{grid-column:span 7}}
+.v5-kaart{position:relative;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid var(--line);overflow:hidden;min-width:0}
+.v5-kaart .v5-in{padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:12px;flex:1}
+.v5-kaart h3{font-size:clamp(22px,2.2vw,28px);margin:0}
+.v5-kaart p{margin:0;color:var(--ink-2);line-height:1.65}
+.v5-kaart ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.v5-kaart li{display:flex;gap:10px;line-height:1.5;color:var(--ink)}
+.v5-kaart li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--teal)}
+.v5-kaart.warm{background:#F7F4EE;border-color:transparent}
+.v5-kaart.petrol{background:#0D3534;border-color:transparent}
+.v5-kaart.petrol h3{color:#fff}.v5-kaart.petrol p,.v5-kaart.petrol li{color:#D2E6E2}.v5-kaart.petrol li::before{background:var(--orange)}
+.v5-beeld{position:relative;aspect-ratio:16/10;background:#E9F4F1 center/cover no-repeat;margin:0}
+.v5-beeld img{display:block;width:100%;height:100%;object-fit:cover}
+.v5-kaart .v5-beeld{border-bottom:1px solid var(--line)}
+.v5-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol);background:#E9F4F1;border-radius:999px;padding:8px 12px}
+.v5-kaart.petrol .v5-tag{background:rgba(255,255,255,.1);color:#9FD3C8}
+/* stappen compact */
+.v5-lijn{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;gap:10px;grid-template-columns:1fr;counter-reset:st}
+@media (min-width:760px){.v5-lijn{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.v5-lijn li{counter-increment:st;padding:18px 18px 20px;border-radius:20px;background:#F7F4EE;display:flex;flex-direction:column;gap:6px}
+.v5-lijn li::before{content:counter(st,decimal-leading-zero);font:800 13px/1 'Outfit',sans-serif;color:var(--orange);letter-spacing:.04em}
+.v5-lijn b{font:700 17px/1.25 'Outfit',sans-serif;color:var(--ink)}
+.v5-lijn span{color:var(--ink-2);font-size:14.5px;line-height:1.5}
+/* voor wie: drie routes */
+.v5-routes{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:900px){.v5-routes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.v5-route{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,2.6vw,32px);border-radius:28px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s}
+.v5-route:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:transparent;color:inherit}
+.v5-route h3{margin:0;font-size:clamp(22px,2.2vw,27px)}
+.v5-route p{margin:0;color:var(--ink-2);line-height:1.6}
+.v5-route .v-link{margin-top:auto;padding-top:8px}
+/* portaal + privacy samen */
+.v5-duo{display:grid;gap:clamp(28px,4vw,64px);grid-template-columns:1fr;align-items:center}
+@media (min-width:980px){.v5-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.v5-checks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.v5-checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;line-height:1.55}
+.v5-checks svg{margin-top:2px;color:var(--petrol)}
+.v5-checks b{display:block;color:var(--ink)}
+.v5-checks span{color:var(--ink-2)}
+/* rustige FAQ */
+.v5-faq details{border-bottom:1px solid var(--line);background:transparent!important;border-radius:0!important;box-shadow:none!important}
+.v5-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;font:600 18px/1.35 'Figtree',sans-serif;color:var(--ink);padding:10px 0}
+.v5-faq summary::-webkit-details-marker{display:none}
+.v5-faq summary i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#F7F4EE;color:var(--petrol);font-style:normal;font-weight:700;transition:transform .25s var(--ease)}
+.v5-faq details[open] summary i{transform:rotate(45deg)}
+.v5-faq p{margin:0;padding:0 0 22px;line-height:1.7;max-width:68ch;color:var(--ink-2)}
+/* uitklapper voor lange inhoud */
+.v5-meer{margin-top:18px;border-top:1px solid var(--line)}
+.v5-meer>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--petrol)}
+.v5-meer>summary::-webkit-details-marker{display:none}
+.v5-meer>summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#E9F4F1}
+.v5-meer[open]>summary::after{content:"–"}
+@media (prefers-reduced-motion: reduce){.v5-route:hover{transform:none}}
+main > section[style*="background:#E7F3F0"]{background:#F7F4EE!important}
+.v5-feit span strong{font-weight:700}
+.v5-feit .v5-wij{grid-column:2;font-style:normal;margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(159,211,200,.12);color:#E4F1EE;line-height:1.55;font-size:15px}
+.v5-feit .v5-wij strong{color:#9FD3C8}
+@media (max-width:640px){.v5-feit{grid-template-columns:1fr;padding:18px}.v5-feit time,.v5-feit .v5-wanneer{grid-row:auto;justify-self:start;margin-bottom:6px}.v5-feit .v5-wij{grid-column:1}}
 /* @/site-css */
 </style>
 </helmet>
@@ -518,14 +610,10 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 <div style="min-width:0">
 <span class="v-pill l-fade"><i aria-hidden="true"></i>Voor gemeenten en werkgevers</span>
 <h1 id="hero-title" class="l-h l-fade">Samen op weg naar werk dat <span class="l-or">blijft.</span></h1>
-<p class="v-lead l-fade">We helpen statushouders en andere werkzoekenden op weg naar passend werk, en blijven betrokken als ze eenmaal werken. Met taal en vaktaal, praktische leermodules, coaching en begeleiding op de werkvloer.</p>
-<div class="v-routes l-fade" role="list" aria-label="Kies wat bij u past">
-<div role="listitem"><a class="v-route" href="Gemeenten.dc.html"><span class="v-ic "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9M10 10v9M14 10v9M19 10v9M3 21h18"/></svg></span><span><b>Voor gemeenten</b><span>Traject, voortgang en nazorg</span></span><span class="v-arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-<div role="listitem"><a class="v-route" href="Werkgevers.dc.html"><span class="v-ic or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b>Voor werkgevers</b><span>Goed inwerken en behouden</span></span><span class="v-arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-</div>
+<p class="v-lead l-fade">We helpen mensen op weg naar passend werk en blijven betrokken als ze eenmaal werken. Met werktaal en vaktaal, coaching en begeleiding op de werkvloer.</p>
 <div class="v-hero-acts l-fade">
 <a class="l-btn l-btn-orange" href="Contact.dc.html">Plan een kennismaking <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="v-link" href="Aanpak.dc.html">Hoe werkt het?</a>
+<a class="v-link" href="#nieuw-2027">Wat verandert er in 2027?</a>
 </div>
 </div>
 <div class="v-tk l-fade" role="img" aria-label="Voorbeeld van een traject in het portaal, met verzonnen gegevens: stap 3 van 5, modules werktaal, vaktaal logistiek en VCA Basis, en de volgende afspraak.">
@@ -538,7 +626,7 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 <div class="v-tk-row"><span class="v-dot" style="background:#E0761E"></span><b>Vaktaal logistiek</b><em>A2</em></div>
 <div class="v-tk-row"><span class="v-dot" style="background:#B4530F"></span><b>VCA Basis, proefexamen</b><em>29 van 40</em></div>
 </div>
-<div class="v-tk-next"><span class="v-ic" style="background:rgba(255,255,255,.12);color:#9FD3C8;width:40px;height:40px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><small>Volgende afspraak</small><b>Werkplekbezoek, do 10:00</b></span></div>
+<div class="v-tk-next"><span class="v-ic" style="background:rgba(255,255,255,.12);color:#9FD3C8;width:40px;height:40px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><small>Volgende afspraak</small><b>Bedrijfsbezoek, do 10:00</b></span></div>
 <p class="v-tk-note">Fictief voorbeeld uit het portaal</p>
 </div>
 </div>
@@ -546,10 +634,30 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 <div class="v-wrap">
 <ul class="v-keys" aria-label="Waar u op kunt rekenen">
 <li><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>Eén vaste begeleider</b><span>Van kennismaking tot nazorg</span></span></li>
-<li><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V14M12 20V9M19 20V4"/></svg></span><span><b>Leren op eigen niveau</b><span>Oefenen van A1 tot B2</span></span></li>
-<li><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Op de werkvloer</b><span>Begeleiding waar het werk is</span></span></li>
+<li><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V14M12 20V9M19 20V4"/></svg></span><span><b>Leren op eigen niveau</b><span>Van A1 tot B1, ook online</span></span></li>
+<li><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><span><b>We komen langs</b><span>Regelmatig op bezoek bij bedrijven</span></span></li>
 <li><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Alleen wat nodig is</b><span>Ieder ziet zijn eigen deel</span></span></li>
 </ul>
+</div>
+</section>
+
+<!-- NIEUW IN 2027 -->
+<section class="v-sec v5-nieuw" id="nieuw-2027" aria-labelledby="nieuw-title" style="scroll-margin-top:80px">
+<div class="v-wrap v5-nieuw-grid">
+<div class="l-rv">
+<p class="v5-eyebrow"><b>2027</b>Wat verandert er?</p>
+<h2 id="nieuw-title" class="l-h">Taal en werk komen dichter bij elkaar.</h2>
+<p class="v5-sub">De regels voor bijstand en inburgering veranderen. De richting is duidelijk: meer maatwerk, en Nederlands leren tijdens het werk telt mee. Zo werken wij al.</p>
+<p style="margin:26px 0 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center"><a class="l-btn l-btn-orange" href="Gemeenten.dc.html#nieuw-2027">Wat dit betekent voor gemeenten <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v-link" href="Werkgevers.dc.html#nieuw-2027">Voor werkgevers</a></p>
+</div>
+<div class="l-rv">
+<ul class="v5-feiten">
+<li class="v5-feit"><span class="v5-wanneer">1 jan 2027</span><b>Participatiewet in balans: de laatste wijzigingen gaan in</b><span>Meer maatwerk en vertrouwen. Steun gaat over werk én meedoen in de samenleving. Bijverdienen naast de bijstand wordt eenvoudiger.</span></li>
+<li class="v5-feit"><span class="v5-wanneer plan">2027</span><b>Inburgering: werk wordt de norm</b><span>Wie minstens 28 uur per week werkt, krijgt tot drie jaar meer tijd om in te burgeren. In de Z-route mag een deel van de taallessen op de werkvloer.</span></li>
+<li class="v5-feit"><span class="v5-wanneer plan">Plan</span><b>Taaleis in de bijstand wordt gerichter</b><span>Voor mensen die kunnen werken maar door de taal geen werk vinden of houden. Gemeenten krijgen vanaf 2027 extra geld voor taalonderwijs.</span></li>
+</ul>
+<p class="v5-bron">Bronnen: Rijksoverheid en VNG, stand december 2026. Plannen kunnen nog veranderen.</p>
+</div>
 </div>
 </section>
 
@@ -557,66 +665,72 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 <section class="v-sec v-white" aria-labelledby="wat-title">
 <div class="v-wrap">
 <div class="v-head l-rv"><div><p class="l-label">Wat we doen</p><h2 id="wat-title" class="l-h">Vier onderdelen, <span class="l-or">één traject</span></h2></div><p>We zetten alleen in wat nodig is. Niet iedereen heeft taalondersteuning nodig: we beginnen bij wat iemand al kan en wil.</p></div>
-<div class="v-pillars l-rv"><article class="v-pillar"><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="v-n">01</span><h3 class="l-h">Taal en vaktaal</h3><p>Nederlands voor op het werk: instructies begrijpen, vragen stellen, veiligheidswoorden herkennen en de woorden van de eigen sector gebruiken.</p></article><article class="v-pillar"><span class="v-ic or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></span><span class="v-n">02</span><h3 class="l-h">Leermodules en VCA</h3><p>Korte lessen en veel oefeningen met echte werksituaties. Basismodules, vaktaal per sector en voorbereiding op VCA Basis.</p></article><article class="v-pillar"><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c.7-4 3-6 6-6s5.3 2 6 6M14 20c.5-3 1.8-4.5 3-4.5s2.5 1.5 3 4.5"/></svg></span><span class="v-n">03</span><h3 class="l-h">Coaching van werknemer én werkgever</h3><p>Verwachtingen uitspreken, duidelijk communiceren en samen knelpunten oplossen, met de medewerker en de leidinggevende.</p></article><article class="v-pillar"><span class="v-ic or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="v-n">04</span><h3 class="l-h">Begeleiding op het werk en nazorg</h3><p>Werkplekbezoeken, vaste contactmomenten en evaluaties. Ook na de start blijven we betrokken, volgens afspraak.</p></article></div>
+<div class="v-pillars l-rv"><article class="v-pillar"><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="v-n">01</span><h3 class="l-h">Werktaal en vaktaal</h3><p>Instructies begrijpen, vragen stellen, veiligheidswoorden herkennen en de woorden van de eigen sector gebruiken.</p></article><article class="v-pillar"><span class="v-ic or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></span><span class="v-n">02</span><h3 class="l-h">Begeleiding richting werk</h3><p>Talenten en leerbehoeften in kaart, werkgerichte doelen en oefenen met wat nodig is voor de volgende stap.</p></article><article class="v-pillar"><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c.7-4 3-6 6-6s5.3 2 6 6M14 20c.5-3 1.8-4.5 3-4.5s2.5 1.5 3 4.5"/></svg></span><span class="v-n">03</span><h3 class="l-h">Coaching van werknemer én werkgever</h3><p>Verwachtingen uitspreken, duidelijk communiceren en samen knelpunten oplossen.</p></article><article class="v-pillar"><span class="v-ic or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="v-n">04</span><h3 class="l-h">Begeleiding op het werk en nazorg</h3><p>Vaste contactmomenten, evaluaties en bezoeken op de werkplek. Ook na de start, volgens afspraak.</p></article></div>
+</div>
+</section>
+
+<!-- VERBINDEN -->
+<section class="v-sec v-warm" aria-labelledby="verbind-title">
+<div class="v-wrap">
+<div class="v-head l-rv"><div><p class="l-label">Zo verbinden we</p><h2 id="verbind-title" class="l-h">Van eerste gesprek tot <span class="l-or">een plek die past</span></h2></div><p>We willen deelnemers koppelen aan bedrijven via het netwerk van de gemeente. En we blijven komen, ook als iemand al werkt.</p></div>
+<div class="v5-bento l-rv">
+<article class="v5-kaart v5-b-a">
+<figure class="v5-beeld"><img src="beelden/site/verbinden-netwerk.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+<div class="v5-in">
+<span class="v5-tag">Netwerk van de gemeente</span>
+<h3 class="l-h">De juiste deelnemer bij het juiste bedrijf</h3>
+<p>We willen samenwerken met de gemeente en haar netwerk van werkgevers, zoals het werkgeversservicepunt. Zo zoeken we samen een werkplek die past bij wat iemand kan en wil leren.</p>
+<ul><li>Eerst kennismaken, dan pas koppelen</li><li>Een proefplek, werkervaring of baan: wat past nu?</li><li>Afspraken op papier, voor iedereen helder</li></ul>
+</div>
+</article>
+<article class="v5-kaart petrol v5-b-b">
+<figure class="v5-beeld" style="border-bottom:0"><img src="beelden/site/bedrijfsbezoek.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></figure>
+<div class="v5-in">
+<span class="v5-tag">We komen langs</span>
+<h3 class="l-h">Regelmatig op bezoek bij het bedrijf</h3>
+<p>We kijken samen met de leidinggevende hoe het bedrijf de medewerker kan helpen om beter Nederlands te leren.</p>
+<ul><li>Instructies en werkbriefjes eenvoudiger maken</li><li>Een vaste collega als taalmaatje</li><li>Elke week een paar nieuwe vakwoorden</li></ul>
+</div>
+</article>
+</div>
+<ol class="v5-lijn l-rv" aria-label="Onze aanpak in vijf stappen">
+<li><b>Kennismaken</b><span>Talenten, wensen en wat iemand al kan.</span></li>
+<li><b>Doelen afspreken</b><span>Wie doet wat, en wanneer kijken we terug?</span></li>
+<li><b>Leren en oefenen</b><span>Werktaal en vaktaal op eigen niveau.</span></li>
+<li><b>Starten op het werk</b><span>Begeleiding en bezoeken op de werkvloer.</span></li>
+<li><b>Evalueren en nazorg</b><span>Samen terugkijken, betrokken blijven.</span></li>
+</ol>
+<p class="l-rv" style="margin:28px 0 0"><a class="v-link" href="Aanpak.dc.html">Bekijk de aanpak in detail <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 </section>
 
 <!-- VOOR WIE -->
-<section class="v-sec v-warm" aria-labelledby="wie-title">
+<section class="v-sec v-white" aria-labelledby="wie-title">
 <div class="v-wrap">
-<div class="v-head l-rv"><div><p class="l-label">Voor wie</p><h2 id="wie-title" class="l-h">Wat kunnen we voor <span class="l-or">u</span> betekenen?</h2></div><p>Eén aanpak voor twee opdrachtgevers, met de deelnemer in het midden. Kies wat bij u past.</p></div>
-<div class="v-aud l-rv">
-<article class="v-panel dark">
-<span class="v-tagline">Voor gemeenten</span>
-<h3 class="l-h">Eén traject voor taal, werk en persoonlijke doelen</h3>
-<p>Voor statushouders en andere inwoners die een stap richting werk willen zetten. Ook naast de inburgering.</p>
-<ul class="l-ticks"><li>Intake, individuele doelen, uitvoering, evaluatie en nazorg</li><li>Voortgang op indicatoren die we vooraf samen afspreken</li><li>Rapportages en nazorgmomenten in het portaal</li><li>Aanmelden zonder BSN of medische gegevens</li></ul>
-<div class="v-acts"><a class="l-btn l-btn-orange" href="Gemeenten.dc.html">Bekijk de aanpak <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v-link" href="Contact.dc.html">Bespreek een samenwerking</a></div>
-</article>
-<article class="v-panel light">
-<span class="v-tagline">Voor werkgevers</span>
-<h3 class="l-h">Nieuwe medewerkers goed laten starten en blijven</h3>
-<p>Voor werkgevers die mensen een kans geven en willen dat het werk ook goed blijft gaan.</p>
-<ul class="l-ticks"><li>Oefenen met uw instructies, werkbriefjes en vaktermen</li><li>Voorbereiding op VCA Basis, met proefexamens</li><li>Duidelijke werkafspraken en een inwerklijst</li><li>Een sterke band: vaste buddy, weekcheck en driegesprekken</li><li>Een begeleider die ook de leidinggevende helpt</li></ul>
-<div class="v-acts"><a class="l-btn l-btn-primary" href="Werkgevers.dc.html">Wat wij voor u doen <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v-link" href="Contact.dc.html">Plan een kennismaking</a></div>
-</article>
+<div class="v-head l-rv"><div><p class="l-label">Voor wie</p><h2 id="wie-title" class="l-h">Wat kunnen we voor <span class="l-or">u</span> betekenen?</h2></div><p>Eén aanpak voor gemeente en werkgever, met de deelnemer in het midden.</p></div>
+<div class="v5-routes l-rv">
+<a class="v5-route" href="Gemeenten.dc.html"><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9M10 10v9M14 10v9M19 10v9M3 21h18"/></svg></span><h3 class="l-h">Gemeenten</h3><p>Eén traject voor taal, werk en persoonlijke doelen, met voortgang op indicatoren die u vooraf afspreekt.</p><span class="v-link">Bekijk de aanpak</span></a>
+<a class="v5-route" href="Werkgevers.dc.html"><span class="v-ic or"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3 class="l-h">Werkgevers</h3><p>Nieuwe medewerkers goed laten starten. Wij oefenen met uw instructies en komen regelmatig langs.</p><span class="v-link">Wat wij voor u doen</span></a>
+<a class="v5-route" href="Contact.dc.html?type=anders&amp;s=vraag"><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><h3 class="l-h">Deelnemers</h3><p>Wil je werken en zoek je hulp? We kijken samen wat je kunt en wat je nodig hebt.</p><span class="v-link">Ik wil begeleiding</span></a>
 </div>
 </div>
 </section>
 
-<!-- AANPAK -->
-<section class="v-sec v-white" aria-labelledby="hoe-title">
-<div class="v-wrap">
-<div class="v-head l-rv"><div><p class="l-label">Onze aanpak</p><h2 id="hoe-title" class="l-h">Vijf stappen, <span class="l-or">één vaste lijn</span></h2></div><p>De stappen zijn voor iedereen gelijk. Wat we binnen elke stap doen, is maatwerk.</p></div>
-<ol class="v-steps l-rv"><li><h3 class="l-h">Kennismaken</h3><p>We leren elkaar kennen en kijken naar talenten, wensen en wat iemand al kan.</p></li><li><h3 class="l-h">Doelen afspreken</h3><p>Concrete doelen voor werk. Wie doet wat, en wanneer kijken we terug?</p></li><li><h3 class="l-h">Leren en oefenen</h3><p>Werktaal, vaktaal en vaardigheden, op het eigen niveau en met echte situaties.</p></li><li><h3 class="l-h">Starten of groeien op het werk</h3><p>Begeleiding op de werkvloer, voor de medewerker én de leidinggevende.</p></li><li><h3 class="l-h">Evalueren en nazorg</h3><p>We kijken samen terug en blijven betrokken, volgens afspraak.</p></li></ol>
-<p class="l-rv" style="margin:36px 0 0"><a class="v-link" href="Aanpak.dc.html">Bekijk elke stap in detail <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div>
-</section>
-
-<!-- LEERMODULES -->
-<section class="v-sec v-mint" aria-labelledby="mod-title">
-<div class="v-wrap">
-<div class="v-head l-rv"><div><p class="l-label">Leermodules</p><h2 id="mod-title" class="l-h">Leren met de taal en situaties <span class="l-or">van het werk</span></h2></div><p>Na de kennismaking kiezen we samen welke modules passen. Niet iedereen doet alles. Deelnemers oefenen online, ook op de telefoon.</p></div>
-<div class="v-mgroups l-rv">
-<div class="v-mg"><h3 class="l-h">Basis voor werk</h3><p>Wat iedereen nodig heeft om goed te starten.</p><ul><li style="--mk:#3B6FB6"><i aria-hidden="true"></i>Werken in Nederland</li><li style="--mk:#2A7A74"><i aria-hidden="true"></i>Werktaal</li><li style="--mk:#D9622B"><i aria-hidden="true"></i>Veilig werken</li><li style="--mk:#8A5BB5"><i aria-hidden="true"></i>Op weg naar werk</li><li style="--mk:#C94F7C"><i aria-hidden="true"></i>Digitale vaardigheden</li></ul></div>
-<div class="v-mg vca"><h3 class="l-h">VCA Basis</h3><p>Alle acht hoofdstukken van het theorie-examen, met 200 oefenvragen, uitleg van lastige woorden en proefexamens.</p><ul><li style="--mk:#B4530F"><i aria-hidden="true"></i>Examen bij een erkend examencentrum</li></ul></div>
-<div class="v-mg sector"><h3 class="l-h">Vaktaal per sector</h3><p>Voor werk zonder diploma-eis: de woorden, zinnen en situaties van de werkvloer.</p><ul><li style="--mk:#E0761E"><i aria-hidden="true"></i>Logistiek en magazijn</li><li style="--mk:#2E8CA8"><i aria-hidden="true"></i>Schoonmaak</li><li style="--mk:#6B7A2E"><i aria-hidden="true"></i>Productie en inpak</li><li style="--mk:#B5483A"><i aria-hidden="true"></i>Keuken en horeca</li><li style="--mk:#3E8E5A"><i aria-hidden="true"></i>Winkel en supermarkt</li><li style="--mk:#4F7F2A"><i aria-hidden="true"></i>Groen en buitenwerk</li><li style="--mk:#A8577E"><i aria-hidden="true"></i>Facilitair in zorg en welzijn</li></ul></div>
-</div>
-<div class="v-erk l-rv"><ol aria-label="Niveaus"><li style="background:#2BB3A3">A1</li><li style="background:#2A7A74">A2</li><li style="background:#1F5D5A">B1</li><li style="background:#0D3534">B2</li></ol><p>Elk woord, elke zin en elke oefening heeft een niveau. De deelnemer kiest zelf, en wat fout ging komt vaker terug.</p><a class="v-link" href="Aanpak.dc.html#modules">Alle modules <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</div>
-</section>
-
-<!-- PORTAAL -->
+<!-- PORTAAL EN PRIVACY -->
 <section class="v-sec v-warm" aria-labelledby="port-title">
-<div class="v-wrap v-portal">
+<div class="v-wrap v5-duo">
 <div class="l-rv" style="min-width:0">
 <p class="l-label">Online portaal</p>
 <h2 id="port-title" class="l-h" style="margin:12px 0 0;font-size:clamp(30px,4.2vw,50px)">Eén plek. <span class="l-or">Ieder zijn eigen zicht.</span></h2>
-<p class="v-lead" style="margin:18px 0 0;font-size:17px">Iedereen ziet wat voor hem bedoeld is, niet meer. Voortgang staat per vaardigheid in beeld, met uitleg van de begeleider en zonder onverklaarbare scores.</p>
-<ul class="v-roles"><li><span class="v-ic "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><b>Deelnemer</b><span>Oefent op eigen niveau, ziet afspraken, opdrachten en wat hij al kan.</span></li><li><span class="v-ic or"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><b>Werkgever</b><span>Ziet werkafspraken, de inwerklijst en de vaktaal van nu. Geeft zelf observaties door.</span></li><li><span class="v-ic "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v9M10 10v9M14 10v9M19 10v9M3 21h18"/></svg></span><b>Gemeente</b><span>Ziet afgesproken indicatoren, mijlpalen, rapportages en nazorg. Geen volledig dossier.</span></li></ul>
-<div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center"><a class="l-btn l-btn-primary" href="Inloggen.dc.html">Naar het portaal <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span style="color:var(--ink-2);font-size:14.5px">Het portaal wordt nu ingericht. De demo heeft alleen verzonnen gegevens.</span></div>
+<p class="v5-sub" style="margin-top:18px">Deelnemers oefenen op hun telefoon. Begeleiders plannen en volgen. Werkgevers en gemeenten zien alleen wat met hen is afgesproken.</p>
+<ul class="v5-checks">
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg><span><b>Wat we niet vragen</b>Geen BSN, geen medische gegevens en niet de reden van een uitkering.</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Ieder zijn eigen deel</b>Een werkgever ziet werkafspraken, een gemeente de afgesproken voortgang.</span></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Notities blijven intern</b>Persoonlijke gesprekken blijven bij de begeleider en de deelnemer.</span></li>
+</ul>
+<p style="margin:26px 0 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center"><a class="l-btn l-btn-primary" href="Inloggen.dc.html">Naar het portaal <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="v-link" href="Privacy.dc.html">Privacyverklaring</a></p>
 </div>
-<div class="l-rv l-mock" style="margin:0" role="img" aria-label="Impressie van het portaal: dashboard met afspraak, voortgang per domein en volgende stappen. Fictieve gegevens.">
+<div class="l-rv l-mock" style="margin:0" role="img" aria-label="Impressie van het portaal: dashboard met afspraak, voortgang per domein en volgende opdracht. Fictieve gegevens.">
 <div class="l-mock-bar"><i></i><i></i><i></i><span>portaal · demo</span></div>
 <div class="l-mock-body">
 <div class="l-mock-side"><b></b><b style="width:70%"></b><b style="width:55%"></b><b style="width:62%"></b><b style="width:48%"></b></div>
@@ -625,52 +739,40 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 <div class="l-mock-grid">
 <div class="l-mock-card dark"><small>Volgende afspraak</small><strong>vr 09:30</strong><em>Begeleidingsgesprek · online</em></div>
 <div class="l-mock-card"><small>Wat kan ik al?</small><div class="l-mini"><span>Werktaal</span><div><i style="width:72%;background:#2A7A74"></i></div></div><div class="l-mini"><span>Vaktaal</span><div><i style="width:48%;background:#F0862B"></i></div></div><div class="l-mini"><span>Samenwerking</span><div><i style="width:66%;background:#8A5BB5"></i></div></div></div>
-<div class="l-mock-card wide"><small>Volgende opdracht</small><strong>Veiligheidswoorden in het magazijn</strong><em>Vaktaal · ongeveer 15 minuten</em><u></u></div>
+<div class="l-mock-card wide"><small>Volgende les</small><strong>Veiligheidswoorden in het magazijn</strong><em>Vaktaal · ongeveer 20 minuten</em><u></u></div>
 </div>
 </div>
 </div>
 </div>
-</div>
-</section>
-
-<!-- PRIVACY -->
-<section class="v-sec v-dark" aria-labelledby="pr-title">
-<div class="v-wrap">
-<div class="v-head l-rv"><div><p class="l-label">Privacy</p><h2 id="pr-title" class="l-h">Alleen delen <span class="l-or">wat nodig is</span></h2></div><p>We gaan zorgvuldig om met gegevens van deelnemers. Wat we delen, spreken we vooraf af met de deelnemer en de opdrachtgever.</p></div>
-<div class="v-trust l-rv">
-<div><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></span><h3 class="l-h">Wat we niet vragen</h3><p>Geen BSN, geen medische gegevens en niet de reden van een uitkering. Alleen als het voor de opdracht echt nodig is en is afgesproken.</p></div>
-<div><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3 class="l-h">Ieder zijn eigen deel</h3><p>Een werkgever ziet alleen gedeelde werkafspraken en werkdoelen. Een gemeente ziet alleen de afgesproken voortgang.</p></div>
-<div><span class="v-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 class="l-h">Notities blijven intern</h3><p>Persoonlijke gesprekken en interne notities blijven bij de begeleider en de deelnemer.</p></div>
-</div>
-<p class="l-rv" style="margin:28px 0 0"><a class="v-link" href="Privacy.dc.html" style="color:#FFFFFF">Lees onze privacyverklaring <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-</div>
-</section>
-<!-- SITUATIES -->
-<section class="v-sec v-warm" aria-labelledby="sit-title">
-<div class="v-wrap">
-<div class="v-head l-rv"><div><p class="l-label">Herkenbaar?</p><h2 id="sit-title" class="l-h">Situaties waarin <span class="l-or">wij helpen</span></h2></div><p>Kies wat bij u past. Het contactformulier staat dan al voor u klaar.</p></div>
-<div class="v-situ l-rv"><a href="Contact.dc.html?type=werkgever&amp;s=instructies"><small>Werkgever</small><b>Een nieuwe medewerker begrijpt instructies nog niet goed.</b><span>Bespreek dit met ons <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Contact.dc.html?type=werkgever&amp;s=vca"><small>Werkgever</small><b>Een medewerker moet VCA Basis halen, maar loopt vast op de taal.</b><span>Bespreek dit met ons <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Contact.dc.html?type=werkgever&amp;s=behouden"><small>Werkgever</small><b>Het werk loopt niet lekker en u wilt de medewerker graag houden.</b><span>Bespreek dit met ons <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Contact.dc.html?type=gemeente&amp;s=statushouders"><small>Gemeente</small><b>U zoekt een traject dat statushouders naar werk helpt, ook naast de inburgering.</b><span>Bespreek een samenwerking <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Contact.dc.html?type=gemeente&amp;s=indicatoren"><small>Gemeente</small><b>U wilt de voortgang zien op indicatoren die u vooraf afspreekt.</b><span>Bespreek een samenwerking <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="Diensten.dc.html#keuzehulp"><small>Twijfelt u?</small><b>U weet nog niet welke begeleiding past.</b><span>Doe de keuzehulp <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div>
 </section>
 
 <!-- FAQ -->
-<section aria-labelledby="faq-title" style="background:#FFFFFF" id="faq">
-<div style="max-width:1200px;margin:0 auto;padding:clamp(64px,8vw,112px) max(20px,4vw);display:flex;flex-wrap:wrap;gap:40px">
-<div class="l-rv" style="flex:1 1 280px;min-width:0"><p class="l-label" style="margin:0 0 12px">Goed om te weten</p><h2 id="faq-title" class="l-h" style="font-size:clamp(30px,4vw,44px)">Veelgestelde vragen</h2><div class="l-bar" style="margin:14px 0 16px" aria-hidden="true"></div><p style="margin:0;color:#4F6260;line-height:1.6;max-width:36ch">Staat uw vraag er niet bij? Neem gerust contact op.</p><a class="l-btn l-btn-primary" href="Contact.dc.html" style="margin-top:22px">Stel uw vraag</a></div>
-<div class="l-rv" style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px"><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Voor wie is Verbind&amp;GO?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Voor gemeenten en werkgevers, met de deelnemer in het midden. We begeleiden statushouders, andere nieuwkomers en mensen die al een tijd niet werken en een stap richting werk willen zetten. Iedereen begint op een eigen startpunt.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Moet iemand anderstalig zijn?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Nee. Taal is één onderdeel. Veel vragen gaan over iets anders, zoals werkritme, veilig werken of samenwerken. We kijken per persoon wat nodig is.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Welke modules zijn er?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Basismodules voor iedereen: werken in Nederland, werktaal, veilig werken, op weg naar werk en digitale vaardigheden, plus voorbereiding op VCA Basis. Daarnaast vaktaal per sector, zoals logistiek, schoonmaak, productie, horeca, winkel, groen en facilitair werk in de zorg. We vullen dit steeds aan.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Krijgt een deelnemer een diploma of certificaat?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Wij bereiden voor, bijvoorbeeld op VCA Basis of een heftruckopleiding. Het examen neemt een erkende instelling af. Of iemand examen doet, spreken we per traject af.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Wat kost een traject en hoe lang duurt het?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Dat is maatwerk. Na de kennismaking krijgt de opdrachtgever een voorstel met doelen en evaluatiemomenten. Bij een evaluatie kijken we samen of we doorgaan, bijstellen of afronden.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Kan ik mij als deelnemer zelf aanmelden?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Ja, neem gerust contact op. Vaak loopt een traject via de gemeente of een werkgever. Of een traject betaald kan worden, hangt af van de afspraken met die opdrachtgever. Dat zoeken we samen met je uit.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Wie ziet welke gegevens in het portaal?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Iedere rol ziet alleen wat nodig is. De deelnemer ziet het eigen traject. Een werkgever ziet alleen gedeelde werkafspraken en werkdoelen. Een gemeente ziet alleen de afgesproken voortgang. Interne notities blijven bij de begeleider. Meer staat in onze <a href="Privacy.dc.html" style="color:#1F5D5A;font-weight:600">privacyverklaring</a>.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Bepalen jullie de loonwaarde?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Nee. Wij brengen in kaart hoe iemand de taken op de werkplek uitvoert en volgen de groei. Een formele loonwaarde, bijvoorbeeld voor loonkostensubsidie, stelt een gecertificeerde loonwaardedeskundige vast.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Op welk niveau oefenen deelnemers?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Iedere deelnemer kiest per module zelf een niveau: A1, A2, B1 of B2. Bij de start helpt een startpunttoets om een goed niveau te kiezen. Wisselen kan altijd. Te makkelijk of te moeilijk? Dan stelt het portaal een ander niveau voor.</p></details><details><summary style="display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:17px;font-weight:600;padding:12px 16px 12px 22px">Bereiden jullie voor op VCA Basis?<span class="l-plus" aria-hidden="true">+</span></summary><p style="margin:0;padding:0 22px 22px;line-height:1.65;max-width:65ch">Ja. Deelnemers oefenen alle acht hoofdstukken met 200 oefenvragen en uitleg in begrijpelijk Nederlands, en maken proefexamens zoals het echte examen. Het examen zelf doe je bij een erkend examencentrum. Een slagingsgarantie kan niemand geven; wij adviseren het examen te plannen na drie proefexamens met 80% of meer.</p></details></div>
+<section class="v-sec v-white" aria-labelledby="faq-title" id="faq">
+<div class="v-wrap" style="display:flex;flex-wrap:wrap;gap:40px 64px">
+<div class="l-rv" style="flex:1 1 280px;min-width:0"><p class="l-label" style="margin:0 0 12px">Goed om te weten</p><h2 id="faq-title" class="l-h" style="font-size:clamp(30px,4vw,44px)">Veelgestelde vragen</h2><p class="v5-sub" style="margin-top:16px;max-width:34ch">Staat uw vraag er niet bij? Neem gerust contact op.</p><a class="l-btn l-btn-primary" href="Contact.dc.html" style="margin-top:22px">Stel uw vraag</a></div>
+<div class="l-rv v5-faq" style="flex:999 1 520px;min-width:0">
+<details><summary>Voor wie is Verbind&amp;GO?<i aria-hidden="true">+</i></summary><p>Voor gemeenten en werkgevers, met de deelnemer in het midden. We begeleiden statushouders, andere nieuwkomers en mensen die al een tijd niet werken en een stap richting werk willen zetten. Niet iedereen is anderstalig: we kijken per persoon wat nodig is.</p></details>
+<details><summary>Wat verandert er in 2027, en wat betekent dat?<i aria-hidden="true">+</i></summary><p>Op 1 januari 2027 gaan de laatste wijzigingen van de Participatiewet in balans in: meer maatwerk, en steun bij werk én meedoen. Voor inburgering heeft het kabinet aangekondigd dat werk de norm wordt en dat taal op de werkvloer meer meetelt. Wij combineren taal en werk al: met werktaal, vaktaal en begeleiding op de werkplek. Meer staat op de pagina <a href="Gemeenten.dc.html#nieuw-2027">voor gemeenten</a>.</p></details>
+<details><summary>Hoe komt een deelnemer bij een bedrijf terecht?<i aria-hidden="true">+</i></summary><p>Via werkgevers die zelf contact opnemen, en we willen daarvoor samenwerken met het werkgeversnetwerk van de gemeente, zoals het werkgeversservicepunt. We koppelen pas na de kennismaking, als duidelijk is wat iemand kan en wil leren.</p></details>
+<details><summary>Wat doen jullie tijdens een bedrijfsbezoek?<i aria-hidden="true">+</i></summary><p>We spreken de medewerker en de leidinggevende. We kijken hoe het werk gaat en hoe het bedrijf kan helpen om beter Nederlands te leren, bijvoorbeeld met eenvoudigere instructies, een taalmaatje of vaste vakwoorden. Hoe vaak we komen, spreken we per traject af.</p></details>
+<details><summary>Wat kost een traject en hoe lang duurt het?<i aria-hidden="true">+</i></summary><p>Dat is maatwerk. Na de kennismaking krijgt de opdrachtgever een voorstel met doelen en evaluatiemomenten. Bij een evaluatie kijken we samen of we doorgaan, bijstellen of afronden.</p></details>
+<details><summary>Wie ziet welke gegevens in het portaal?<i aria-hidden="true">+</i></summary><p>Iedere rol ziet alleen wat nodig is. Een werkgever ziet gedeelde werkafspraken en werkdoelen, een gemeente de afgesproken voortgang. Interne notities blijven bij de begeleider. Lees meer in onze <a href="Privacy.dc.html">privacyverklaring</a>.</p></details>
+</div>
 </div>
 </section>
+
 <!-- CTA -->
 <section class="l-cta" aria-labelledby="cta-title">
 <div style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) max(20px,4vw);display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between;position:relative">
 <div class="l-rv" style="flex:1 1 420px;min-width:0">
 <p class="l-label" style="margin:0 0 12px;color:#9FD3C8">Samenwerken</p>
-<h2 id="cta-title" class="l-h" style="font-size:clamp(32px,4.4vw,52px);color:#FFFFFF;max-width:14ch">Bouw met ons aan <span class="l-or">kansen.</span></h2>
+<h2 id="cta-title" class="l-h" style="font-size:clamp(32px,4.4vw,52px);color:#FFFFFF;max-width:14ch">Klaar voor 2027? <span class="l-or">Laten we praten.</span></h2>
 <p style="margin:18px 0 0;max-width:52ch;line-height:1.6;color:#D6EAE5;font-size:17px">In een eerste gesprek bespreken we uw vraag en wat er nodig is. Daarna doen we een voorstel op maat. Een gesprek verplicht u tot niets.</p>
 </div>
 <div class="l-rv" style="display:flex;flex-wrap:wrap;gap:12px">
 <a class="l-btn l-btn-orange" href="Contact.dc.html" style="min-height:58px;padding:0 30px;font-size:17px">Plan een kennismaking <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a class="l-btn l-btn-glass" href="Contact.dc.html" style="min-height:58px;padding:0 30px;font-size:17px">Bespreek een samenwerking</a>
+<a class="l-btn l-btn-glass" href="Contact.dc.html?type=gemeente" style="min-height:58px;padding:0 30px;font-size:17px">Bespreek een samenwerking</a>
 </div>
 </div>
 </section>

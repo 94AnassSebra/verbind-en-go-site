@@ -489,6 +489,98 @@ a.v-pillar.v-dcard:hover{transform:translateY(-4px);border-color:var(--teal);box
 .v-route .v-ic.or,.v-roles .v-ic.or{color:#B4530F}
 .v-tk-next .v-ic{color:#9FD3C8}
 .v-ic svg{display:block;flex:none}
+
+/* ==========================================================================
+   v5 — rustiger en moderner (21 dec 2026)
+   Minder achtergrondwissels, meer lucht, één accent per blok, beeldvakken.
+   ========================================================================== */
+.v-sec{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)}
+.v-mint{background:#F7F4EE}
+.v-head p{font-size:17.5px;line-height:1.7}
+.l-rv{will-change:auto}
+@supports (animation-timeline: view()){@keyframes l-rise{from{opacity:.35;transform:translateY(18px)}to{opacity:1;transform:none}}}
+.v5-eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12.5px/1 'Figtree',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--petrol)}
+.v5-eyebrow b{display:inline-grid;place-items:center;min-width:44px;height:26px;padding:0 10px;border-radius:999px;background:var(--orange);color:#fff;letter-spacing:.04em}
+.v5-sub{margin:0;max-width:60ch;color:var(--ink-2);line-height:1.7;font-size:17.5px}
+/* nieuw-in-2027 */
+.v5-nieuw{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 0% 0%,#1E5E5A 0%,#0D3534 60%,#082625 100%);color:#DCEDE9}
+.v5-nieuw::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,179,163,.28),transparent);pointer-events:none}
+.v5-nieuw .v-wrap{position:relative;z-index:1}
+.v5-nieuw .l-h{color:#fff}
+.v5-nieuw .v5-eyebrow{color:#9FD3C8}
+.v5-nieuw-grid{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:1fr;align-items:start}
+@media (min-width:980px){.v5-nieuw-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.v5-nieuw h2{font-size:clamp(32px,4.4vw,54px);margin:16px 0 0;max-width:15ch}
+.v5-nieuw .v5-sub{color:#CFE3DF;margin-top:18px}
+.v5-feiten{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.v5-feit{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.v5-feit time,.v5-feit .v5-wanneer{grid-row:span 2;align-self:start;font:700 12.5px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#0D3534;background:#9FD3C8;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.v5-feit .v5-wanneer.plan{background:rgba(255,255,255,.14);color:#E4F1EE}
+.v5-feit b{color:#fff;font-size:17px;line-height:1.35}
+.v5-feit span{color:#C3DBD6;line-height:1.6;font-size:15.5px}
+.v5-bron{margin:18px 0 0;font-size:13.5px;color:#9EC0BA}
+.v5-bron a{color:#CFE3DF}
+.v5-nieuw .v-link{color:#fff}
+/* verbinden: bento met beelden */
+.v5-bento{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.v5-bento{grid-template-columns:repeat(12,minmax(0,1fr))}.v5-b-a{grid-column:span 7}.v5-b-b{grid-column:span 5}.v5-b-c{grid-column:span 5}.v5-b-d{grid-column:span 7}}
+.v5-kaart{position:relative;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid var(--line);overflow:hidden;min-width:0}
+.v5-kaart .v5-in{padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:12px;flex:1}
+.v5-kaart h3{font-size:clamp(22px,2.2vw,28px);margin:0}
+.v5-kaart p{margin:0;color:var(--ink-2);line-height:1.65}
+.v5-kaart ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.v5-kaart li{display:flex;gap:10px;line-height:1.5;color:var(--ink)}
+.v5-kaart li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--teal)}
+.v5-kaart.warm{background:#F7F4EE;border-color:transparent}
+.v5-kaart.petrol{background:#0D3534;border-color:transparent}
+.v5-kaart.petrol h3{color:#fff}.v5-kaart.petrol p,.v5-kaart.petrol li{color:#D2E6E2}.v5-kaart.petrol li::before{background:var(--orange)}
+.v5-beeld{position:relative;aspect-ratio:16/10;background:#E9F4F1 center/cover no-repeat;margin:0}
+.v5-beeld img{display:block;width:100%;height:100%;object-fit:cover}
+.v5-kaart .v5-beeld{border-bottom:1px solid var(--line)}
+.v5-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol);background:#E9F4F1;border-radius:999px;padding:8px 12px}
+.v5-kaart.petrol .v5-tag{background:rgba(255,255,255,.1);color:#9FD3C8}
+/* stappen compact */
+.v5-lijn{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;gap:10px;grid-template-columns:1fr;counter-reset:st}
+@media (min-width:760px){.v5-lijn{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.v5-lijn li{counter-increment:st;padding:18px 18px 20px;border-radius:20px;background:#F7F4EE;display:flex;flex-direction:column;gap:6px}
+.v5-lijn li::before{content:counter(st,decimal-leading-zero);font:800 13px/1 'Outfit',sans-serif;color:var(--orange);letter-spacing:.04em}
+.v5-lijn b{font:700 17px/1.25 'Outfit',sans-serif;color:var(--ink)}
+.v5-lijn span{color:var(--ink-2);font-size:14.5px;line-height:1.5}
+/* voor wie: drie routes */
+.v5-routes{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:900px){.v5-routes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.v5-route{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,2.6vw,32px);border-radius:28px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s}
+.v5-route:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:transparent;color:inherit}
+.v5-route h3{margin:0;font-size:clamp(22px,2.2vw,27px)}
+.v5-route p{margin:0;color:var(--ink-2);line-height:1.6}
+.v5-route .v-link{margin-top:auto;padding-top:8px}
+/* portaal + privacy samen */
+.v5-duo{display:grid;gap:clamp(28px,4vw,64px);grid-template-columns:1fr;align-items:center}
+@media (min-width:980px){.v5-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.v5-checks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.v5-checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;line-height:1.55}
+.v5-checks svg{margin-top:2px;color:var(--petrol)}
+.v5-checks b{display:block;color:var(--ink)}
+.v5-checks span{color:var(--ink-2)}
+/* rustige FAQ */
+.v5-faq details{border-bottom:1px solid var(--line);background:transparent!important;border-radius:0!important;box-shadow:none!important}
+.v5-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;font:600 18px/1.35 'Figtree',sans-serif;color:var(--ink);padding:10px 0}
+.v5-faq summary::-webkit-details-marker{display:none}
+.v5-faq summary i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#F7F4EE;color:var(--petrol);font-style:normal;font-weight:700;transition:transform .25s var(--ease)}
+.v5-faq details[open] summary i{transform:rotate(45deg)}
+.v5-faq p{margin:0;padding:0 0 22px;line-height:1.7;max-width:68ch;color:var(--ink-2)}
+/* uitklapper voor lange inhoud */
+.v5-meer{margin-top:18px;border-top:1px solid var(--line)}
+.v5-meer>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--petrol)}
+.v5-meer>summary::-webkit-details-marker{display:none}
+.v5-meer>summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#E9F4F1}
+.v5-meer[open]>summary::after{content:"–"}
+@media (prefers-reduced-motion: reduce){.v5-route:hover{transform:none}}
+main > section[style*="background:#E7F3F0"]{background:#F7F4EE!important}
+.v5-feit span strong{font-weight:700}
+.v5-feit .v5-wij{grid-column:2;font-style:normal;margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(159,211,200,.12);color:#E4F1EE;line-height:1.55;font-size:15px}
+.v5-feit .v5-wij strong{color:#9FD3C8}
+@media (max-width:640px){.v5-feit{grid-template-columns:1fr;padding:18px}.v5-feit time,.v5-feit .v5-wanneer{grid-row:auto;justify-self:start;margin-bottom:6px}.v5-feit .v5-wij{grid-column:1}}
 /* @/site-css */
 </style>
 </helmet>
