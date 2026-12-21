@@ -196,4 +196,14 @@ if base:
 else:
     (DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /portaal.html\nDisallow: /mijn-portaal.html\n', encoding='utf-8')
 (DIST / '.nojekyll').write_text('', encoding='utf-8')
+
+# Cache-buster: elke lokale .js krijgt ?v=<inhoud-hash>, zodat browsers na een update meteen de nieuwe versie laden
+import hashlib as _hl
+def _hash(rel):
+    f = DIST / rel
+    return _hl.sha1(f.read_bytes()).hexdigest()[:10] if f.exists() else None
+for _p in DIST.glob('*.html'):
+    _s = _p.read_text(encoding='utf-8')
+    _n = re.sub(r'src="((?:oefenstof|vendor)/[^"?]+\.js|runtime\.js)"', lambda m: 'src="%s?v=%s"' % (m.group(1), _hash(m.group(1))) if _hash(m.group(1)) else m.group(0), _s)
+    if _n != _s: _p.write_text(_n, encoding='utf-8')
 print('klaar ·', 'formulier: LIVE' if CFG.get('formEndpoint') else 'formulier: demostand (formEndpoint leeg)')

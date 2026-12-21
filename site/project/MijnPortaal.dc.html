@@ -395,7 +395,7 @@ input,select,textarea,button{font:inherit}
 .tr-dag{font-size:11px;font-weight:800;color:#1B2A2A;letter-spacing:.04em}
 .tr-modchip.mod-herhalen{color:#6B7C7A}
 
-/* afbeeldingen (ChatGPT) */
+/* lesbeelden */
 .bb-uitleg{background:linear-gradient(150deg,#FFFFFF 60%,#FFF4EA)}
 .bb-stappen{margin:0 0 14px;padding-left:22px;display:flex;flex-direction:column;gap:8px;line-height:1.55}
 .bb-stappen .p-btn{margin-left:8px;vertical-align:middle}
@@ -1305,7 +1305,7 @@ input,select,textarea,button{font:inherit}
 <span class="tr-nivmeta">{{n.meta}}</span>
 <span class="tr-nivknop">Kies {{n.niv}} →</span>
 </button></sc-for></div>
-<div class="tr-onder"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.video}}">▶ Alle video’s bekijken</button><sc-if value="{{tr.magBeelden}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.beelden}}">🖼 Afbeeldingen (ChatGPT)</button></sc-if></div>
+<div class="tr-onder"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.video}}">▶ Alle video’s bekijken</button><sc-if value="{{tr.magBeelden}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tr.beelden}}">🖼 Lesbeelden</button></sc-if></div>
 </section>
 </sc-if>
 
@@ -1338,19 +1338,13 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{v.beelden}}" hint-placeholder-val="{{ false }}">
 <button type="button" class="p-linkbtn mp-terug" onClick="{{tr.terugNaarTr}}">← Trainingen</button>
 <p class="p-label" style="margin:12px 0 8px">Trainingen · beheer</p>
-<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Afbeeldingen voor de lessen</h1>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Lesbeelden</h1>
 <sc-if value="{{bb.magBeheren}}" hint-placeholder-val="{{ true }}">
-<section class="p-card bb-uitleg" aria-labelledby="bb-hoe">
-<h2 class="p-h2" id="bb-hoe" style="margin:0 0 10px">Zo maak je de beelden met ChatGPT</h2>
-<ol class="bb-stappen">
-<li><b>Open ChatGPT</b> en plak eerst het startbericht. Daarin staat de vaste stijl. <button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{bb.kopieerStart}}">Kopieer startbericht</button></li>
-<li><b>Kopieer per beeld het onderwerp</b> (knop bij elk beeld hieronder) en plak het in hetzelfde gesprek. ChatGPT maakt het beeld.</li>
-<li><b>Download het beeld</b> en geef het de naam die erbij staat, bijvoorbeeld <code>pallet.png</code>.</li>
-<li><b>Upload</b> alle beelden in één keer. Het portaal herkent ze aan de naam, maakt ze kleiner en zet ze meteen in de lessen.</li>
-</ol>
-<div class="mp-acts" style="align-items:center"><label class="p-btn p-btn-primary bb-upload" for="bb-alle">⬆ Beelden uploaden (meerdere tegelijk)</label><input id="bb-alle" class="oe-sr" type="file" accept="image/png,image/jpeg,image/webp" multiple="" onChange="{{bb.opBestanden}}" disabled="{{busyAttr}}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{bb.download}}">Download alle opdrachten (.txt)</button></div>
-<p class="mp-uitleg" style="margin:10px 0 0">Let op: de beelden zijn openbaar te zien via een link. Gebruik geen foto’s van echte personen en geen logo’s. Controleer elk beeld: klopt het met de les, en zou een deelnemer het begrijpen zonder uitleg?</p>
-<div class="bb-voortgang"><div class="dl-balk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{bb.pct}}" aria-label="Eigen beelden"><i style="width:{{bb.pct}}%"></i></div><span>{{bb.gedaan}} van {{bb.totaal}} beelden vervangen</span></div>
+<section class="p-card" aria-labelledby="bb-hoe">
+<h2 class="p-h2" id="bb-hoe" style="margin:0 0 8px">Beelden bij de lessen</h2>
+<p class="mp-uitleg" style="margin:0 0 12px">Elke les gebruikt de vaste beeldbank. Wil je een beeld vervangen? Upload een eigen beeld met dezelfde bestandsnaam, bijvoorbeeld <code>pallet.png</code>. Een eigen upload gaat voor de beeldbank. Gebruik geen foto’s van echte personen en geen logo’s; geüploade beelden zijn openbaar te zien via een link.</p>
+<div class="mp-acts" style="align-items:center"><label class="p-btn p-btn-primary bb-upload" for="bb-alle">⬆ Beelden uploaden</label><input id="bb-alle" class="oe-sr" type="file" accept="image/png,image/jpeg,image/webp" multiple="" onChange="{{bb.opBestanden}}" disabled="{{busyAttr}}"></div>
+<div class="bb-voortgang"><div class="dl-balk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{bb.pct}}" aria-label="Beelden"><i style="width:{{bb.pct}}%"></i></div><span>{{bb.gedaan}} van {{bb.totaal}} lessen hebben een beeld</span></div>
 </section>
 
 <div class="p-tabs" role="group" aria-label="Groep" style="margin:16px 0 12px"><sc-for list="{{bb.groepen}}" as="g" hint-placeholder-count="5"><button type="button" aria-pressed="{{g.sel}}" onClick="{{g.kies}}">{{g.label}}</button></sc-for></div>
@@ -1360,11 +1354,10 @@ input,select,textarea,button{font:inherit}
 <p class="bb-onderwerp">{{b.onderwerp}}</p>
 <p class="bb-best"><code>{{b.bestand}}</code> · {{b.groep}}</p>
 <p class="bb-besch">{{b.beschrijving}}</p>
-<div class="bb-acties"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.kopieerKort}}">Kopieer onderwerp</button><label class="p-btn p-btn-ghost p-btn-sm" for="{{b.uploadId}}">Upload</label><input id="{{b.uploadId}}" class="oe-sr" type="file" accept="image/png,image/jpeg,image/webp" onChange="{{b.opEen}}" disabled="{{busyAttr}}"><sc-if value="{{b.eigen}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-linkbtn" onClick="{{b.terug}}">Upload weghalen</button></sc-if></div>
-<details class="bb-vol"><summary>Volledige opdracht (zonder startbericht)</summary><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{b.kopieerVol}}" style="margin-top:6px">Kopieer volledige opdracht</button></details>
+<div class="bb-acties"><label class="p-btn p-btn-ghost p-btn-sm" for="{{b.uploadId}}">Upload</label><input id="{{b.uploadId}}" class="oe-sr" type="file" accept="image/png,image/jpeg,image/webp" onChange="{{b.opEen}}" disabled="{{busyAttr}}"><sc-if value="{{b.eigen}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-linkbtn" onClick="{{b.terug}}">Upload weghalen</button></sc-if></div>
 </li></sc-for></ul>
 
-<section class="p-card" style="margin-top:20px" aria-labelledby="bb-norm"><h2 class="p-h2" id="bb-norm" style="margin:0 0 6px">Deze blijven een vaste tekening</h2><p class="mp-uitleg" style="margin:0 0 10px">Veiligheidsborden, gevaarsymbolen en het alarmnummer moeten precies kloppen met de norm. Die laten we niet door ChatGPT tekenen.</p><div class="bb-norm"><sc-for list="{{bb.norm}}" as="n" hint-placeholder-count="6"><img src="{{n.img}}" alt="" width="56" height="56"></sc-for></div></section>
+<section class="p-card" style="margin-top:20px" aria-labelledby="bb-norm"><h2 class="p-h2" id="bb-norm" style="margin:0 0 6px">Deze blijven een vaste tekening</h2><p class="mp-uitleg" style="margin:0 0 10px">Veiligheidsborden, gevaarsymbolen en het alarmnummer moeten precies kloppen met de norm. Daarom blijven dit de officiële pictogrammen.</p><div class="bb-norm"><sc-for list="{{bb.norm}}" as="n" hint-placeholder-count="6"><img src="{{n.img}}" alt="" width="56" height="56"></sc-for></div></section>
 </sc-if>
 <sc-if value="{{bb.geenBeheer}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Alleen beheerders kunnen afbeeldingen beheren.</div></sc-if>
 </sc-if>
@@ -2948,18 +2941,18 @@ const ib2 = { deel: [['vragen', 'Oefenvragen'], ['doelen', 'Leerdoelen'], ['mate
   bezigTekst: st.busy && LMF && LMF.bestand ? 'De video wordt geüpload. Dit kan een paar minuten duren. Sluit dit venster niet.' : '',
   /* oefenvraag: koppeling aan leerdoel */
   vrDoel: st.ibForm ? (st.ibForm.leerdoel_id || '') : '', opVrDoel: e => this.setState({ ibForm: Object.assign({}, this.state.ibForm, { leerdoel_id: e.target.value }) }) };
-/* ---- Afbeeldingen (ChatGPT) ---- */
+/* ---- Lesbeelden ---- */
 const BL = window.BEELDEN || null;
 const bbGroep = st.bbGroep || 'Alle';
 const bbEigen = {}; (st.bbRijen || []).forEach(r => { bbEigen[r.sleutel] = r; });
 const startBericht = BL ? 'Je maakt realistische afbeeldingen voor Nederlandse taallessen op het werk (NT2, niveau A1–B1). Houd je bij elk beeld dat ik vraag aan deze vaste stijl:\n\n' + BL.STIJL + '\n' + BL.PERSONEN + '\n\nIk stuur je steeds een onderwerp. Maak dan telkens één beeld. Zeg niets, maak alleen het beeld.' : '';
-const meldKopie = ok => this.setState({ melding: { soort: ok ? 'ok' : 'fout', tekst: ok ? 'Gekopieerd. Plak het in ChatGPT.' : 'Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.' } });
+const meldKopie = ok => this.setState({ melding: { soort: ok ? 'ok' : 'fout', tekst: ok ? 'Gekopieerd.' : 'Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.' } });
 const bb = BL ? { magBeheren: isBeheerder, totaal: BL.lijst.length, gedaan: BL.lijst.filter(b => bbEigen[b.sleutel] || (window.LESSEN && window.LESSEN.standaard && window.LESSEN.standaard(b.sleutel))).length,
-  groepen: ['Alle', 'Nog te maken', 'Werktaal', 'Veiligheid', 'Logistiek', 'Schoonmaak', 'Algemeen'].map(g => ({ label: g, sel: bbGroep === g ? 'true' : 'false', kies: () => this.setState({ bbGroep: g }) })),
+  groepen: ['Alle', 'Zonder beeld', 'Werktaal', 'Veiligheid', 'Logistiek', 'Schoonmaak', 'Algemeen'].map(g => ({ label: g, sel: bbGroep === g ? 'true' : 'false', kies: () => this.setState({ bbGroep: g }) })),
   startBericht, kopieerStart: () => kopieer(startBericht).then(meldKopie),
   download: () => downloadTekst('verbindengo-beelden-chatgpt.txt', startBericht + '\n\n==========\n\n' + BL.lijst.map((b, i) => (i + 1) + '. Bestandsnaam: ' + b.bestand + '\nOnderwerp: ' + b.onderwerp + '. ' + b.beschrijving).join('\n\n')),
   opBestanden: e => { const fs = e.target.files; this.beeldenUploaden(fs); e.target.value = ''; },
-  items: BL.lijst.filter(b => bbGroep === 'Alle' || (bbGroep === 'Nog te maken' ? !bbEigen[b.sleutel] && !(window.LESSEN && window.LESSEN.standaard && window.LESSEN.standaard(b.sleutel)) : b.groep === bbGroep)).map(b => { const eigen = bbEigen[b.sleutel]; const std = window.LESSEN && window.LESSEN.standaard ? window.LESSEN.standaard(b.sleutel) : '';
+  items: BL.lijst.filter(b => bbGroep === 'Alle' || (bbGroep === 'Zonder beeld' ? !bbEigen[b.sleutel] && !(window.LESSEN && window.LESSEN.standaard && window.LESSEN.standaard(b.sleutel)) : b.groep === bbGroep)).map(b => { const eigen = bbEigen[b.sleutel]; const std = window.LESSEN && window.LESSEN.standaard ? window.LESSEN.standaard(b.sleutel) : '';
     return { sleutel: b.sleutel, bestand: b.bestand, onderwerp: b.onderwerp, beschrijving: b.beschrijving, groep: b.groep, img: eigen ? beeldUrl(eigen.pad) : (std || (window.LESSEN ? window.LESSEN.pictogram(b.sleutel) : '')), oud: window.LESSEN ? window.LESSEN.pictogram(b.sleutel) : '',
       eigen: !!eigen, status: eigen ? 'Eigen upload' : (std ? 'Beeldbank' : 'Pictogram'), statusCls: eigen || std ? 'p-ok' : 'p-warn', kortOnderwerp: 'Onderwerp: ' + b.onderwerp + '. ' + b.beschrijving,
       kopieerKort: () => kopieer('Onderwerp: ' + b.onderwerp + '. ' + b.beschrijving).then(meldKopie), kopieerVol: () => kopieer(b.prompt).then(meldKopie),
