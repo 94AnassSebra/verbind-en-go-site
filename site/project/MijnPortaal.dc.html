@@ -395,6 +395,78 @@ input,select,textarea,button{font:inherit}
 .tr-dag{font-size:11px;font-weight:800;color:#1B2A2A;letter-spacing:.04em}
 .tr-modchip.mod-herhalen{color:#6B7C7A}
 
+/* trainingen: catalogus-kaarten met beeld (v5) */
+.tr-kaart2{padding:0;overflow:hidden;gap:0;border-radius:26px;transition:transform .3s,box-shadow .3s}
+.tr-kaart2:hover{transform:translateY(-3px);box-shadow:0 24px 48px -28px rgba(13,53,52,.45)}
+.tr-cover{position:relative;aspect-ratio:16/9;background:#E9F4F1;overflow:hidden}
+.tr-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.tr-cover::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(8,38,37,.35),transparent)}
+.tr-badge{position:absolute;left:12px;top:12px;z-index:1;font:700 12px/1 inherit;letter-spacing:.04em;padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.94);color:#1F5D5A}
+.tr-nivchip{position:absolute;right:12px;bottom:12px;z-index:1;font:800 13px/1 'Outfit',sans-serif;padding:8px 11px;border-radius:12px;background:#F0862B;color:#fff}
+.tr-body2{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;flex:1}
+.tr-lesdet>summary{cursor:pointer;font-weight:700;color:#1F5D5A;min-height:36px;display:flex;align-items:center}
+.tr-lesdet[open]>summary{margin-bottom:6px}
+.tr-body2 .p-btn{align-self:flex-start;margin-top:auto}
+@media (prefers-reduced-motion:reduce){.tr-kaart2{transition:none}.tr-kaart2:hover{transform:none}}
+/* overzicht (bento, v5) */
+.ov-bento{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.ov-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-welkom{grid-column:1/-1}}
+@media (min-width:1180px){.ov-bento{grid-template-columns:repeat(3,minmax(0,1fr))}.ov-welkom{grid-column:span 2}.ov-coach{grid-column:span 3}}
+.ov-welkom{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:210px;padding:26px;border-radius:28px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#2E9C8A 0%,#1F5D5A 38%,#0D3534 75%,#082625 100%)}
+.ov-welkom::after{content:"";position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,134,43,.45),transparent);pointer-events:none}
+.ov-welkom-in{position:relative;display:flex;align-items:center;gap:18px}
+.ov-avatar{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#F0862B;color:#fff;font:800 26px/1 'Outfit',system-ui,sans-serif;box-shadow:0 0 0 5px rgba(255,255,255,.14)}
+.ov-datum{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#BFE0D9}
+.ov-groet{margin:4px 0 0;font:800 clamp(26px,3.4vw,38px)/1.1 'Outfit',system-ui,sans-serif;letter-spacing:-.01em}
+.ov-rol{margin:6px 0 0;color:#D2E6E2;font-size:15px}
+.ov-stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ov-stats div{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.ov-stats b{font:800 30px/1 'Outfit',sans-serif}
+.ov-stats span{font-size:13px;color:#CFE3DF;line-height:1.35}
+.ov-snel{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+.ov-snelknop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font:600 15px/1 inherit;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s}
+.ov-snelknop:hover{background:rgba(255,255,255,.2)}
+.ov-snelknop:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
+.ov-kaart{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:28px;background:#fff;border:1px solid #EAE2D6;min-width:0}
+.ov-kop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ov-kop h2,.ov-verder h2,.ov-coach h2{margin:0;font:700 19px/1.25 'Outfit',system-ui,sans-serif;color:#10302F}
+.ov-meer{border:none;background:#F3EFE8;color:#1F5D5A;font:700 13px/1 inherit;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:36px}
+.ov-meer:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
+.ov-leeg{margin:0;color:#5E706E;font-size:15px}
+.ov-label{margin:0;font:700 12px/1 'Figtree',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1F7A74}
+.ov-sub{margin:0;color:#4F6260;font-size:15px;line-height:1.55}
+.ov-afsprlijst,.ov-aandachtlijst,.ov-personen{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ov-afsprrij,.ov-aandachtrij,.ov-persoon{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #EFE8DD;background:#FBF9F5;border-radius:18px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,background .2s}
+.ov-afsprrij:hover,.ov-aandachtrij:hover,.ov-persoon:hover{border-color:#BFDCD6;background:#fff}
+.ov-afsprrij:focus-visible,.ov-aandachtrij:focus-visible,.ov-persoon:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
+.ov-datumchip{flex:none;display:grid;place-items:center;width:50px;height:54px;border-radius:14px;background:#FDF0E4;color:#B4530F;line-height:1}
+.ov-datumchip b{font:800 21px/1 'Outfit',sans-serif}
+.ov-datumchip small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:-6px}
+.ov-afsprtekst{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ov-afsprtekst b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-afsprtekst small{color:#5E706E;font-size:13.5px}
+.ov-verder{padding:0;overflow:hidden;gap:0}
+.ov-verder-beeld{aspect-ratio:16/9;background:#E9F4F1;overflow:hidden}
+.ov-verder-beeld img{display:block;width:100%;height:100%;object-fit:cover}
+.ov-verder-in{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px}
+.ov-verder-in .p-btn{align-self:flex-start;margin-top:6px}
+.ov-teller{display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#F0862B;color:#fff;font:800 14px/1 inherit}
+.ov-aandachtrij i{flex:none;width:10px;height:10px;border-radius:50%;background:#B9C7C4}
+.ov-aandachtrij.ov-warn i{background:#F0862B}.ov-aandachtrij.ov-info i{background:#2E9C8A}
+.ov-aandachtrij span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ov-aandachtrij b{font-size:15px}.ov-aandachtrij small{color:#5E706E;font-size:13.5px}
+.ov-balk{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#EFE8DD;gap:2px}
+.ov-balk i{display:block;height:100%}
+.ov-tellers{display:flex;gap:16px;flex-wrap:wrap;color:#4F6260;font-size:14px}
+.ov-tellers b{color:#10302F;font:800 18px/1 'Outfit',sans-serif;margin-right:2px}
+.ov-mini{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#DCEFEA;color:#1F5D5A;font:800 13px/1 'Outfit',sans-serif}
+.ov-pnaam{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-coach{flex-direction:row;align-items:center;gap:18px;background:linear-gradient(120deg,#FBF9F5,#EAF5F2);border-style:dashed;border-color:#BFDCD6}
+.ov-coach>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ov-coach-ic{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#1F5D5A;color:#fff}
+.ov-binnenkort{flex:none;font:700 13px/1 inherit;color:#1F5D5A;background:#fff;border:1px solid #BFDCD6;border-radius:999px;padding:9px 14px}
+@media (max-width:640px){.ov-coach{flex-wrap:wrap}.ov-welkom{padding:22px}.ov-avatar{width:58px;height:58px;font-size:21px}}
+@media (prefers-reduced-motion:reduce){.ov-snelknop,.ov-afsprrij,.ov-aandachtrij,.ov-persoon{transition:none}}
 /* lesbeelden */
 .bb-uitleg{background:linear-gradient(150deg,#FFFFFF 60%,#FFF4EA)}
 .bb-stappen{margin:0 0 14px;padding-left:22px;display:flex;flex-direction:column;gap:8px;line-height:1.55}
@@ -449,7 +521,7 @@ input,select,textarea,button{font:inherit}
 .tr-modchip{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4F6260}
 .tr-modchip.mod-werktaal{color:#2167A8}.tr-modchip.mod-veilig-werken{color:#B83A30}.tr-modchip.mod-logistiek{color:#8A4A12}.tr-modchip.mod-schoonmaak{color:#2E8B44}.tr-modchip.mod-afronden{color:#6B4FA8}
 .tr-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.tr-kaart2{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:#FFFFFF;border:1px solid #EAE2D6}
+.tr-kaart2{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;border-radius:26px;background:#FFFFFF;border:1px solid #EAE2D6}
 .tr-kop2{display:flex;gap:14px;align-items:center}
 .tr-kop2 img{width:64px;height:64px;border-radius:16px;background:#F4FAF8;border:1px solid #D6EAE5;padding:6px;box-sizing:border-box}
 .tr-naam2{margin:0;font:700 20px 'Outfit',system-ui,sans-serif}
@@ -931,29 +1003,57 @@ input,select,textarea,button{font:inherit}
 <div class="mp-meldplek"><sc-if value="{{melding}}" hint-placeholder-val="{{ false }}"><p role="alert" class="mp-melding {{melding.soort}}">{{melding.tekst}}</p></sc-if></div>
 
 <sc-if value="{{v.dash}}" hint-placeholder-val="{{ true }}">
-<p class="p-label" style="margin:0 0 8px">Overzicht · {{vandaag}}</p>
-<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:24px">{{groet}}, {{me.voornaam}}</h1>
-<div class="p-grid">
-<section class="p-card" aria-labelledby="mp-afspr">
-<h2 class="p-label" id="mp-afspr" style="margin:0 0 12px">Komende afspraken (14 dagen)</h2>
-<sc-if value="{{afspr.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Geen afspraken in de komende twee weken.</div></sc-if>
-<ul class="p-list"><sc-for list="{{afspr.items}}" as="a" hint-placeholder-count="2"><li class="p-row"><div><p style="margin:0;font-weight:600">{{a.wanneer}} · {{a.titel}}</p><p style="margin:2px 0 0;font-size:14px;color:#4F6260"><button type="button" class="p-linkbtn" onClick="{{a.open}}">{{a.deelnemer}}</button> · {{a.waar}}</p></div><span class="p-pill {{a.cls}}">{{a.statusNaam}}</span></li></sc-for></ul>
-</section>
-<section class="p-card p-dark" aria-labelledby="mp-tel">
-<h2 class="p-label" id="mp-tel" style="margin:0 0 12px">Mijn deelnemers</h2>
-<div class="mp-tellers">
-<div><strong>{{tel.intake}}</strong><span>intake</span></div>
-<div><strong>{{tel.actief}}</strong><span>actief</span></div>
-<div><strong>{{tel.klaar}}</strong><span>afgerond of gestopt</span></div>
+<h1 class="oe-sr" id="mp-titel" tabindex="-1">Overzicht</h1>
+<div class="ov-bento">
+<section class="ov-welkom" aria-label="Welkom">
+<div class="ov-welkom-in">
+<span class="ov-avatar" aria-hidden="true">{{me.init}}</span>
+<div><p class="ov-datum">{{vandaag}}</p><p class="ov-groet">{{groet}}, {{me.voornaam}}</p><p class="ov-rol">{{me.rolNaam}}</p></div>
 </div>
-<button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{naarNieuw}}" style="margin-top:16px">Nieuwe deelnemer</button>
+<div class="ov-stats"><div><b>{{ov.nAfspr}}</b><span>afspraken komende 2 weken</span></div><div><b>{{tel.actief}}</b><span>deelnemers actief</span></div><div><b>{{ov.nAandacht}}</b><span>vragen om aandacht</span></div></div>
+<div class="ov-snel">
+<button type="button" class="ov-snelknop" onClick="{{naarNieuw}}"><span aria-hidden="true">＋</span>Nieuwe deelnemer</button>
+<button type="button" class="ov-snelknop" onClick="{{ov.naarAgenda}}"><span aria-hidden="true">◷</span>Agenda</button>
+<button type="button" class="ov-snelknop" onClick="{{ov.naarTrainingen}}"><span aria-hidden="true">▤</span>Trainingen</button>
+</div>
+</section>
+
+<section class="ov-kaart ov-afspr" aria-labelledby="ov-afspr-t">
+<div class="ov-kop"><h2 id="ov-afspr-t">Aankomende afspraken</h2><button type="button" class="ov-meer" onClick="{{ov.naarAgenda}}">Agenda</button></div>
+<sc-if value="{{ov.geenAfspr}}" hint-placeholder-val="{{ false }}"><p class="ov-leeg">Geen afspraken in de komende twee weken.</p></sc-if>
+<ul class="ov-afsprlijst"><sc-for list="{{ov.afspr}}" as="a" hint-placeholder-count="3"><li><button type="button" class="ov-afsprrij" onClick="{{a.open}}"><span class="ov-datumchip"><b>{{a.dag}}</b><small>{{a.maand}}</small></span><span class="ov-afsprtekst"><b>{{a.titel}}</b><small>{{a.tijd}} · {{a.wie}}<sc-if value="{{a.waar}}" hint-placeholder-val="{{ true }}"> · {{a.waar}}</sc-if></small></span><span class="p-pill {{a.cls}}">{{a.statusNaam}}</span></button></li></sc-for></ul>
+</section>
+
+<section class="ov-kaart ov-verder" aria-labelledby="ov-verder-t">
+<div class="ov-verder-beeld"><img src="{{ov.verder.beeld}}" alt="" width="640" height="640" loading="lazy"></div>
+<div class="ov-verder-in">
+<p class="ov-label" id="ov-verder-t">Hier was je gebleven</p>
+<h2>{{ov.verder.naam}}</h2>
+<p class="ov-sub">{{ov.verder.sub}}</p>
+<button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{ov.verder.open}}">{{ov.verder.label}} →</button>
+</div>
+</section>
+
+<section class="ov-kaart ov-aandacht" aria-labelledby="ov-aandacht-t">
+<div class="ov-kop"><h2 id="ov-aandacht-t">Aandacht nodig</h2><sc-if value="{{ov.heeftAandacht}}" hint-placeholder-val="{{ true }}"><span class="ov-teller">{{ov.nAandacht}}</span></sc-if></div>
+<sc-if value="{{ov.geenAandacht}}" hint-placeholder-val="{{ false }}"><p class="ov-leeg">Alles is bij. Mooi zo.</p></sc-if>
+<ul class="ov-aandachtlijst"><sc-for list="{{ov.aandacht}}" as="x" hint-placeholder-count="3"><li><button type="button" class="ov-aandachtrij ov-{{x.soort}}" onClick="{{x.open}}"><i aria-hidden="true"></i><span><b>{{x.tekst}}</b><small>{{x.sub}}</small></span></button></li></sc-for></ul>
+</section>
+
+<section class="ov-kaart ov-mensen" aria-labelledby="ov-mensen-t">
+<div class="ov-kop"><h2 id="ov-mensen-t">Mijn deelnemers</h2><button type="button" class="ov-meer" onClick="{{naarLijst}}">Alle</button></div>
+<div class="ov-balk" role="img" aria-label="{{tel.intake}} in intake, {{tel.actief}} actief, {{tel.klaar}} afgerond of gestopt"><sc-for list="{{ov.balk}}" as="b" hint-placeholder-count="3"><i style="{{b.stijl}}"></i></sc-for></div>
+<div class="ov-tellers"><span><b>{{tel.intake}}</b> intake</span><span><b>{{tel.actief}}</b> actief</span><span><b>{{tel.klaar}}</b> klaar</span></div>
+<sc-if value="{{lijst.geen}}" hint-placeholder-val="{{ false }}"><p class="ov-leeg">Nog geen deelnemers. Kies "Nieuwe deelnemer".</p></sc-if>
+<ul class="ov-personen"><sc-for list="{{ov.personen}}" as="d" hint-placeholder-count="3"><li><button type="button" class="ov-persoon" onClick="{{d.open}}"><span class="ov-mini" aria-hidden="true">{{d.init}}</span><span class="ov-pnaam">{{d.naam}}</span><span class="p-pill {{d.cls}}">{{d.statusNaam}}</span></button></li></sc-for></ul>
+</section>
+
+<section class="ov-kaart ov-coach" aria-labelledby="ov-coach-t">
+<span class="ov-coach-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+<div><p class="ov-label">In ontwikkeling</p><h2 id="ov-coach-t">AI-gesprekspartner</h2><p class="ov-sub">Deelnemers oefenen straks hier werkgesprekken: opdrachten begrijpen, vragen stellen en melden. Met vertaling naar hun begrijptaal.</p></div>
+<span class="ov-binnenkort">Binnenkort</span>
 </section>
 </div>
-<section class="p-card" style="margin-top:16px" aria-labelledby="mp-recent">
-<div class="mp-kop"><h2 class="p-h2" id="mp-recent">Mijn deelnemers</h2><sc-if value="{{lijst.meer}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{naarLijst}}">Alle {{lijst.n}} bekijken</button></sc-if></div>
-<sc-if value="{{lijst.geen}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Je hebt nog geen deelnemers. Kies "Nieuwe deelnemer" om er een toe te voegen.</div></sc-if>
-<ul class="p-list"><sc-for list="{{lijst.top}}" as="d" hint-placeholder-count="3"><li class="p-row mp-drow"><div><button type="button" class="p-linkbtn" onClick="{{d.open}}">{{d.naam}}</button><p style="margin:2px 0 0;font-size:14px;color:#4F6260">{{d.sub}}</p></div><span class="p-pill {{d.cls}}">{{d.statusNaam}}</span></li></sc-for></ul>
-</section>
 </sc-if>
 
 <sc-if value="{{v.lijst}}" hint-placeholder-val="{{ false }}">
@@ -1323,13 +1423,13 @@ input,select,textarea,button{font:inherit}
 </section>
 
 <h2 class="p-h2" style="margin:22px 0 10px">Stap 2 · Voor iedereen</h2>
-<div class="tr-grid2"><sc-for list="{{tr.basis}}" as="m" hint-placeholder-count="2"><article class="tr-kaart2"><div class="tr-kop2"><img src="{{m.beeld}}" alt="" width="64" height="64"><div><h3 class="tr-naam2">{{m.naam}}</h3><p class="tr-meta2">{{m.meta}}</p></div></div>
-<ol class="tr-leslijst"><sc-for list="{{m.lessen}}" as="l" hint-placeholder-count="4"><li><span>{{l.nr}}</span>{{l.titel}}</li></sc-for></ol>
-<button type="button" class="p-btn p-btn-primary" onClick="{{m.open}}">Open de lessen</button></article></sc-for></div>
+<div class="tr-grid2"><sc-for list="{{tr.basis}}" as="m" hint-placeholder-count="2"><article class="tr-kaart2"><div class="tr-cover"><img src="{{m.beeld}}" alt="" width="640" height="640" loading="lazy"><span class="tr-badge">Voor iedereen</span><span class="tr-nivchip">{{tr.niv}}</span></div><div class="tr-body2"><h3 class="tr-naam2">{{m.naam}}</h3><p class="tr-meta2">{{m.meta}}</p>
+<details class="tr-lesdet"><summary>Bekijk de lessen</summary><ol class="tr-leslijst"><sc-for list="{{m.lessen}}" as="l" hint-placeholder-count="4"><li><span>{{l.nr}}</span>{{l.titel}}</li></sc-for></ol></details>
+<button type="button" class="p-btn p-btn-primary" onClick="{{m.open}}">Open de lessen →</button></div></article></sc-for></div>
 <h2 class="p-h2" style="margin:22px 0 4px">Sectoren</h2><p class="mp-uitleg" style="margin:0 0 10px">Alleen als de deelnemer in die sector geplaatst wordt. De beheerder vinkt de sector aan bij de deelnemer (tabblad Trainingen → Oefenplan).</p>
-<div class="tr-grid2"><sc-for list="{{tr.sector}}" as="m" hint-placeholder-count="2"><article class="tr-kaart2"><div class="tr-kop2"><img src="{{m.beeld}}" alt="" width="64" height="64"><div><h3 class="tr-naam2">{{m.naam}}</h3><p class="tr-meta2">{{m.meta}}</p></div></div>
-<ol class="tr-leslijst"><sc-for list="{{m.lessen}}" as="l" hint-placeholder-count="4"><li><span>{{l.nr}}</span>{{l.titel}}</li></sc-for></ol>
-<button type="button" class="p-btn p-btn-primary" onClick="{{m.open}}">Open de lessen</button></article></sc-for></div>
+<div class="tr-grid2"><sc-for list="{{tr.sector}}" as="m" hint-placeholder-count="2"><article class="tr-kaart2"><div class="tr-cover"><img src="{{m.beeld}}" alt="" width="640" height="640" loading="lazy"><span class="tr-badge">Sector</span><span class="tr-nivchip">{{tr.niv}}</span></div><div class="tr-body2"><h3 class="tr-naam2">{{m.naam}}</h3><p class="tr-meta2">{{m.meta}}</p>
+<details class="tr-lesdet"><summary>Bekijk de lessen</summary><ol class="tr-leslijst"><sc-for list="{{m.lessen}}" as="l" hint-placeholder-count="4"><li><span>{{l.nr}}</span>{{l.titel}}</li></sc-for></ol></details>
+<button type="button" class="p-btn p-btn-primary" onClick="{{m.open}}">Open de lessen →</button></div></article></sc-for></div>
 <details class="tr-binnenkort"><summary>Andere trainingen (lessen in voorbereiding)</summary><div class="tr-chips"><sc-for list="{{tr.binnenkort}}" as="b" hint-placeholder-count="4"><button type="button" class="wd-chip" onClick="{{b.open}}">{{b.naam}}</button></sc-for></div></details>
 </sc-if>
 </sc-if>
@@ -2378,6 +2478,7 @@ async lmOpslaan() {
   if (ok) this.setState({ lmForm: null });
 }
 openModule(id, niv) {
+  try { localStorage.setItem('vg-laatst', JSON.stringify({ id, niv: niv || 'A1', t: Date.now() })); } catch (e) {}
   this.setState({ view: 'module', modSel: id, modTab: 'leerpad', wNiv: niv || 'A1', lpNiv: niv || 'A1', oefNiv: niv || this.state.oefNiv || 'A1', lpOpen: null, ibDeel: 'vragen', ldForm: null, lmForm: null, ibForm: null, melding: null });
   setTimeout(() => { const h = document.getElementById('mp-titel'); if (h) h.focus(); }, 60);
 }
@@ -2741,7 +2842,7 @@ const routeCodes = (n) => { const basis = lesModules.filter(m => m.groep !== 'se
 let trDagen = st.trDagen; if (!trDagen) { try { trDagen = Number(localStorage.getItem('vg-trdagen')) || 4; } catch (e) { trDagen = 4; } } trDagen = trDagen === 3 ? 3 : 4;
 const weken = n => Math.ceil(routeCodes(n).length / lesPerWeek(trDagen, n)) + afrondWeken(n);
 const KORT = { werktaal: 'Werktaal', 'veilig-werken': 'Veilig werken', logistiek: 'Logistiek', schoonmaak: 'Schoonmaak' };
-const MOD_BEELD = { werktaal: 'overleg', 'veilig-werken': 'waarschuwing', logistiek: 'stelling', schoonmaak: 'kar' };
+const MOD_BEELD = { werktaal: 'overleg', 'veilig-werken': 'hesje', logistiek: 'stelling', schoonmaak: 'kar' };
 const trModNaam = id => KORT[id] || (st.cat.find(m => m.id === id) || {}).naam || id;
 const trKaart = m => { const cs = lesCodes(m.id, trNiv); const min = minuten(cs);
   return { naam: m.naam, voor: m.voor_wie || '', meta: cs.length + (cs.length === 1 ? ' les' : ' lessen') + ' · ± ' + Math.round(min / 5) * 5 + ' minuten', beeld: MOD_BEELD[m.id] ? LSN.picto(MOD_BEELD[m.id]) : (cs.length ? LSN.beeld(cs[0]) : ''),
@@ -2999,11 +3100,32 @@ const ib = { magBeheren: isBeheerder, startNodig: !!(isBeheerder && OS && modM &
   beeldWeg: () => this.setState({ ibForm: Object.assign({}, this.state.ibForm, { beeldWeg: true, afbeelding: null, bestand: null }) }),
   annuleer: () => this.setState({ ibForm: null }),
   opslaan: (e) => { if (e && e.preventDefault) e.preventDefault(); this.ibOpslaan(); } };
+/* ---- Overzicht (bento) ---- */
+const OV_MAAND = new Intl.DateTimeFormat('nl-NL', { month: 'short' });
+const OV_NAAM = { werktaal: 'Werktaal', 'veilig-werken': 'Veilig werken', logistiek: 'Logistiek', schoonmaak: 'Schoonmaak' };
+const OV_BEELD = { werktaal: 'overleg', 'veilig-werken': 'hesje', logistiek: 'stelling', schoonmaak: 'kar' };
+const OVL = window.LESSEN;
+const ovAfspr = st.afspraken.slice(0, 4).map(a => { const t = new Date(a.start); const [sn, cls] = AFSPR[a.status] || [a.status, 'p-mute'];
+  return { dag: String(t.getDate()), maand: OV_MAAND.format(t).replace('.', ''), tijd: TIJDFMT.format(t), titel: a.titel, wie: naamVan[a.deelnemer_id] || '', waar: a.online ? 'Online' : (a.locatie || ''), statusNaam: sn, cls, open: () => this.open(a.deelnemer_id) }; });
+const ovVerder = (() => { let l = null; try { l = JSON.parse(localStorage.getItem('vg-laatst') || 'null'); } catch (e) {}
+  const id = l && l.id && OVL && OVL.heeftModule(l.id) ? l.id : 'werktaal'; const niv = (l && l.niv) || 'A1'; const n = OVL ? OVL.codes(id, niv).length : 0;
+  return { naam: OV_NAAM[id] || id, niv, nieuw: !l, sub: n + (n === 1 ? ' les' : ' lessen') + ' op ' + niv, beeld: OVL && OV_BEELD[id] ? OVL.picto(OV_BEELD[id]) : '', open: () => this.openModule(id, niv), label: l ? 'Ga verder' : 'Begin hier' }; })();
+const ovMetAfspr = new Set(st.afspraken.map(a => a.deelnemer_id));
+const ovAandacht = [].concat(
+  st.afspraken.filter(a => a.status === 'wijziging_aangevraagd').map(a => ({ soort: 'warn', tekst: (naamVan[a.deelnemer_id] || 'Een deelnemer') + ' wil een afspraak wijzigen', sub: a.titel, open: () => this.open(a.deelnemer_id) })),
+  st.deelnemers.filter(d => d.status === 'intake').map(d => ({ soort: 'info', tekst: d.naam + ' wacht op de intake', sub: 'Plan het intakegesprek', open: () => this.open(d.id) })),
+  st.deelnemers.filter(d => d.status === 'actief' && !ovMetAfspr.has(d.id)).map(d => ({ soort: 'mute', tekst: 'Geen afspraak gepland met ' + d.naam, sub: 'Komende 14 dagen', open: () => this.open(d.id) }))
+).slice(0, 5);
+const ovTot = Math.max(1, tel.intake + tel.actief + tel.klaar);
+const ov = { nAfspr: st.afspraken.length, heeftAandacht: ovAandacht.length > 0, afspr: ovAfspr, geenAfspr: !ovAfspr.length, verder: ovVerder, aandacht: ovAandacht, geenAandacht: !ovAandacht.length, nAandacht: ovAandacht.length,
+  balk: [['intake', tel.intake, '#F0862B'], ['actief', tel.actief, '#2E9C8A'], ['klaar', tel.klaar, '#B9C7C4']].map(([k, n, c]) => ({ k, n, stijl: 'width:' + (n / ovTot * 100) + '%;background:' + c })),
+  personen: st.deelnemers.slice(0, 4).map(d => { const [sn, cls] = STATUS[d.status] || [d.status, 'p-mute']; return { init: d.naam.split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase(), naam: d.naam, statusNaam: sn, cls, open: () => this.open(d.id) }; }),
+  naarAgenda: () => this.naar('agenda'), naarTrainingen: () => this.naar('trainingen') };
 return {
   s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
   vandaag: DAGFMT.format(new Date()), groet: groet(),
   nav: nav.map(([id, label, icon]) => ({ label, icon, current: (st.view === id || (id === 'lijst' && (st.view === 'nieuw' || st.view === 'deelnemer')) || (id === 'trainingen' && (st.view === 'module' || st.view === 'beelden'))) ? 'page' : undefined, go: () => this.naar(id) })),
-  afspr: { geen: !afsprItems.length, items: afsprItems }, tel,
+  afspr: { geen: !afsprItems.length, items: afsprItems }, tel, ov,
   lijst: { top: alle.slice(0, 5), meer: alle.length > 5, n: alle.length, geen: !alle.length, gefilterd, geenGevonden: !gefilterd.length, leegTekst: z ? 'Geen deelnemer gevonden met deze naam.' : 'Je hebt nog geen deelnemers.' },
   zoek: st.zoek, opZoek: e => this.setState({ zoek: e.target.value }),
   f: st.f, op: { naam: veld('naam'), status: veld('status'), fase: veld('fase'), focus: veld('focus'), werk: veld('werk'), start: veld('start'), telefoon: veld('telefoon'), email: veld('email'), opdrachtgever: veld('opdrachtgever') },
