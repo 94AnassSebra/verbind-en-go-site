@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#082625">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%231F5D5A%22/%3E%3Cpath d=%22M4 12h6l2-5 3 10 2-5h3%22 stroke=%22white%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E">
+<title>Werkvloer Quest · Verbind&amp;GO</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{--petrol:#0D3534;--petrol2:#1F5D5A;--teal:#2E9C8A;--mint:#9FD3C8;--or:#F0862B;--or2:#FFB067;--ink:#F4FBF9;--ink2:#BFD9D3;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--line:rgba(255,255,255,.14);--goed:#3DDC97;--fout:#FF6B6B;--r:26px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#061C1B;color:var(--ink);font:500 17px/1.5 'Figtree',system-ui,-apple-system,'Segoe UI','Noto Sans','Noto Sans Ethiopic','Noto Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;overflow-x:hidden}
+.aurora{position:fixed;inset:-20vmax;z-index:0;pointer-events:none;filter:blur(60px);opacity:.75}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;mix-blend-mode:screen;animation:drijf 26s ease-in-out infinite alternate}
+.aurora i:nth-child(1){left:5%;top:0;background:radial-gradient(closest-side,rgba(46,156,138,.55),transparent)}
+.aurora i:nth-child(2){right:0;top:20%;background:radial-gradient(closest-side,rgba(240,134,43,.35),transparent);animation-duration:32s}
+.aurora i:nth-child(3){left:25%;bottom:0;background:radial-gradient(closest-side,rgba(31,93,90,.7),transparent);animation-duration:22s}
+@keyframes drijf{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.8) 1px,transparent 1px);background-size:3px 3px}
+.app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.merk{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.merk b{font:800 18px/1 'Outfit',sans-serif;letter-spacing:-.01em}
+.merk small{display:block;font-size:12px;color:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--petrol2));box-shadow:0 0 0 1px var(--line),0 8px 24px -8px rgba(46,156,138,.8)}
+.pil{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);font-weight:700;font-size:15px;color:var(--ink)}
+.pil .em{font-size:17px}
+select.pil{appearance:none;cursor:pointer;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 16px) 17px,calc(100% - 11px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+select.pil option{color:#10302F}
+button{font:inherit;color:inherit}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border:0;border-radius:18px;cursor:pointer;font:800 17px/1 'Outfit',sans-serif;letter-spacing:.01em;transition:transform .15s,box-shadow .2s,background .2s}
+.knop:active{transform:scale(.97)}
+.knop-or{background:linear-gradient(135deg,var(--or2),var(--or));color:#2A1405;box-shadow:0 10px 30px -10px rgba(240,134,43,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.knop-glas{background:var(--glass2);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(12px)}
+.knop-klein{min-height:42px;padding:0 15px;font-size:15px;border-radius:14px}
+:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.oe-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:'Outfit',sans-serif;margin:0;letter-spacing:-.015em}
+.held{display:grid;gap:18px;margin:6px 0 26px}
+@media(min-width:900px){.held{grid-template-columns:1.3fr 1fr;align-items:end}}
+.held h1{font-size:clamp(40px,7vw,76px);line-height:.95;font-weight:800}
+.held h1 span{background:linear-gradient(90deg,var(--mint),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.held p{margin:12px 0 0;color:var(--ink2);max-width:52ch;font-size:18px}
+.rang{padding:18px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);display:grid;gap:10px}
+.rang-top{display:flex;align-items:center;gap:14px}
+.medaille{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,rgba(240,134,43,.3),rgba(46,156,138,.3));border:1px solid var(--line)}
+.rang b{font:800 21px/1.1 'Outfit',sans-serif;display:block}
+.rang small{color:var(--ink2);font-size:14px}
+.balk{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.balk i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.label{font:800 12.5px/1 'Figtree',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin:0 0 12px}
+.routes{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.route{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;padding:16px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);cursor:pointer;text-align:left;background:#0B2A29;isolation:isolate;transition:transform .25s,box-shadow .25s}
+.route img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.route::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,28,27,0) 25%,rgba(6,28,27,.92) 85%)}
+.route:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+.route:hover img{transform:scale(1.06)}
+.route h3{font-size:22px;font-weight:800}
+.route .sterren{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--ink2)}
+.route .sterren b{color:var(--or2)}
+.route .mini{height:6px;margin-top:10px}
+/* kaart */
+.kaartkop{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.kaartkop h2{font-size:clamp(30px,5vw,46px);font-weight:800;margin-right:auto}
+.werelden{display:grid;gap:14px}
+.wereld{padding:18px 18px 22px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.wereld-kop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.nivtag{min-width:54px;height:40px;padding:0 10px;display:grid;place-items:center;border-radius:14px;font:800 18px/1 'Outfit',sans-serif;background:linear-gradient(135deg,var(--or2),var(--or));color:#2A1405}
+.wereld-kop b{font:800 19px/1.2 'Outfit',sans-serif;display:block}
+.wereld-kop small{color:var(--ink2);font-size:14px}
+.pad{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pad::before{content:"";position:absolute;left:12%;right:12%;top:38px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 10px,transparent 10px 18px)}
+.station{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;padding:0}
+.station .bol{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:800 18px/1 'Outfit',sans-serif;background:radial-gradient(circle at 30% 30%,#2A6D69,#0F3D3B);border:2px solid rgba(255,255,255,.2);box-shadow:0 10px 24px -12px #000;transition:transform .2s}
+.station:hover .bol{transform:scale(1.07)}
+.station.gedaan .bol{background:radial-gradient(circle at 30% 30%,#3FC3AC,#1F7A74);border-color:var(--mint)}
+.station.volgende .bol{background:radial-gradient(circle at 30% 30%,#FFB067,#E06F15);color:#2A1405;border-color:#FFD3A8;animation:puls 1.8s ease-in-out infinite}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(240,134,43,.55)}50%{box-shadow:0 0 0 14px rgba(240,134,43,0)}}
+.station small{color:var(--ink2);font-size:13px}
+.station .st{font-size:15px;letter-spacing:1px;color:var(--or2);min-height:18px}
+.station .st i{font-style:normal;opacity:.3}.station .st i.aan{opacity:1}
+/* spel */
+.spelkop{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.stippen{display:flex;gap:6px;flex:1;justify-content:center}
+.stippen i{width:22px;height:8px;border-radius:99px;background:rgba(255,255,255,.15);transition:background .3s,width .3s}
+.stippen i.goed{background:var(--goed)}.stippen i.half{background:var(--or2)}.stippen i.mis{background:var(--fout)}.stippen i.nu{width:36px;background:var(--ink)}
+.combo{display:inline-flex;align-items:center;gap:6px;font:800 15px/1 'Outfit',sans-serif;color:var(--or2);min-width:64px;justify-content:flex-end}
+.kaart{position:relative;padding:clamp(18px,3vw,30px);border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(159,211,200,.14);color:var(--mint);font-weight:700;font-size:15px}
+.vraag{font:800 clamp(28px,4.4vw,46px)/1.12 'Outfit',sans-serif;margin:14px 0 6px}
+.vert{margin:8px 0 0;padding:12px 14px;border-radius:16px;background:rgba(240,134,43,.12);border:1px dashed rgba(255,176,103,.45);color:#FFE2C7;font-size:18px;line-height:1.5}
+.vert small{display:block;margin-top:6px;font-size:12.5px;color:#E8BD95}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.tool{min-height:44px;padding:0 15px;border-radius:14px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.tool[aria-pressed="true"]{background:rgba(240,134,43,.2);border-color:var(--or2)}
+.tool:disabled{opacity:.45;cursor:not-allowed}
+.opties{display:grid;gap:12px}
+.opties.beeld{grid-template-columns:repeat(3,minmax(0,1fr))}
+.optie{position:relative;display:flex;align-items:center;gap:14px;min-height:68px;padding:14px 16px;text-align:left;border-radius:22px;border:2px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;font-size:19px;font-weight:600;transition:transform .15s,border-color .2s,background .2s}
+.optie:hover:not(:disabled){border-color:var(--mint);background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.optie .lt{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);font:800 17px/1 'Outfit',sans-serif}
+.optie .vt{display:block;font-size:15px;color:#FFD3A8;font-weight:500;margin-top:3px}
+.opties.beeld .optie{padding:0;aspect-ratio:1/1;overflow:hidden;display:block}
+.opties.beeld .optie img{width:100%;height:100%;object-fit:cover;display:block}
+.opties.beeld .optie .lt{position:absolute;left:10px;top:10px;background:rgba(6,28,27,.75);backdrop-filter:blur(6px)}
+.optie.goed{border-color:var(--goed);background:rgba(61,220,151,.16);box-shadow:0 0 0 6px rgba(61,220,151,.15),0 0 40px -6px rgba(61,220,151,.6)}
+.optie.goed .lt{background:var(--goed);color:#052;}
+.optie.fout{border-color:var(--fout);background:rgba(255,107,107,.12)}
+.optie.fout .lt{background:var(--fout);color:#300}
+.optie.dim{opacity:.4}
+.optie:disabled{cursor:default}
+.schud{animation:schud .45s}
+@keyframes schud{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.sheet{margin-top:16px;padding:18px;border-radius:22px;display:grid;gap:8px;animation:op .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes op{from{opacity:0;transform:translateY(14px)}}
+.sheet.ok{background:linear-gradient(135deg,rgba(61,220,151,.18),rgba(46,156,138,.12));border:1px solid rgba(61,220,151,.4)}
+.sheet.nee{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.35)}
+.sheet.hint{background:rgba(240,134,43,.12);border:1px solid rgba(255,176,103,.4)}
+.sheet b{font:800 21px/1.2 'Outfit',sans-serif}
+.sheet span{color:var(--ink2)}
+.sheet .knop{justify-self:start;margin-top:6px}
+.xpvlieg{position:fixed;z-index:30;pointer-events:none;font:800 24px/1 'Outfit',sans-serif;color:var(--or2);text-shadow:0 4px 16px rgba(0,0,0,.6);animation:vlieg 1s ease-out forwards}
+@keyframes vlieg{to{transform:translateY(-70px);opacity:0}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+/* uitslag */
+.uitslag{text-align:center;display:grid;gap:14px;justify-items:center}
+.grootster{display:flex;gap:10px;font-size:62px;line-height:1}
+.grootster i{font-style:normal;filter:grayscale(1) opacity(.25);transform:scale(.6);transition:all .5s cubic-bezier(.3,1.6,.5,1)}
+.grootster i.aan{filter:none;transform:scale(1)}
+.uitslag h2{font-size:clamp(32px,5vw,50px);font-weight:800}
+.tegels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:560px}
+.tegel{padding:14px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+.tegel b{display:block;font:800 30px/1 'Outfit',sans-serif}
+.tegel small{color:var(--ink2);font-size:13.5px}
+.mislijst{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;max-width:640px;text-align:left}
+.mislijst li{padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.mislijst b{display:block}.mislijst span{color:var(--goed);font-weight:700}.mislijst small{display:block;color:var(--ink2)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.voet{margin-top:26px;color:var(--ink2);font-size:13.5px;text-align:center}
+.voet a{color:var(--mint)}
+@media(max-width:560px){.opties.beeld{gap:8px}.optie{font-size:17px;min-height:60px}.station .bol{width:60px;height:60px;font-size:15px}.pad::before{top:30px}.app{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){.aurora i,.station.volgende .bol{animation:none}.schud{animation:none}.route,.route img,.optie,.knop{transition:none}.sheet{animation:none}}
+[dir=rtl]{text-align:right}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<div class="app">
+<header class="top">
+<a class="merk" href="../../mijn-portaal.html"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l2-5 3 10 2-5h3"/></svg></span><span><b>Werkvloer Quest</b><small>Verbind&amp;GO</small></span></a>
+<span class="pil" title="Punten"><span class="em" aria-hidden="true">⚡</span><span id="xp">0</span><span class="oe-sr">punten</span></span>
+<span class="pil" title="Langste reeks goed"><span class="em" aria-hidden="true">🔥</span><span id="best">0</span><span class="oe-sr">langste reeks</span></span>
+<label class="oe-sr" for="taal">Mijn begrijptaal</label>
+<select id="taal" class="pil"><option value="">🌐 Mijn taal</option></select>
+<button type="button" class="pil" id="geluid" aria-pressed="true" title="Geluid aan of uit">🔊<span class="oe-sr">Geluid</span></button>
+</header>
+<main id="scherm" tabindex="-1"></main>
+<p class="voet">Oefenen, geen officiële toets. Vertalingen zijn gemaakt met AI en nog niet door een moedertaalspreker nagekeken. <a href="../../mijn-portaal.html">Terug naar het portaal</a></p>
+</div>
+<div class="confetti" aria-hidden="true"><canvas id="conf"></canvas></div>
+<div class="oe-sr" aria-live="polite" id="live"></div>
+<script src="../werkvragen-v1.js?v=1"></script>
+<script src="../werkvragen-vertaling-v1.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var WQ=window.WERKVRAGEN, VT=window.WERKVRAGEN_VERTALING||{t:{},talen:{}};
+var NIV=['A0','A1','A2','B1'], NIVNAAM={A0:'Aanwijzen',A1:'Kort reageren',A2:'Afspraken en volgorde',B1:'Overleggen'};
+var COVER={L:'L-A0-01',H:'H-A0-11',Z:'Z-A0-12',S:'S-A0-40',T:'T-A0-17'};
+var RANGEN=[[0,'Starter','🌱'],[600,'Nieuwe collega','👷'],[2000,'Vaste kracht','💪'],[4500,'Teamspeler','🤝'],[8000,'Werkvloer-pro','🏆'],[13000,'Meester','👑']];
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s){return document.querySelector(s)}, scherm=$('#scherm'), live=$('#live');
+var alle={}; WQ.vragen.forEach(function(q){alle[q[0]]=q});
+var opslag; try{opslag=JSON.parse(localStorage.getItem('vg-quest-v1')||'null')}catch(e){}
+opslag=opslag||{xp:0,best:0,st:{},taal:'',geluid:true};
+var bewaar=function(){try{localStorage.setItem('vg-quest-v1',JSON.stringify(opslag))}catch(e){}};
+var param=new URLSearchParams(location.search); if(param.get('taal'))opslag.taal=param.get('taal');
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var van=function(r,n){return WQ.vragen.filter(function(q){return q[0].indexOf(r+'-'+n+'-')===0})};
+var img=function(f){return '../werkvragen/'+f};
+var rang=function(xp){var r=RANGEN[0],v=null;for(var i=0;i<RANGEN.length;i++){if(xp>=RANGEN[i][0]){r=RANGEN[i];v=RANGEN[i+1]||null}}return{r:r,v:v}};
+var sterOm=function(n){return n>=9?3:n>=7?2:n>=5?1:0};
+var routeSter=function(r){var s=0;NIV.forEach(function(n){for(var b=0;b<4;b++)s+=opslag.st[r+'-'+n+'-'+b]||0});return s};
+/* taal */
+var tsel=$('#taal'); Object.keys(VT.talen||{}).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=VT.talen[k][0];tsel.appendChild(o)});
+tsel.value=opslag.taal||''; tsel.onchange=function(){opslag.taal=tsel.value;bewaar();if(spel)toonVraag()};
+var vertVan=function(id){var t=opslag.taal;return t&&VT.t[t]&&VT.t[t][id]||null};
+/* geluid */
+var ctx=null; var gk=$('#geluid'); var zetGk=function(){gk.setAttribute('aria-pressed',String(!!opslag.geluid));gk.firstChild.textContent=opslag.geluid?'🔊':'🔇'}; zetGk();
+gk.onclick=function(){opslag.geluid=!opslag.geluid;bewaar();zetGk()};
+var toon=function(fr,d,t,type,vol){if(!opslag.geluid)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.value=fr;g.gain.setValueAtTime(0,ctx.currentTime+t);g.gain.linearRampToValueAtTime(vol||.12,ctx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+d);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+d+.05)}catch(e){}};
+var tGoed=function(c){var b=523+Math.min(c,6)*40;toon(b,.18,0);toon(b*1.25,.18,.09);toon(b*1.5,.3,.18)};
+var tFout=function(){toon(220,.25,0,'triangle',.1);toon(180,.3,.12,'triangle',.08)};
+var tWin=function(){[523,659,784,1046].forEach(function(f,i){toon(f,.35,i*.12)})};
+/* stem */
+var stem=function(tekst,lang){try{var s=window.speechSynthesis;if(!s)return;s.cancel();var u=new SpeechSynthesisUtterance(tekst);var v=(s.getVoices()||[]).find(function(x){return new RegExp('^'+(lang||'nl'),'i').test(x.lang)});if(!v&&lang)return false;if(v){u.voice=v;u.lang=v.lang}else u.lang='nl-NL';u.rate=lang?0.9:0.85;s.speak(u);return true}catch(e){return false}};
+/* confetti */
+var cv=$('#conf'),cc=cv.getContext('2d'),deeltjes=[],raf=0;
+var maat=function(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'};maat();addEventListener('resize',maat);
+var knal=function(x,y,n){if(reduce)return;var K=['#3DDC97','#FFB067','#9FD3C8','#F0862B','#FFFFFF'];for(var i=0;i<(n||40);i++){var a=Math.random()*Math.PI*2,s=4+Math.random()*7;deeltjes.push({x:x*devicePixelRatio,y:y*devicePixelRatio,vx:Math.cos(a)*s*devicePixelRatio,vy:(Math.sin(a)*s-5)*devicePixelRatio,r:(3+Math.random()*4)*devicePixelRatio,k:K[i%K.length],l:60+Math.random()*30,rot:Math.random()*6})}if(!raf)raf=requestAnimationFrame(stap)};
+var stap=function(){cc.clearRect(0,0,cv.width,cv.height);deeltjes=deeltjes.filter(function(p){return p.l>0});deeltjes.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35*devicePixelRatio;p.vx*=.98;p.l--;p.rot+=.2;cc.save();cc.translate(p.x,p.y);cc.rotate(p.rot);cc.globalAlpha=Math.min(1,p.l/30);cc.fillStyle=p.k;cc.fillRect(-p.r,-p.r/2,p.r*2,p.r);cc.restore()});raf=deeltjes.length?requestAnimationFrame(stap):0};
+var vlieg=function(el,tekst){var b=el.getBoundingClientRect(),d=document.createElement('div');d.className='xpvlieg';d.textContent=tekst;d.style.left=(b.left+b.width/2-20)+'px';d.style.top=(b.top+10)+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},1000)};
+var tel=function(){$('#xp').textContent=opslag.xp.toLocaleString('nl-NL');$('#best').textContent=opslag.best};
+var focusKop=function(){setTimeout(function(){var h=scherm.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}scrollTo({top:0,behavior:reduce?'auto':'smooth'})},30)};
+/* schermen */
+var spel=null, keuze=null;
+function home(){spel=null;tel();var rg=rang(opslag.xp),pct=rg.v?Math.round((opslag.xp-rg.r[0])/(rg.v[0]-rg.r[0])*100):100;
+ var h='<section class="held"><div><p class="label">800 vragen · 5 werkplekken · A0 tot B1</p><h1>Werkvloer <span>Quest</span></h1><p>Kies je werkplek. Speel stations van 10 vragen. Verdien sterren en punten en word Werkvloer-pro.</p></div>'+
+ '<div class="rang" role="group" aria-label="Jouw rang"><div class="rang-top"><span class="medaille" aria-hidden="true">'+rg.r[2]+'</span><div><b>'+esc(rg.r[1])+'</b><small>'+(rg.v?('Nog '+(rg.v[0]-opslag.xp).toLocaleString('nl-NL')+' punten tot '+esc(rg.v[1])):'Hoogste rang bereikt')+'</small></div></div><div class="balk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="Voortgang naar volgende rang"><i style="width:'+pct+'%"></i></div></div></section>'+
+ '<h2 class="label" style="font-size:12.5px">Kies je werkplek</h2><div class="routes">';
+ Object.keys(WQ.routes).forEach(function(r){var c=alle[COVER[r]],s=routeSter(r);h+='<button type="button" class="route" data-r="'+r+'"><img src="'+img(c[3][c[4]])+'" alt="" loading="lazy"><h3>'+esc(WQ.routes[r])+'</h3><span class="sterren"><b>★ '+s+'</b> van 48 sterren</span><div class="balk mini"><i style="width:'+Math.round(s/48*100)+'%"></i></div></button>'});
+ scherm.innerHTML=h+'</div>';scherm.querySelectorAll('.route').forEach(function(b){b.onclick=function(){kaart(b.dataset.r)}});focusKop()}
+function kaart(r){spel=null;keuze=r;tel();var h='<div class="kaartkop"><button type="button" class="knop knop-glas knop-klein" id="terug">← Werkplekken</button><h2>'+esc(WQ.routes[r])+'</h2><span class="pil">★ '+routeSter(r)+' / 48</span></div><div class="werelden">';
+ NIV.forEach(function(n){var q=van(r,n),blok=Math.ceil(q.length/10),volgende=-1;for(var b=0;b<blok;b++){if(!opslag.st.hasOwnProperty(r+'-'+n+'-'+b)){volgende=b;break}}
+  h+='<section class="wereld" aria-label="Niveau '+n+'"><div class="wereld-kop"><span class="nivtag">'+n+'</span><div><b>'+NIVNAAM[n]+'</b><small>'+(n==='A0'?'Luister en wijs de foto aan.':'Lees of luister en kies de beste reactie.')+'</small></div></div><div class="pad">';
+  for(var b2=0;b2<blok;b2++){var k=r+'-'+n+'-'+b2,s=opslag.st[k],gd=opslag.st.hasOwnProperty(k);
+   h+='<button type="button" class="station'+(gd?' gedaan':'')+(b2===volgende?' volgende':'')+'" data-n="'+n+'" data-b="'+b2+'" aria-label="Station '+(b2+1)+', vraag '+(b2*10+1)+' tot '+Math.min(q.length,b2*10+10)+(gd?', '+s+' van 3 sterren':'')+'"><span class="bol">'+(b2+1)+'</span><span class="st" aria-hidden="true">'+[0,1,2].map(function(i){return '<i class="'+(gd&&i<s?'aan':'')+'">★</i>'}).join('')+'</span><small>'+(b2*10+1)+'–'+Math.min(q.length,b2*10+10)+'</small></button>'}
+  h+='</div></section>'});
+ scherm.innerHTML=h+'</div>';$('#terug').onclick=home;scherm.querySelectorAll('.station').forEach(function(b){b.onclick=function(){start(r,b.dataset.n,+b.dataset.b)}});focusKop()}
+function start(r,n,b,ids){var lijst=ids||van(r,n).slice(b*10,b*10+10).map(function(q){return q[0]});spel={r:r,n:n,b:b,ids:lijst,i:0,pog:{},combo:0,maxCombo:0,xp:0,vertAan:!!opslag.taal,herkans:!!ids};toonVraag()}
+function toonVraag(){var s=spel,id=s.ids[s.i],q=alle[id],pog=s.pog[id]||[],goed=q[4],a0=s.n==='A0';
+ var opgelost=pog.indexOf(goed)>=0||pog.length>=2, vt=vertVan(id), rtl=opslag.taal&&VT.talen[opslag.taal]&&VT.talen[opslag.taal][1]==='rtl';
+ var h='<div class="spelkop"><button type="button" class="knop knop-glas knop-klein" id="stop" aria-label="Stoppen en terug naar de kaart">✕</button><div class="stippen" aria-hidden="true">'+s.ids.map(function(x,k){var p=s.pog[x]||[],g=alle[x][4],c=k===s.i?'nu':(p.length?(p[0]===g?'goed':(p.indexOf(g)>=0?'half':'mis')):'');return '<i class="'+c+'"></i>'}).join('')+'</div><span class="combo" aria-label="Reeks goed: '+s.combo+'">'+(s.combo>1?'🔥 ×'+s.combo:'')+'</span></div>'+
+ '<section class="kaart" aria-labelledby="vraagkop"><span class="chip">'+esc(WQ.routes[s.r])+' · '+s.n+' · '+(s.i+1)+'/'+s.ids.length+'</span>'+
+ '<p style="margin:14px 0 0;font-size:19px;color:var(--ink2)">'+esc(q[1])+'</p><h2 class="vraag" id="vraagkop">'+esc(q[2])+'</h2>'+
+ (s.vertAan&&vt?'<p class="vert" lang="'+opslag.taal+'"'+(rtl?' dir="rtl"':'')+'>'+esc(vt[0])+'<br><strong>'+esc(vt[1])+'</strong><small dir="ltr">'+esc(VT.talen[opslag.taal][0])+' · AI-vertaling, nog niet nagekeken</small></p>':'')+
+ (s.vertAan&&!vt&&opslag.taal?'<p class="vert">Deze vraag is nog niet vertaald. <small>Vertalingen voor alle vragen volgen.</small></p>':'')+
+ '<div class="tools"><button type="button" class="tool" id="lees">🔊 Voorlezen</button><button type="button" class="tool" id="vt" aria-pressed="'+(s.vertAan?'true':'false')+'"'+(opslag.taal?'':' title="Kies eerst je taal bovenaan"')+'>🌐 In mijn taal</button>'+(vt?'<button type="button" class="tool" id="leesvt">🔊 Lees vertaling voor</button>':'')+'</div>'+
+ '<div class="opties'+(a0?' beeld':'')+'" role="group" aria-label="Kies het goede antwoord">';
+ q[3].forEach(function(o,k){var gek=pog.indexOf(k)>=0,cls=opgelost?(k===goed?'goed':(gek?'fout':'dim')):(gek?'fout':'');
+  h+='<button type="button" class="optie '+cls+'" data-k="'+k+'"'+(opgelost||gek?' disabled':'')+' aria-label="'+(a0?'Foto '+'ABC'[k]:'ABC'[k]+': '+esc(o))+(cls==='goed'?', goed':cls==='fout'?', fout':'')+'"><span class="lt" aria-hidden="true">'+'ABC'[k]+'</span>'+(a0?'<img src="'+img(o)+'" alt="">':'<span>'+esc(o)+'</span>')+'</button>'});
+ h+='</div><div id="fb"></div></section>';scherm.innerHTML=h;
+ $('#stop').onclick=function(){if(s.i===0&&!Object.keys(s.pog).length||confirm('Stoppen? Je voortgang in dit station gaat verloren.'))kaart(s.r)};
+ $('#lees').onclick=function(){stem(q[1]+' '+q[2]+(a0?'':'. '+q[3].map(function(o,k){return 'ABC'[k]+'. '+o}).join('. ')))};
+ $('#vt').onclick=function(){if(!opslag.taal){tsel.focus();live.textContent='Kies eerst je taal bovenaan.';return}s.vertAan=!s.vertAan;toonVraag()};
+ if(vt)$('#leesvt').onclick=function(){var ok=stem(vt[0]+' '+vt[1],opslag.taal);if(ok===false)live.textContent='Dit apparaat kan deze taal niet voorlezen.'};
+ scherm.querySelectorAll('.optie').forEach(function(b){b.onclick=function(){kies(+b.dataset.k,b)}});
+ var fb=$('#fb');
+ if(opgelost){var l=pog[pog.length-1]===goed,eerst=pog.length===1&&l;
+  fb.innerHTML='<div class="sheet '+(l?'ok':'nee')+'" role="status"><b>'+(eerst?(s.combo>2?'Geweldig! '+s.combo+' op rij!':['Goed zo!','Top!','Helemaal goed!','Knap gedaan!'][s.i%4]):(l?'Goed, in de tweede poging.':'Het goede antwoord is '+'ABC'[goed]+'.'))+'</b><span>'+esc(q[5])+'</span><button type="button" class="knop knop-or" id="verder">'+(s.i+1>=s.ids.length?'Bekijk je score':'Volgende')+' →</button></div>';
+  $('#verder').onclick=volgende;setTimeout(function(){$('#verder').focus()},40)}
+ else if(pog.length===1){fb.innerHTML='<div class="sheet hint" role="status"><b>Bijna! Probeer het nog een keer.</b><span>'+(a0?'Luister nog eens goed en kijk naar de foto’s.':'Lees de situatie nog eens rustig.')+'</span></div>'}
+ else setTimeout(function(){var h2=$('#vraagkop');h2&&h2.focus({preventScroll:true})},30)}
+function kies(k,el){var s=spel,id=s.ids[s.i],q=alle[id],pog=(s.pog[id]||[]).concat([k]);s.pog[id]=pog;
+ if(k===q[4]){var eerst=pog.length===1,pt=eerst?100+Math.min(s.combo,5)*20:50;if(eerst){s.combo++;s.maxCombo=Math.max(s.maxCombo,s.combo)}else s.combo=0;s.xp+=pt;opslag.xp+=pt;if(s.combo>opslag.best)opslag.best=s.combo;bewaar();tGoed(s.combo);var b=el.getBoundingClientRect();knal(b.left+b.width/2,b.top+b.height/2,eerst?46:20);vlieg(el,'+'+pt);toonVraag();tel()}
+ else{s.combo=0;tFout();el.classList.add('schud');setTimeout(toonVraag,reduce?0:420)}}
+function volgende(){try{speechSynthesis.cancel()}catch(e){}spel.i++;if(spel.i>=spel.ids.length)uitslag();else toonVraag()}
+function uitslag(){var s=spel,n=s.ids.filter(function(x){var p=s.pog[x]||[];return p[0]===alle[x][4]}).length,ster=s.herkans?0:sterOm(n),k=s.r+'-'+s.n+'-'+s.b;
+ if(!s.herkans){var oud=opslag.st[k];opslag.st[k]=Math.max(oud||0,ster);if(ster===3&&!(oud>=3)){opslag.xp+=150;s.xp+=150}}bewaar();tel();
+ var mis=s.ids.filter(function(x){var p=s.pog[x]||[];return p[0]!==alle[x][4]});
+ var h='<section class="uitslag" aria-labelledby="uitkop"><div class="grootster" aria-hidden="true">'+[0,1,2].map(function(i){return '<i data-i="'+i+'">⭐</i>'}).join('')+'</div><h2 id="uitkop">'+(s.herkans?'Herkansing klaar':(ster===3?'Perfect station!':ster===2?'Sterk gedaan!':ster===1?'Goed bezig!':'Doorgezet!'))+'</h2>'+
+ '<p style="margin:0;color:var(--ink2)">'+n+' van '+s.ids.length+' in één keer goed'+(s.herkans?'':' · '+ster+' van 3 sterren')+(ster===3&&!s.herkans?' · bonus +150':'')+'</p>'+
+ '<div class="tegels"><div class="tegel"><b>+'+s.xp+'</b><small>punten</small></div><div class="tegel"><b>🔥 '+s.maxCombo+'</b><small>langste reeks</small></div><div class="tegel"><b>'+n+'/'+s.ids.length+'</b><small>in één keer goed</small></div></div>';
+ if(mis.length){h+='<p class="label" style="margin:10px 0 0">Nog even oefenen</p><ul class="mislijst">'+mis.map(function(x){var q=alle[x];return '<li><b>'+esc(q[2])+'</b><span>Goed: '+(s.n==='A0'?'foto '+'ABC'[q[4]]:esc(q[3][q[4]]))+'</span><small>'+esc(q[5])+'</small></li>'}).join('')+'</ul>'}
+ var lijst=van(s.r,s.n),heeftVolgend=!s.herkans&&(s.b+1)*10<lijst.length;
+ h+='<div class="acts">'+(mis.length?'<button type="button" class="knop knop-or" id="herk">Oefen deze '+mis.length+' opnieuw</button>':'')+(heeftVolgend?'<button type="button" class="knop '+(mis.length?'knop-glas':'knop-or')+'" id="volg">Volgend station →</button>':'')+'<button type="button" class="knop knop-glas" id="naarkaart">Naar de kaart</button></div></section>';
+ scherm.innerHTML=h;
+ if(!s.herkans){scherm.querySelectorAll('.grootster i').forEach(function(el,i){setTimeout(function(){if(i<ster){el.classList.add('aan');toon(660+i*120,.25,0)}},reduce?0:300+i*280)})}
+ if(ster>=2&&!s.herkans){tWin();setTimeout(function(){knal(innerWidth/2,innerHeight/3,90)},reduce?0:900)}
+ if(mis.length)$('#herk').onclick=function(){start(s.r,s.n,s.b,mis)};
+ if(heeftVolgend)$('#volg').onclick=function(){start(s.r,s.n,s.b+1)};
+ $('#naarkaart').onclick=function(){kaart(s.r)};focusKop();live.textContent=n+' van '+s.ids.length+' in één keer goed.'}
+document.addEventListener('keydown',function(e){if(!spel||e.target.tagName==='SELECT')return;var m={a:0,b:1,c:2,'1':0,'2':1,'3':2}[e.key.toLowerCase()];if(m!=null){var b=scherm.querySelector('.optie[data-k="'+m+'"]');if(b&&!b.disabled){e.preventDefault();b.click()}}});
+var r0=param.get('route');if(r0&&WQ.routes[r0])kaart(r0);else home();
+})();
+</script>
+</body>
+</html>

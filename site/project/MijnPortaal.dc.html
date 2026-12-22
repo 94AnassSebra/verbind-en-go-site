@@ -1437,7 +1437,7 @@ input,select,textarea,button{font:inherit}
 </sc-if>
 
 <sc-if value="{{tr.isOverzicht}}" hint-placeholder-val="{{ true }}">
-<button type="button" class="wq-instap" onClick="{{naarWerkvragen}}"><span class="wq-instap-ic" aria-hidden="true">?</span><span class="wq-instap-t"><b>Vragenbank werktaal · 800 vragen</b><small>5 werkroutes · A0, A1, A2 en B1 · samen oefenen in blokken van 10</small></span><span aria-hidden="true">→</span></button>
+<button type="button" class="wq-instap" onClick="{{naarWerkvragen}}"><span class="wq-instap-ic" aria-hidden="true">?</span><span class="wq-instap-t"><b>Werkvloer Quest · 800 werktaalvragen als spel</b><small>5 werkplekken · A0 tot B1 · sterren, punten en vertaling in de begrijptaal</small></span><span aria-hidden="true">→</span></button>
 <sc-if value="{{tr.stap1}}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="tr-niv-kop">
 <h2 class="p-h2" id="tr-niv-kop" style="margin:8px 0 6px">Stap 1 · Op welk niveau begint de deelnemer?</h2>
@@ -3273,7 +3273,7 @@ return {
   s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
   vandaag: DAGFMT.format(new Date()), groet: groet(),
   nav: nav.map(([id, label, icon]) => ({ label, icon, current: (st.view === id || (id === 'lijst' && (st.view === 'nieuw' || st.view === 'deelnemer')) || (id === 'trainingen' && (st.view === 'module' || st.view === 'beelden' || st.view === 'werkvragen'))) ? 'page' : undefined, go: () => this.naar(id) })),
-  afspr: { geen: !afsprItems.length, items: afsprItems }, tel, ov, wq, naarWerkvragen: () => this.naar('werkvragen'),
+  afspr: { geen: !afsprItems.length, items: afsprItems }, tel, ov, wq, naarWerkvragen: () => { window.location.href = 'oefenstof/spel/'; },
   lijst: { top: alle.slice(0, 5), meer: alle.length > 5, n: alle.length, geen: !alle.length, gefilterd, geenGevonden: !gefilterd.length, leegTekst: z ? 'Geen deelnemer gevonden met deze naam.' : 'Je hebt nog geen deelnemers.' },
   zoek: st.zoek, opZoek: e => this.setState({ zoek: e.target.value }),
   f: st.f, op: { naam: veld('naam'), status: veld('status'), fase: veld('fase'), focus: veld('focus'), werk: veld('werk'), start: veld('start'), telefoon: veld('telefoon'), email: veld('email'), opdrachtgever: veld('opdrachtgever') },
