@@ -15,7 +15,6 @@ const MOND = {
   e: '<path d="M138 173q22-4 44 0q-4 13-22 13t-22-13z" fill="#6B1F1A"/><path d="M143 173.5q17-3 34 0v4h-34z" fill="#fff"/>',
   o: '<ellipse cx="160" cy="180" rx="10" ry="11.5" fill="#6B1F1A"/><path d="M153 189q7-4 14 0q-3 3-7 3t-7-3z" fill="#D46A5F"/>'
 };
-const vorm = c => /[a]/.test(c) ? 'a' : /[eiyj]/.test(c) ? 'e' : /[ouw]/.test(c) ? 'o' : /[bmp.,!?]/.test(c) ? 'dicht' : /\s/.test(c) ? 'dicht' : 'klein';
 const SVG = `<svg viewBox="0 0 320 320" role="img" aria-label="Noor, de oefencoach. Een getekend figuur."><defs><clipPath id="r"><circle cx="160" cy="160" r="156"/></clipPath></defs>
 <circle cx="160" cy="160" r="156" fill="#DCEFEA"/><path d="M-10 236C70 180 120 300 200 232S300 170 340 200" fill="none" stroke="#BFE0D8" stroke-width="16" stroke-linecap="round" clip-path="url(#r)"/>
 <g clip-path="url(#r)"><g class="lijf">
@@ -41,13 +40,28 @@ const CSS = `:host{display:block;aspect-ratio:1}svg{width:100%;height:100%;displ
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @keyframes adem{50%{transform:scaleY(1.008)}}@keyframes knik{50%{transform:translateY(6px)}}@keyframes zwaai{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}@keyframes praat{30%{transform:rotate(1.6deg)}70%{transform:rotate(-1.4deg) translateY(1px)}}`;
 /* Foto-Noor: lagen uit oefenstof/noor/ (tools/noor.py). Verzonnen persoon, gemaakt met AI. Ontbreekt een foto, dan blijft de tekening staan. */
-const FOTO = Object.assign({ map: 'oefenstof/noor/', lagen: ['a', 'ogen'], v: '1' }, window.NOOR_FOTO || {});
+const FOTO = Object.assign({ map: 'oefenstof/noor/', v: '3' }, window.NOOR_FOTO || {});
 const fotoUrl = n => (FOTO.data && FOTO.data[n]) || FOTO.map + n + '.webp?v=' + FOTO.v;
-const FOTO_HTML = '<div class="foto" role="img" aria-label="Noor, de oefencoach. Beeld gemaakt met AI."><div class="kop"><img class="basis" alt="" src="' + fotoUrl('basis') + '">' + FOTO.lagen.map(n => '<img class="laag" alt="" data-n="' + n + '" src="' + fotoUrl(n) + '">').join('') + '</div></div>';
-const FOTO_CSS = `.foto{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#E9E2D8;box-shadow:inset 0 0 0 1px rgba(13,53,52,.08)}.kop{position:absolute;inset:-2%;transform-origin:52% 78%;transition:transform .7s cubic-bezier(.3,.7,.3,1)}.kop img{position:absolute;inset:0;width:100%;height:100%;display:block}.laag{opacity:0;transition:opacity .07s linear}.laag.aan{opacity:1}
+/* mond.webp: kolommen = hoe open, rijen = breedte (oo, tussen, gewoon, ie) en als laatste de overgang van glimlach naar gesloten */
+const OPEN = [0, .05, .1, .16, .22, .29, .36, .44, .53, .63, .75], BREED = [.74, .87, 1, 1.09], VAK = [230, 184];
+const FOTO_HTML = '<div class="foto" role="img" aria-label="Noor, de oefencoach. Beeld gemaakt met AI."><div class="kop"><img class="basis" alt="" src="' + fotoUrl('basis') + '"><canvas width="' + VAK[0] + '" height="' + VAK[1] + '"></canvas><img class="ogen" alt="" src="' + fotoUrl('ogen') + '"><img class="vel" alt="" src="' + fotoUrl('mond') + '"></div></div>';
+const FOTO_CSS = `:host{display:block;aspect-ratio:1;container-type:inline-size}.foto{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#E9E2D8;box-shadow:inset 0 0 0 1px rgba(13,53,52,.08)}.kop{position:absolute;inset:-2%;transform-origin:52% 78%;transition:transform .7s cubic-bezier(.3,.7,.3,1)}.kop .basis,.kop .ogen{position:absolute;inset:0;width:100%;height:100%;display:block}.kop canvas{position:absolute;left:35.885%;top:38.278%;width:31.898%;height:25.518%}.vel{display:none}.ogen{opacity:0;transition:opacity .035s linear}.ogen.aan{opacity:1}
 :host([houding=luistert]) .kop{transform:rotate(1.8deg) scale(1.02)}:host([houding=denkt]) .kop{transform:rotate(-1.6deg)}
-@media (prefers-reduced-motion:no-preference){.basis{will-change:transform}.foto .kop{animation:fadem 5s ease-in-out infinite alternate}:host([houding=blij]) .kop{animation:fknik .55s ease 2}:host([houding=praat]) .kop{animation:fpraat 3.4s ease-in-out infinite}}
-@keyframes fadem{from{transform:scale(1)}to{transform:scale(1.008)}}@keyframes fknik{45%{transform:translateY(1.6%)}}@keyframes fpraat{25%{transform:rotate(.7deg)}60%{transform:rotate(-.6deg) translateY(.4%)}}`;
+@container (max-width:230px){.kop{inset:-13% -25% -37%}}
+@media (prefers-reduced-motion:no-preference){.foto .kop{animation:fadem 5s ease-in-out infinite alternate}:host([houding=blij]) .kop{animation:fknik .55s ease 2}:host([houding=praat]) .kop{animation:fpraat 4.1s ease-in-out infinite}}
+@keyframes fadem{from{transform:scale(1)}to{transform:scale(1.008)}}@keyframes fknik{45%{transform:translateY(1.6%)}}@keyframes fpraat{22%{transform:rotate(.7deg) translateY(.3%)}48%{transform:rotate(-.2deg) translateY(-.2%)}74%{transform:rotate(-.8deg) translateY(.4%)}}`;
+/* Klanken → mondstand: [letters, open, breedte, duur]. Medeklinkers met de lippen op elkaar sluiten de mond echt. */
+const KLANK = [['sch', .12, 1.02, 1.5], ['aai', .5, 1.03, 2.2], ['ooi', .34, .82, 2.2], ['oei', .26, .82, 2.2], ['eeu', .26, .96, 2.2], ['ieu', .2, .96, 2.2], ['aa', .6, 1, 1.9], ['ee', .3, 1.08, 1.8], ['oo', .36, .76, 1.8], ['uu', .17, .75, 1.7], ['ie', .17, 1.09, 1.6], ['oe', .18, .74, 1.6], ['eu', .27, .8, 1.7], ['ui', .38, .88, 1.9], ['ij', .37, 1.05, 1.8], ['ei', .37, 1.05, 1.8], ['ou', .42, .84, 1.8], ['au', .44, .86, 1.8], ['ng', .13, 1, 1], ['ch', .15, 1, 1.1],
+  ['a', .47, 1, 1.25], ['e', .24, 1.03, 1.05], ['i', .2, 1.05, 1.05], ['o', .36, .85, 1.2], ['u', .2, .86, 1.1], ['y', .17, 1.09, 1.2], ['m', 0, 1, 1.05], ['b', 0, 1, .85], ['p', 0, 1, .9], ['f', .05, 1.02, .95], ['v', .05, 1.02, .9], ['w', .07, .93, .9], ['l', .19, 1.02, .85], ['r', .17, .98, .85], ['j', .13, 1.05, .8], ['s', .08, 1.06, 1], ['z', .08, 1.05, .95], ['t', .1, 1.03, .75], ['d', .11, 1.02, .75], ['n', .12, 1.02, .85], ['k', .15, 1, .8], ['g', .16, 1, .95], ['h', .2, 1, .6], ['c', .12, 1.02, .8], ['x', .1, 1.03, 1.1], ['q', .14, .95, .9]];
+const klanken = tekst => { const t = tekst.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const r = []; let tot = 0; for (let i = 0; i < t.length;) { const k = KLANK.find(x => t.startsWith(x[0], i)); const l = k ? k[0].length : 1; const c = t[i]; const d = k ? k[3] : /[.!?]/.test(c) ? 4.2 : /[,:;]/.test(c) ? 2.4 : /\d/.test(c) ? 3.5 : .35;
+  const begin = i === 0 || /\s/.test(t[i - 1] || ' ') || /\s/.test(t[i - 2] || ' '); r.push({ i, van: tot, tot: tot + d, o: k ? k[1] * (begin ? 1.06 : .9) : /\d/.test(c) ? .3 : /\s/.test(c) ? null : .02, b: k ? k[2] : 1 }); tot += d; i += l; } r.som = tot; return r; };
+/* Eén bestuurder voor alle Noors op de pagina: 60 keer per seconde naar de volgende stand toe glijden. */
+const M = { o: 0, b: 1, rust: 1, doel: null, vo: 0, raf: 0, t: 0 };
+function stuur(nu) { const dt = Math.min(.05, (nu - M.t) / 1000 || .016); M.t = nu; const d = M.doel ? M.doel() : null; const k = 1 - Math.exp(-dt / .038), kb = 1 - Math.exp(-dt / .06);
+  const wil = d ? d.o : 0; M.o += (wil - M.o) * (wil < .02 ? 1 - Math.exp(-dt / .024) : k); M.b += ((d ? d.b : 1) - M.b) * kb; M.rust += ((d ? 0 : 1) - M.rust) * (1 - Math.exp(-dt / (d ? .05 : .16)));
+  alle.forEach(c => c.stand && c.stand(M)); if (d || M.rust < .985 || M.o > .01) M.raf = requestAnimationFrame(stuur); else { M.raf = 0; M.o = 0; M.b = 1; M.rust = 1; alle.forEach(c => c.stand && c.stand(M)); } }
+const start = f => { M.doel = f; if (!M.raf) { M.t = performance.now(); M.raf = requestAnimationFrame(stuur); } };
+const naast = (r, w) => { let j = 0; r.forEach((x, i) => { if (Math.abs(x - w) < Math.abs(r[j] - w)) j = i; }); return j; };
 const alle = new Set(); let mondNu = 'lach';
 const zetMond = v => { if (v === mondNu) return; mondNu = v; alle.forEach(c => c.mond(v)); };
 const rustig = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
@@ -55,12 +69,12 @@ class Coach extends HTMLElement {
   constructor() { super(); const r = this.attachShadow({ mode: 'open' }); r.innerHTML = '<style>' + CSS + '</style>' + SVG; this._m = r.querySelector('.mond'); this._o = r.querySelector('.ogen'); this._d = r.querySelector('.dicht');
     /* pas wisselen als alle foto's geladen zijn */
     const f = document.createElement('div'); f.innerHTML = '<style>' + FOTO_CSS + '</style>' + FOTO_HTML; const im = [...f.querySelectorAll('img')]; let n = 0;
-    im.forEach(i => { const ok = () => { if (++n === im.length) { r.replaceChildren(...f.childNodes); r.host.shadowRoot.prepend(Object.assign(document.createElement('style'), { textContent: ':host{display:block;aspect-ratio:1}' })); this._f = {}; im.forEach(x => { if (x.dataset.n) this._f[x.dataset.n] = x; }); this.mond(mondNu); } }; if (i.complete && i.naturalWidth) ok(); else i.onload = ok; }); }
+    im.forEach(i => { const ok = () => { if (++n === im.length) { r.replaceChildren(...f.childNodes); this._f = { ogen: r.querySelector('.ogen'), vel: r.querySelector('.vel'), g: r.querySelector('canvas').getContext('2d'), nu: '' }; this.stand(M); } }; if (i.complete && i.naturalWidth) ok(); else i.onload = ok; }); }
+  stand(m) { const f = this._f; if (!f) return; let r, c; if (m.rust > .06 && m.o < .06) { r = 4; c = Math.round((1 - m.rust) * 11.5) - 1; } else { r = naast(BREED, m.b); c = naast(OPEN, m.o); } const sl = c < 0 ? 'x' : r + '-' + c; if (sl === f.nu) return; f.nu = sl; if (c < 0) { f.g.clearRect(0, 0, VAK[0], VAK[1]); return; } f.g.drawImage(f.vel, c * VAK[0], r * VAK[1], VAK[0], VAK[1], 0, 0, VAK[0], VAK[1]); }
   connectedCallback() { alle.add(this); this.mond(mondNu); clearTimeout(this._k); if (!rustig()) this.knipper(); }
   disconnectedCallback() { alle.delete(this); clearTimeout(this._k); }
-  mond(v) { if (this._f) { const kan = [v, { klein: 'a', e: 'klein', o: 'klein', lach: '' }[v], { e: 'a', o: 'a' }[v]].find(x => x && this._f[x]) || ''; Object.entries(this._f).forEach(([n, i]) => { if (n !== 'ogen') i.classList.toggle('aan', n === kan || (n === 'blij' && !kan && this.getAttribute('houding') === 'blij')); }); return; }
-    this._m.innerHTML = MOND[v] || MOND.lach; }
-  knipper() { this._k = setTimeout(() => { if (this._f) { const o = this._f.ogen; if (o) { o.classList.add('aan'); setTimeout(() => o.classList.remove('aan'), 120); } this.knipper(); return; } this._o.style.display = 'none'; this._d.style.display = ''; setTimeout(() => { this._o.style.display = ''; this._d.style.display = 'none'; if (this.isConnected) this.knipper(); }, 130); }, 2200 + Math.random() * 3200); }
+  mond(v) { if (this._f) return; this._m.innerHTML = MOND[v] || MOND.lach; }
+  knipper() { this._k = setTimeout(() => { if (this._f) { const o = this._f.ogen; o.classList.add('aan'); setTimeout(() => o.classList.remove('aan'), 95); this.knipper(); return; } this._o.style.display = 'none'; this._d.style.display = ''; setTimeout(() => { this._o.style.display = ''; this._d.style.display = 'none'; if (this.isConnected) this.knipper(); }, 130); }, 2200 + Math.random() * 3200); }
 }
 if (!customElements.get('vg-coach')) customElements.define('vg-coach', Coach);
 
@@ -70,18 +84,20 @@ const stemmen = () => { try { return (speechSynthesis.getVoices() || []).filter(
 const punten = v => (v.localService ? 8 : 0) + (/nl[-_]NL/i.test(v.lang) ? 4 : 0) + (VROUW.test(v.name) ? 2 : 0) - (MAN.test(v.name) ? 2 : 0) + (/enhanced|premium|natural|verbeterd/i.test(v.name) ? 1 : 0);
 const stem = () => stemmen().sort((a, b) => punten(b) - punten(a))[0] || null;
 let beurt = 0, klok = 0;
-function stop() { beurt++; clearInterval(klok); try { speechSynthesis.cancel(); } catch (e) {} zetMond('lach'); }
+function stop() { beurt++; clearInterval(klok); try { speechSynthesis.cancel(); } catch (e) {} M.doel = null; zetMond('lach'); }
 function zeg(tekst, o) {
   o = o || {}; stop(); const mij = beurt; const t = String(tekst || '').replace(/…/g, ' '); const tempo = o.tempo || 0.85; if (!t.trim()) return Promise.resolve();
-  const st = stem(); const perSec = 13.5 * tempo; let start = 0, basis = 0;
-  const loop = () => { start = performance.now(); clearInterval(klok); klok = setInterval(() => { const i = Math.floor(basis + (performance.now() - start) / 1000 * perSec); zetMond(i >= t.length ? 'dicht' : rustig() ? (Math.floor(i / 5) % 2 ? 'klein' : 'dicht') : vorm(t[i].toLowerCase())); }, 85); };
+  const st = stem(); const kl = klanken(t); const perSec = kl.som / (t.length / (13.5 * tempo)); let begin = 0, basis = 0;
+  const loop = () => { begin = performance.now(); clearInterval(klok); let j = 0;
+    const bij = () => { const w = basis + (performance.now() + 45 - begin) / 1000 * perSec; if (j && kl[j].van > w) j = 0; while (j < kl.length - 1 && kl[j].tot <= w) j++; const k = kl[j]; if (w > kl.som + 1.5) return { o: 0, b: 1 }; if (k.o === null) { const v = kl[j + 1], a = kl[j - 1]; return { o: ((v ? v.o || 0 : 0) + (a ? a.o || 0 : 0)) * .32, b: 1 }; } return k; };
+    start(bij); klok = setInterval(() => { const m = bij(); zetMond(m.o < .04 ? 'dicht' : m.b < .9 ? 'o' : m.o > .4 ? 'a' : m.b > 1.04 ? 'e' : 'klein'); }, 85); };
   return new Promise(ok => {
-    const klaar = () => { if (mij !== beurt) { ok(false); return; } clearInterval(klok); clearTimeout(rem); zetMond('lach'); mijKlaar = true; ok(true); }; let mijKlaar = false;
-    const duur = t.length / perSec * 1000; let rem = setTimeout(() => { if (!mijKlaar) klaar(); }, st ? duur * 2 + 5000 : Math.min(6000, duur * .6 + 600));
+    const klaar = () => { if (mij !== beurt) { ok(false); return; } clearInterval(klok); clearTimeout(rem); M.doel = null; zetMond('lach'); mijKlaar = true; ok(true); }; let mijKlaar = false;
+    const duur = t.length / (13.5 * tempo) * 1000; let rem = setTimeout(() => { if (!mijKlaar) klaar(); }, st ? duur * 2 + 5000 : Math.min(9000, duur + 250));
     if (!st) { if (!o.stil) loop(); return; }
     const u = new SpeechSynthesisUtterance(t); u.voice = st; u.lang = st.lang; u.rate = tempo; u.pitch = o.toon || 1.05;
     u.onstart = () => { if (mij === beurt) loop(); };
-    u.onboundary = e => { if (mij === beurt && typeof e.charIndex === 'number') { basis = e.charIndex; start = performance.now(); } };
+    u.onboundary = e => { if (mij === beurt && typeof e.charIndex === 'number') { const k = kl.find(x => x.i >= e.charIndex); if (k) { basis = k.van; begin = performance.now(); } } };
     u.onend = klaar; u.onerror = klaar; try { speechSynthesis.speak(u); } catch (e) { klaar(); }
   });
 }
