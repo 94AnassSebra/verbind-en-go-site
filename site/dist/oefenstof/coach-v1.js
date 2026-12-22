@@ -40,15 +40,27 @@ const CSS = `:host{display:block;aspect-ratio:1}svg{width:100%;height:100%;displ
 @media (prefers-reduced-motion:no-preference){.lijf{animation:adem 4.6s ease-in-out infinite;transform-origin:160px 320px}:host([houding=blij]) .hoofd{animation:knik .5s ease 2}:host([houding=blij]) .hand,:host([houding=zwaait]) .hand{animation:zwaai .42s ease-in-out 5 alternate}:host([houding=praat]) .hoofd{animation:praat 2.6s ease-in-out infinite}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @keyframes adem{50%{transform:scaleY(1.008)}}@keyframes knik{50%{transform:translateY(6px)}}@keyframes zwaai{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}@keyframes praat{30%{transform:rotate(1.6deg)}70%{transform:rotate(-1.4deg) translateY(1px)}}`;
+/* Foto-Noor: lagen uit oefenstof/noor/ (tools/noor.py). Verzonnen persoon, gemaakt met AI. Ontbreekt een foto, dan blijft de tekening staan. */
+const FOTO = Object.assign({ map: 'oefenstof/noor/', lagen: ['a', 'ogen'], v: '1' }, window.NOOR_FOTO || {});
+const fotoUrl = n => (FOTO.data && FOTO.data[n]) || FOTO.map + n + '.webp?v=' + FOTO.v;
+const FOTO_HTML = '<div class="foto" role="img" aria-label="Noor, de oefencoach. Beeld gemaakt met AI."><div class="kop"><img class="basis" alt="" src="' + fotoUrl('basis') + '">' + FOTO.lagen.map(n => '<img class="laag" alt="" data-n="' + n + '" src="' + fotoUrl(n) + '">').join('') + '</div></div>';
+const FOTO_CSS = `.foto{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#E9E2D8;box-shadow:inset 0 0 0 1px rgba(13,53,52,.08)}.kop{position:absolute;inset:-2%;transform-origin:52% 78%;transition:transform .7s cubic-bezier(.3,.7,.3,1)}.kop img{position:absolute;inset:0;width:100%;height:100%;display:block}.laag{opacity:0;transition:opacity .07s linear}.laag.aan{opacity:1}
+:host([houding=luistert]) .kop{transform:rotate(1.8deg) scale(1.02)}:host([houding=denkt]) .kop{transform:rotate(-1.6deg)}
+@media (prefers-reduced-motion:no-preference){.basis{will-change:transform}.foto .kop{animation:fadem 5s ease-in-out infinite alternate}:host([houding=blij]) .kop{animation:fknik .55s ease 2}:host([houding=praat]) .kop{animation:fpraat 3.4s ease-in-out infinite}}
+@keyframes fadem{from{transform:scale(1)}to{transform:scale(1.008)}}@keyframes fknik{45%{transform:translateY(1.6%)}}@keyframes fpraat{25%{transform:rotate(.7deg)}60%{transform:rotate(-.6deg) translateY(.4%)}}`;
 const alle = new Set(); let mondNu = 'lach';
 const zetMond = v => { if (v === mondNu) return; mondNu = v; alle.forEach(c => c.mond(v)); };
 const rustig = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 class Coach extends HTMLElement {
-  constructor() { super(); const r = this.attachShadow({ mode: 'open' }); r.innerHTML = '<style>' + CSS + '</style>' + SVG; this._m = r.querySelector('.mond'); this._o = r.querySelector('.ogen'); this._d = r.querySelector('.dicht'); }
+  constructor() { super(); const r = this.attachShadow({ mode: 'open' }); r.innerHTML = '<style>' + CSS + '</style>' + SVG; this._m = r.querySelector('.mond'); this._o = r.querySelector('.ogen'); this._d = r.querySelector('.dicht');
+    /* pas wisselen als alle foto's geladen zijn */
+    const f = document.createElement('div'); f.innerHTML = '<style>' + FOTO_CSS + '</style>' + FOTO_HTML; const im = [...f.querySelectorAll('img')]; let n = 0;
+    im.forEach(i => { const ok = () => { if (++n === im.length) { r.replaceChildren(...f.childNodes); r.host.shadowRoot.prepend(Object.assign(document.createElement('style'), { textContent: ':host{display:block;aspect-ratio:1}' })); this._f = {}; im.forEach(x => { if (x.dataset.n) this._f[x.dataset.n] = x; }); this.mond(mondNu); } }; if (i.complete && i.naturalWidth) ok(); else i.onload = ok; }); }
   connectedCallback() { alle.add(this); this.mond(mondNu); clearTimeout(this._k); if (!rustig()) this.knipper(); }
   disconnectedCallback() { alle.delete(this); clearTimeout(this._k); }
-  mond(v) { this._m.innerHTML = MOND[v] || MOND.lach; }
-  knipper() { this._k = setTimeout(() => { this._o.style.display = 'none'; this._d.style.display = ''; setTimeout(() => { this._o.style.display = ''; this._d.style.display = 'none'; if (this.isConnected) this.knipper(); }, 130); }, 2200 + Math.random() * 3200); }
+  mond(v) { if (this._f) { const kan = [v, { klein: 'a', e: 'klein', o: 'klein', lach: '' }[v], { e: 'a', o: 'a' }[v]].find(x => x && this._f[x]) || ''; Object.entries(this._f).forEach(([n, i]) => { if (n !== 'ogen') i.classList.toggle('aan', n === kan || (n === 'blij' && !kan && this.getAttribute('houding') === 'blij')); }); return; }
+    this._m.innerHTML = MOND[v] || MOND.lach; }
+  knipper() { this._k = setTimeout(() => { if (this._f) { const o = this._f.ogen; if (o) { o.classList.add('aan'); setTimeout(() => o.classList.remove('aan'), 120); } this.knipper(); return; } this._o.style.display = 'none'; this._d.style.display = ''; setTimeout(() => { this._o.style.display = ''; this._d.style.display = 'none'; if (this.isConnected) this.knipper(); }, 130); }, 2200 + Math.random() * 3200); }
 }
 if (!customElements.get('vg-coach')) customElements.define('vg-coach', Coach);
 
