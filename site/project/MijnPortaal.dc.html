@@ -1047,6 +1047,7 @@ input,select,textarea,button{font:inherit}
 
 <sc-if value="{{v.dash}}" hint-placeholder-val="{{ true }}">
 <h1 class="oe-sr" id="mp-titel" tabindex="-1">Overzicht</h1>
+<sc-if value="{{ck.toonMelding}}" hint-placeholder-val="{{ false }}"><div role="status" class="p-card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#FBE3CC;border-color:#F7B57E;color:#7A3410;margin-bottom:16px;padding:14px 18px"><strong>{{ck.meldTekst}}</strong><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{ck.naar}}">Bekijken</button></div></sc-if>
 <div class="ov-bento">
 <section class="ov-welkom" aria-label="Welkom">
 <div class="ov-welkom-in">
@@ -1096,6 +1097,40 @@ input,select,textarea,button{font:inherit}
 <div><p class="ov-label">In ontwikkeling</p><h2 id="ov-coach-t">AI-gesprekspartner</h2><p class="ov-sub">Deelnemers oefenen straks hier werkgesprekken: opdrachten begrijpen, vragen stellen en melden. Met vertaling naar hun begrijptaal.</p></div>
 <span class="ov-binnenkort">Binnenkort</span>
 </section>
+</div>
+</sc-if>
+
+<sc-if value="{{v.contact}}" hint-placeholder-val="{{ false }}">
+<p class="p-label" style="margin:0 0 8px">Website</p>
+<h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin-bottom:10px">Contactaanvragen</h1>
+<p style="margin:0 0 18px;color:#4F6260;line-height:1.6;max-width:62ch">Berichten via het contactformulier op verbindengo.nl. Alleen beheerders zien deze lijst. Aanvragen worden na 12 maanden automatisch verwijderd.</p>
+<div class="mp-kop" style="margin-bottom:14px;align-items:center">
+<div class="p-tabs" role="group" aria-label="Welke aanvragen tonen" style="margin:0"><sc-for list="{{ck.filters}}" as="fl" hint-placeholder-count="2"><button type="button" aria-pressed="{{fl.sel}}" onClick="{{fl.kies}}">{{fl.label}}</button></sc-for></div>
+<button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{ck.vernieuw}}">Vernieuwen</button>
+</div>
+<sc-if value="{{ck.heeftFout}}" hint-placeholder-val="{{ false }}"><div role="alert" class="p-card" style="border:2px solid #B42318;background:#FDECEA;color:#7A1A12;margin-bottom:14px">{{ck.fout}}</div></sc-if>
+<sc-if value="{{ck.laden}}" hint-placeholder-val="{{ false }}"><section class="p-card"><div class="p-empty">Contactaanvragen laden…</div></section></sc-if>
+<sc-if value="{{ck.geen}}" hint-placeholder-val="{{ false }}"><section class="p-card"><div class="p-empty">{{ck.leegTekst}}</div></section></sc-if>
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ck.lijst}}" as="c" hint-placeholder-count="2">
+<article class="p-card" aria-label="Contactaanvraag van {{c.naam}}">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+<div style="min-width:0"><h2 class="p-h2" style="margin:0">{{c.naam}}</h2><p style="margin:4px 0 0;font-size:14px;color:#4F6260">{{c.sub}}</p></div>
+<span class="p-pill {{c.cls}}">{{c.statusNaam}}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px">
+<sc-if value="{{c.heeftMail}}" hint-placeholder-val="{{ true }}"><a href="{{c.mailto}}" style="font-weight:600;word-break:break-all">{{c.email}}</a></sc-if>
+<sc-if value="{{c.heeftTel}}" hint-placeholder-val="{{ true }}"><span><a href="{{c.telHref}}" style="font-weight:600">{{c.tel}}</a> · <a href="{{c.waHref}}" target="_blank" rel="noopener">WhatsApp</a></span></sc-if>
+</div>
+<sc-if value="{{c.heeftTekst}}" hint-placeholder-val="{{ true }}"><p style="margin:12px 0 0;white-space:pre-line;line-height:1.6;background:#FAF7F2;border-radius:10px;padding:12px 14px">{{c.tekst}}</p></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center">
+<sc-if value="{{c.isNieuw}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{c.oppakken}}">In behandeling nemen</button></sc-if>
+<sc-if value="{{c.nietKlaar}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{c.afgehandeld}}">Afgehandeld</button></sc-if>
+<sc-if value="{{c.isKlaar}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{c.heropen}}">Weer openzetten</button></sc-if>
+<button type="button" class="p-btn p-btn-ghost p-btn-sm" style="margin-left:auto" onClick="{{c.wis}}">Verwijderen</button>
+</div>
+</article>
+</sc-for>
 </div>
 </sc-if>
 
@@ -2056,6 +2091,9 @@ const ROLNAAM = { deelnemer: 'Deelnemer', begeleider: 'Begeleider', werkgever: '
 const STATUS = { intake: ['Intake', 'p-info'], actief: ['Actief', 'p-ok'], afgerond: ['Afgerond', 'p-mute'], gestopt: ['Gestopt', 'p-mute'] };
 const AFSPR = { gepland: ['Gepland', 'p-info'], bevestigd: ['Bevestigd', 'p-ok'], wijziging_aangevraagd: ['Wijziging gevraagd', 'p-warn'], afgerond: ['Afgerond', 'p-mute'], geannuleerd: ['Geannuleerd', 'p-err'] };
 const STIL_MIN = 30;
+const CK_STATUS = { nieuw: ['Nieuw', 'p-warn'], 'in behandeling': ['In behandeling', 'p-info'], afgehandeld: ['Afgehandeld', 'p-mute'] };
+const CK_TYPE = { werkgever: 'Werkgever', gemeente: 'Gemeente', anders: 'Iets anders' };
+const CK_DT = new Intl.DateTimeFormat('nl-NL', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const FASEN = [['Kennismaken', 'Intake, startpunt en nulmeting'], ['Leren en oefenen', 'Taal, vaktaal en werknemersvaardigheden'], ['Oriënteren en werkervaring', 'Alleen als iemand nog niet werkt'], ['Starten op het werk', 'Eerste maanden met begeleiding'], ['Nazorg', 'Contact na de start of afronding']];
 const DOEL = { open: ['Nog niet begonnen', 'p-mute'], in_uitvoering: ['Mee bezig', 'p-info'], behaald: ['Behaald', 'p-ok'], gestopt: ['Gestopt', 'p-mute'] };
 const EV_SOORTEN = ['Evaluatiegesprek', 'Observatie', 'Werkplekbezoek', 'Driegesprek', 'Tussenevaluatie', 'Eindevaluatie'];
@@ -2215,7 +2253,8 @@ const ICON = {
   dash: 'M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-4H4v4Zm10-16v4h6V4h-6Z',
   lijst: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm13 9v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8',
   agenda: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
-  trainingen: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z'
+  trainingen: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z',
+  contact: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm18 2-10 7L2 6'
 };
 let SB = null;
 function client() {
@@ -2249,7 +2288,7 @@ const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten:
 function vanDeelnemer(d) { return { naam: d.naam || '', status: d.status || 'intake', fase: d.fase || '', focus: d.focus || '', werk: d.functie_werkplek || '', start: d.startdatum || '' }; }
 
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null, trFilter: '', trNiv: '', trSector: '', trPlan: false, modSel: null, modTab: 'leren', wNiv: 'A1', oefNiv: 'A1', oefWie: '', oefAantal: 10, oef: null, ibRijen: [], ibNiv: 'alle', ibSoort: 'alle', ibForm: null, ibNieuwSoort: 'vraag', ibToon: 60, wisId: '', ldRijen: [], lmRijen: [], lpNiv: 'A1', lpOpen: null, vid: null, vbMod: '', vbNiv: '', ibDeel: 'vragen', ldForm: null, lmForm: null, compliment: '', bewijs: false, dmOpen: null, bbRijen: [], bbGroep: 'Alle' }; this._stil = 0; }
+constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], contact: [], ckFilter: 'open', ckLaden: false, ckFout: '', zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null, trFilter: '', trNiv: '', trSector: '', trPlan: false, modSel: null, modTab: 'leren', wNiv: 'A1', oefNiv: 'A1', oefWie: '', oefAantal: 10, oef: null, ibRijen: [], ibNiv: 'alle', ibSoort: 'alle', ibForm: null, ibNieuwSoort: 'vraag', ibToon: 60, wisId: '', ldRijen: [], lmRijen: [], lpNiv: 'A1', lpOpen: null, vid: null, vbMod: '', vbNiv: '', ibDeel: 'vragen', ldForm: null, lmForm: null, compliment: '', bewijs: false, dmOpen: null, bbRijen: [], bbGroep: 'Alle' }; this._stil = 0; }
 componentDidMount() { try { window.speechSynthesis && window.speechSynthesis.getVoices(); window.speechSynthesis && window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener('voiceschanged', () => this.forceUpdate()); } catch (e) {} this.start(); }
 uit(melding) {
   clearTimeout(this._stil);
@@ -2292,6 +2331,7 @@ waakzaam() {
 async laad() {
   const sb = client();
   const me = this.state.me;
+  if (me && me.rol === 'beheerder') this.laadContact();
   const { data: tw, error: te } = await sb.from('toewijzingen').select('deelnemer_id').eq('profiel_id', me.id).eq('rol', 'begeleider');
   if (te) { this.setState({ melding: { soort: 'fout', tekst: foutTekst(te) } }); return; }
   const ids = (tw || []).map(t => t.deelnemer_id);
@@ -2655,7 +2695,28 @@ laadWerkvragen() {
   sc.onerror = () => { this._wqLaden = false; this.setState({ melding: { soort: 'fout', tekst: 'De vragenbank kon niet laden. Probeer het opnieuw.' } }); };
   document.head.appendChild(sc);
 }
+async laadContact() {
+  const sb = client(); if (!sb) return;
+  this.setState({ ckLaden: true });
+  const { data, error } = await sb.from('contactaanvragen').select('id, created_at, type, naam, organisatie, email, telefoon, toelichting, status').order('created_at', { ascending: false }).limit(300);
+  if (error) { this.setState({ ckLaden: false, ckFout: foutTekst(error) }); return; }
+  this.setState({ ckLaden: false, ckFout: '', contact: data || [] });
+}
+async zetContactStatus(id, status) {
+  const sb = client(); if (!sb) return;
+  const { data, error } = await sb.from('contactaanvragen').update({ status }).eq('id', id).select('id');
+  if (error || !data || !data.length) { this.setState({ melding: { soort: 'fout', tekst: error ? foutTekst(error) : 'Aanpassen is niet gelukt. Log opnieuw in en probeer het nog eens.' } }); return; }
+  this.setState({ contact: (this.state.contact || []).map(c => c.id === id ? Object.assign({}, c, { status }) : c), melding: { soort: 'ok', tekst: 'Status aangepast naar ' + CK_STATUS[status][0].toLowerCase() + '.' } });
+}
+async wisContact(c) {
+  if (!window.confirm('De contactaanvraag van ' + c.naam + ' definitief verwijderen? Dit kan niet ongedaan worden gemaakt.')) return;
+  const sb = client(); if (!sb) return;
+  const { data, error } = await sb.from('contactaanvragen').delete().eq('id', c.id).select('id');
+  if (error || !data || !data.length) { this.setState({ melding: { soort: 'fout', tekst: error ? foutTekst(error) : 'Verwijderen is niet gelukt. Log opnieuw in en probeer het nog eens.' } }); return; }
+  this.setState({ contact: (this.state.contact || []).filter(x => x.id !== c.id), melding: { soort: 'ok', tekst: 'Contactaanvraag verwijderd.' } });
+}
 naar(view) {
+  if (view === 'contact') this.laadContact();
   if (view === 'trainingen' || view === 'beelden') this.laadCatalogus();
   if (view === 'agenda') this.laadAgenda();
   if (view === 'werkvragen') this.laadWerkvragen();
@@ -2667,7 +2728,7 @@ renderVals() {
 const st = this.state, me = st.me || { naam: '', voornaam: '', init: '', rol: '' };
 const s = { laden: st.scr === 'laden', uit: st.scr === 'uit', app: st.scr === 'app' };
 const begeleidend = BEGELEIDEND.includes(me.rol);
-const v = { werkvragen: st.view === 'werkvragen', dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort', deelnemer: st.view === 'deelnemer', trainingen: st.view === 'trainingen', beelden: st.view === 'beelden', agenda: st.view === 'agenda', module: st.view === 'module' };
+const v = { werkvragen: st.view === 'werkvragen', dash: st.view === 'dash', lijst: st.view === 'lijst', nieuw: st.view === 'nieuw', binnenkort: st.view === 'binnenkort', deelnemer: st.view === 'deelnemer', trainingen: st.view === 'trainingen', beelden: st.view === 'beelden', agenda: st.view === 'agenda', module: st.view === 'module', contact: st.view === 'contact' };
 const naamVan = {}; st.deelnemers.forEach(d => { naamVan[d.id] = d.naam; });
 const rij = d => {
   const [sn, cls] = STATUS[d.status] || [d.status, 'p-mute'];
@@ -2683,6 +2744,24 @@ const afsprItems = st.afspraken.map(a => { const t = new Date(a.start); const [s
 const veld = k => e => this.setState({ f: Object.assign({}, this.state.f, { [k]: e.target.value }) });
 const nav = begeleidend ? [['dash', 'Overzicht', ICON.dash], ['lijst', 'Deelnemers', ICON.lijst], ['agenda', 'Agenda', ICON.agenda], ['trainingen', 'Trainingen', ICON.trainingen]] : [['binnenkort', 'Overzicht', ICON.dash]];
 const isBeheerder = me.rol === 'beheerder';
+const ckAlle = st.contact || []; const ckNieuw = ckAlle.filter(c => c.status === 'nieuw').length; const ckF = st.ckFilter || 'open';
+if (isBeheerder && begeleidend) nav.push(['contact', 'Contactaanvragen' + (ckNieuw ? ' (' + ckNieuw + ')' : ''), ICON.contact]);
+const ckLijst = (ckF === 'alles' ? ckAlle : ckAlle.filter(c => c.status !== 'afgehandeld')).map(c => {
+  const [sn, cls] = CK_STATUS[c.status] || [c.status, 'p-mute'];
+  const telNr = (c.telefoon || '').replace(/[^0-9+]/g, '');
+  const wa = telNr.startsWith('+') ? telNr.slice(1) : telNr.startsWith('00') ? telNr.slice(2) : telNr.startsWith('0') ? '31' + telNr.slice(1) : telNr;
+  return { id: c.id, naam: c.naam, sub: [CK_TYPE[c.type] || c.type, c.organisatie, CK_DT.format(new Date(c.created_at))].filter(Boolean).join(' · '), statusNaam: sn, cls,
+    email: c.email || '', heeftMail: !!c.email, mailto: 'mailto:' + (c.email || '') + '?subject=' + encodeURIComponent('Uw bericht aan Verbind&GO'),
+    tel: c.telefoon || '', heeftTel: !!c.telefoon, telHref: 'tel:' + telNr, waHref: 'https://wa.me/' + wa,
+    tekst: c.toelichting || '', heeftTekst: !!c.toelichting,
+    isNieuw: c.status === 'nieuw', nietKlaar: c.status !== 'afgehandeld', isKlaar: c.status === 'afgehandeld',
+    oppakken: () => this.zetContactStatus(c.id, 'in behandeling'), afgehandeld: () => this.zetContactStatus(c.id, 'afgehandeld'), heropen: () => this.zetContactStatus(c.id, 'nieuw'), wis: () => this.wisContact(c) };
+});
+const ck = { lijst: ckLijst, geen: !ckLijst.length && !st.ckLaden && !st.ckFout, laden: !!st.ckLaden && !ckAlle.length, fout: st.ckFout || '', heeftFout: !!st.ckFout,
+  leegTekst: ckF === 'alles' ? 'Er zijn nog geen contactaanvragen.' : 'Er staan geen open contactaanvragen.',
+  filters: [['open', 'Open'], ['alles', 'Alles']].map(([id, label]) => ({ label, sel: ckF === id ? 'true' : 'false', kies: () => this.setState({ ckFilter: id }) })),
+  toonMelding: isBeheerder && ckNieuw > 0, meldTekst: ckNieuw === 1 ? 'Er is 1 nieuwe contactaanvraag via de website.' : 'Er zijn ' + ckNieuw + ' nieuwe contactaanvragen via de website.',
+  naar: () => this.naar('contact'), vernieuw: () => this.laadContact() };
 const dt = st.dt || LEEG_DT, dd = dt.d;
 const dtv = dd ? (() => { const r = rij(dd); return { naam: dd.naam, statusNaam: r.statusNaam, cls: r.cls, sub: r.sub, laden: dt.laden }; })() : { naam: 'Deelnemer', statusNaam: '', cls: 'p-mute', sub: '', laden: true };
 const tabs = [['traject', 'Traject'], ['agenda', 'Agenda'], ['intake', 'Intake'], ['trainingen', 'Trainingen'], ['koppelingen', 'Koppelingen'], ['gegevens', 'Gegevens']].map(([id, label]) => ({ label, sel: st.tab === id ? 'true' : 'false', go: () => this.setState({ tab: id, melding: null, fd: null, fe: null, fa: null }) }));
@@ -3279,7 +3358,7 @@ return {
   f: st.f, op: { naam: veld('naam'), status: veld('status'), fase: veld('fase'), focus: veld('focus'), werk: veld('werk'), start: veld('start'), telefoon: veld('telefoon'), email: veld('email'), opdrachtgever: veld('opdrachtgever') },
   busyAttr: st.busy ? 'disabled' : undefined, busyAria: st.busy ? 'true' : undefined, opslaanLabel: st.busy ? 'Bezig met opslaan…' : 'Deelnemer opslaan',
   naarNieuw: () => this.naar('nieuw'), naarLijst: () => this.naar('lijst'),
-  isBeheerder, dt: dtv, tabs, tab, orgs,
+  isBeheerder, ck, dt: dtv, tabs, tab, orgs,
   tr, md, oe, ib, ib2, bb, lp, vb, vd, wd, bw,
   wis: (() => { const wisId = st.wisId || (st.view === 'deelnemer' && dd ? dd.id : '');
     const doel = (st.deelnemers || []).find(x => x.id === wisId);
