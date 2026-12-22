@@ -1,0 +1,107 @@
+# nl|ar|ti|tr|uk|so|ku — woorden en zinnen van de A1-lessen. Gemaakt door Claude, nog niet nagekeken.
+goedemorgen|صباح الخير|ከመይ ሓዲርካ|günaydın|доброго ранку|subax wanaagsan|rojbaş
+goedemiddag|مساء الخير (بعد الظهر)|ከመይ ውዒልካ|iyi günler|добрий день|galab wanaagsan|nîvro baş
+tot morgen|إلى الغد|ክሳብ ጽባሕ|yarın görüşürüz|до завтра|ilaa berri|heta sibê
+fijn weekend|عطلة نهاية أسبوع سعيدة|ጽቡቕ ቀዳመ-ሰንበት|iyi hafta sonları|гарних вихідних|todobaad-dhammaad wanaagsan|dawiya hefteyê xweş
+de naam|الاسم|ስም|isim|ім'я|magaca|nav
+de collega|الزميل|መሳርሕቲ|iş arkadaşı|колега|shaqaale-wadaag|hevkar
+nieuw|جديد|ሓድሽ|yeni|новий|cusub|nû
+werken|يعمل|ምስራሕ|çalışmak|працювати|shaqayn|xebitîn
+begrijpen|يفهم|ምርዳእ|anlamak|розуміти|fahmid|fêmkirin
+herhalen|يكرر|ምድጋም|tekrarlamak|повторювати|ku celin|dubarekirin
+langzaam|ببطء|ቀስ ኢልካ|yavaş|повільно|tartiib|hêdî
+voordoen|يُري كيف يُفعل|ጌርካ ምርኣይ|nasıl yapıldığını göstermek|показати, як робити|tusid sida loo sameeyo|nîşandan
+pakken|يأخذ|ምውሳድ|almak|брати|qaadid|hildan
+brengen|يُحضر، ينقل|ምብጻሕ|götürmek|приносити|gayn|birin
+helpen|يساعد|ምሕጋዝ|yardım etmek|допомагати|caawin|alîkarî kirin
+klaar|منتهٍ، جاهز|ውዱእ|bitti, hazır|готово|dhammaad, diyaar|qediya, amade
+Goedemorgen! Hoe gaat het?|صباح الخير! كيف حالك؟|ከመይ ሓዲርካ! ከመይ ኣለኻ?|Günaydın! Nasılsın?|Доброго ранку! Як справи?|Subax wanaagsan! Sidee tahay?|Rojbaş! Tu çawa yî?
+Goed, dank je. En met jou?|بخير، شكرًا. وأنت؟|ጽቡቕ፣ የቐንየለይ። ንስኻኸ?|İyiyim, teşekkürler. Sen nasılsın?|Добре, дякую. А у вас?|Waan fiicanahay, mahadsanid. Adiguna?|Baş im, spas. Tu çawa yî?
+Doei, tot morgen!|وداعًا، إلى الغد!|ቻው፣ ክሳብ ጽባሕ!|Hoşça kal, yarın görüşürüz!|Бувай, до завтра!|Nabad gelyo, ilaa berri!|Bi xatirê te, heta sibê!
+Hallo, ik ben Sam. Ik ben nieuw.|مرحبًا، أنا سام. أنا جديد.|ሰላም፣ ኣነ ሳም እየ። ሓድሽ እየ።|Merhaba, ben Sam. Yeniyim.|Привіт, я Сам. Я новенький.|Salaan, waxaan ahay Sam. Waan cusubahay.|Silav, ez Sam im. Ez nû me.
+Hoe heet jij?|ما اسمك؟|መን ስምካ?|Senin adın ne?|Як вас звати?|Magacaa?|Navê te çi ye?
+Sorry, hoe heet je ook alweer?|عفوًا، ما اسمك مرة أخرى؟|ይቕሬታ፣ ስምካ መን ነበረ?|Pardon, adın neydi?|Вибачте, як вас звати, нагадайте?|Raalli ahow, magacaagu muxuu ahaa mar kale?|Bibore, navê te çi bû?
+Sorry, dat begrijp ik niet.|عفوًا، لا أفهم ذلك.|ይቕሬታ፣ እዚ ኣይተረደኣንን።|Pardon, bunu anlamıyorum.|Вибачте, я цього не розумію.|Raalli ahow, taas ma fahmin.|Bibore, ez vê fêm nakim.
+Kun je dat herhalen?|هل يمكنك أن تعيد ذلك؟|ክትደግመለይ ትኽእል ዶ?|Tekrar eder misin?|Можеш повторити?|Ma ku celin kartaa?|Tu dikarî dubare bikî?
+Kun je het voordoen?|هل يمكنك أن تريني كيف؟|ከተርእየኒ ትኽእል ዶ?|Nasıl yapıldığını gösterir misin?|Можеш показати, як це робити?|Ma i tusi kartaa sida loo sameeyo?|Tu dikarî nîşanî min bidî?
+Kun je me helpen?|هل يمكنك مساعدتي؟|ክትሕግዘኒ ትኽእል ዶ?|Bana yardım eder misin?|Можеш мені допомогти?|Ma i caawin kartaa?|Tu dikarî alîkariya min bikî?
+Waar is …?|أين …؟|… ኣበይ ኣሎ?|… nerede?|Де …?|Xaggee buu yaal …?|… li ku ye?
+Ik ben klaar. Wat kan ik nu doen?|لقد انتهيت. ماذا يمكنني أن أفعل الآن؟|ወዲአ ኣለኹ። ሕጂ እንታይ ክገብር እኽእል?|Bitirdim. Şimdi ne yapabilirim?|Я закінчив. Що я можу тепер робити?|Waan dhammeeyay. Maxaan hadda qaban karaa?|Min qedand. Niha ez dikarim çi bikim?
+de pallet|المنصة الخشبية|ፓለት|palet|палета|baalad|palet
+de doos|الصندوق|ሳንዱቕ|kutu|коробка|sanduuq|qutî
+de stelling|رف التخزين|መደርደሪ|depo rafı|стелаж|shelf-ka bakhaarka|refa depoyê
+de scanner|جهاز المسح|ስካነር|tarayıcı|сканер|iskaan|skaner
+de pallettruck|رافعة المنصات اليدوية|ናይ ፓለት መጓዓዝያ|transpalet|рокла (візок для палет)|gaari-gacmeedka baaladka|erebeya paletan
+de heftruck|الرافعة الشوكية|ፎርክሊፍት|forklift|навантажувач|fargeeto|forklîft
+de gang|الممر|መስመር|koridor|прохід|marin|korîdor
+het vak|الخانة|ክፋል መደርደሪ|raf gözü|комірка|qaybta shelf-ka|çavika refê
+de locatie|الموقع|ቦታ|konum|місце|goobta|cih
+boven|فوق|ላዕሊ|yukarıda|вгорі|kor|li jor
+onder|تحت|ታሕቲ|aşağıda|внизу|hoos|li jêr
+tellen|يعدّ|ምቑጻር|saymak|рахувати|tirin|jimartin
+scannen|يمسح بالجهاز|ስካን ምግባር|taramak|сканувати|iskaan garayn|skankirin
+het stuk|القطعة|ፍረ|adet|штука|xabbo|heb
+de code|الرمز|ኮድ|kod|код|koodh|kod
+het etiket|الملصق|ምልክት ወረቐት|etiket|етикетка|calaamad warqadeed|etîket
+de looproute|مسار المشي|መገዲ እግረኛ|yürüyüş yolu|пішохідний шлях|waddada lugta|rêya meşê
+het hesje|سترة السلامة|ናይ ድሕነት ጃኬት|yelek|жилет|jaakadda badbaadada|êlek
+de veiligheidsschoenen|أحذية السلامة|ናይ ድሕነት ጫማ|iş güvenliği ayakkabısı|захисне взуття|kabaha badbaadada|pêlavên ewlehiyê
+stop|توقف|ደው በል|dur|стоп|joogso|raweste
+Wat is dit?|ما هذا؟|እዚ እንታይ እዩ?|Bu ne?|Що це?|Waa maxay tani?|Ev çi ye?
+Hier is de doos.|هذا هو الصندوق.|እቲ ሳንዱቕ እንሆ።|İşte kutu.|Ось коробка.|Waa kan sanduuqii.|Qutî li vir e.
+Waar is gang 12?|أين الممر 12؟|መስመር 12 ኣበይ ኣሎ?|12 numaralı koridor nerede?|Де прохід 12?|Xaggee buu marinka 12 yahay?|Korîdora 12 li ku ye?
+Is het hier?|هل هو هنا؟|ኣብዚ ድዩ?|Burası mı?|Це тут?|Ma halkan baa?|Ew li vir e?
+Ik kan de locatie niet vinden.|لا أستطيع إيجاد الموقع.|ነቲ ቦታ ክረኽቦ ኣይከኣልኩን።|Konumu bulamıyorum.|Я не можу знайти місце.|Goobta ma heli karo.|Ez nikarim cih bibînim.
+Hoeveel stuks?|كم قطعة؟|ክንደይ ፍረ?|Kaç adet?|Скільки штук?|Immisa xabbo?|Çend heb?
+Het zijn er zes.|إنها ستة.|ሽዱሽተ እዮም።|Altı tane.|Їх шість.|Waa lix.|Şeş heb in.
+De scanner piept niet.|جهاز المسح لا يصدر صوتًا.|እቲ ስካነር ድምጺ ኣይገብርን።|Tarayıcı bip sesi çıkarmıyor.|Сканер не пищить.|Iskaanku ma dhawaaqayo.|Skaner deng dernaxe.
+Stop!|توقف!|ደው በል!|Dur!|Стій!|Joogso!|Raweste!
+Mag ik oversteken?|هل يمكنني العبور؟|ክሰግር ይፍቀደለይ ዶ?|Karşıya geçebilir miyim?|Можна перейти?|Ma ka gudbi karaa?|Ez dikarim derbas bibim?
+de emmer|الدلو|ባልዲ|kova|відро|baaldi|satil
+de doek|قطعة القماش|ጨርቂ|bez|ганчірка|maro|pate
+de mop|الممسحة|መወልወሊ|paspas|швабра|masaxaad|paspas
+de spray|البخاخ|ስፕረይ|sprey|спрей|buufin|sprey
+de schoonmaakkar|عربة التنظيف|ናይ ጽሬት ዓረብያ|temizlik arabası|візок для прибирання|gaariga nadiifinta|erebeya paqijiyê
+rood|أحمر|ቀይሕ|kırmızı|червоний|casaan|sor
+geel|أصفر|ብጫ|sarı|жовтий|jaalle|zer
+blauw|أزرق|ሰማያዊ|mavi|синій|buluug|şîn
+groen|أخضر|ቀጠልያ|yeşil|зелений|cagaar|kesk
+schoon|نظيف|ጽሩይ|temiz|чистий|nadiif|paqij
+vuil|متسخ|ረሳሕ|kirli|брудний|wasakh|qirêj
+hoog|عالٍ|ልዑል|yüksek|високо|sare|bilind
+laag|منخفض|ትሑት|alçak|низько|hoose|nizm
+de vloer|الأرضية|ባይታ|yer, zemin|підлога|dhulka|erd
+nat|مبلل|ጥሉል|ıslak|мокрий|qoyan|şil
+glad|زلق|ዘንሸራትት|kaygan|слизький|simbiriirix|şemitok
+het bord|اللوحة|ታቤላ|levha|знак, табличка|calaamad|tabelo
+droog|جاف|ንቑጽ|kuru|сухий|qallalan|hişk
+dweilen|يمسح الأرض|ባይታ ምውልዋል|yerleri silmek|мити підлогу|masaxid dhulka|paspaskirin
+Mag ik een schone doek?|هل يمكنني الحصول على قطعة قماش نظيفة؟|ጽሩይ ጨርቂ ክረክብ እኽእል ዶ?|Temiz bir bez alabilir miyim?|Можна мені чисту ганчірку?|Ma heli karaa maro nadiif ah?|Ez dikarim pateyekî paqij bistînim?
+Welke kleur doek is voor de wc?|ما لون القماش الخاص بالمرحاض؟|ንሽቓቕ ዝኸውን ጨርቂ እንታይ ሕብሪ እዩ?|Tuvalet için hangi renk bez?|Якого кольору ганчірка для туалету?|Maradee midabkeedu yahay kan musqusha?|Ji bo tuwaletê pateya kîjan rengî ye?
+Welke kleuren gebruiken jullie hier?|ما الألوان التي تستخدمونها هنا؟|ኣብዚ እንታይ ሕብርታት ትጥቀሙ?|Burada hangi renkleri kullanıyorsunuz?|Які кольори ви тут використовуєте?|Midabbadee ayaad halkan isticmaashaan?|Hûn li vir kîjan rengan bi kar tînin?
+Eerst de tafels, dan de vloer.|أولًا الطاولات، ثم الأرضية.|መጀመርታ ጣውላታት፣ ድሕሪኡ ባይታ።|Önce masalar, sonra yer.|Спочатку столи, потім підлога.|Marka hore miisaska, kadib dhulka.|Pêşî mase, paşê erd.
+Pas op, de vloer is nat!|انتبه، الأرض مبللة!|ተጠንቀቕ፣ እቲ ባይታ ጥሉል እዩ!|Dikkat, yer ıslak!|Обережно, підлога мокра!|Ka digtoonow, dhulku waa qoyan yahay!|Hay ji xwe hebe, erd şil e!
+Loop hier maar langs.|مرّ من هنا.|በዚ ሕለፍ።|Buradan geç.|Проходьте тут.|Halkan soo mar.|Ji vir derbas bibe.
+het verbod|المنع|ክልከላ|yasak|заборона|mamnuuc|qedexe
+de waarschuwing|التحذير|መጠንቀቕታ|uyarı|попередження|digniin|hişyarî
+het gebod|الإلزام (يجب فعله)|ግዴታ|zorunluluk|обов'язкова вимога|waajib|mecbûrî
+de nooduitgang|مخرج الطوارئ|ናይ ህጹጽ መውጽኢ|acil çıkış|аварійний вихід|albaabka degdegga ah|deriyê acîl
+de brandblusser|طفاية الحريق|መጥፍኢ ሓዊ|yangın söndürücü|вогнегасник|dab-damiye|agirkuj
+de handschoen|القفاز|ጓንቲ|eldiven|рукавичка|galoof|lepik
+de veiligheidsbril|نظارات السلامة|ናይ ድሕነት መነጽር|koruyucu gözlük|захисні окуляри|muraayadaha badbaadada|berçavka ewlehiyê
+de gehoorbescherming|واقي السمع|መከላኸሊ እዝኒ|kulak koruyucu|захист для вух|ilaaliyaha dhegaha|parêzera guhan
+de verzamelplaats|نقطة التجمع|መራኸቢ ቦታ|toplanma yeri|місце збору|goobta isu-imaatinka|cihê civînê
+het alarm|الإنذار|ኣላርም|alarm|сигнал тривоги|qaylo-dhaan|alarm
+vrij|خالٍ، غير مسدود|ነጻ፣ ዘይተዓጽወ|boş, açık|вільний|bannaan|vala
+pas op|انتبه|ተጠንቀቕ|dikkat et|обережно|ka digtoonow|hay ji xwe hebe
+niet aanraken|لا تلمس|ኣይትተንክፍ|dokunma|не торкатися|ha taaban|dest nede
+achteruit|إلى الخلف|ንድሕሪት|geriye|назад|dib u joogso|paşve
+het gevaar|الخطر|ሓደጋ|tehlike|небезпека|khatar|xeterî
+Dit bord betekent: verboden.|هذه اللوحة تعني: ممنوع.|እዚ ታቤላ፦ ክልኩል ማለት እዩ።|Bu levha şu demek: yasak.|Цей знак означає: заборонено.|Calaamaddan waxay ka dhigan tahay: mamnuuc.|Ev tabelo tê wateya: qedexe ye.
+Wat betekent dit bord?|ماذا تعني هذه اللوحة؟|እዚ ታቤላ እንታይ ማለት እዩ?|Bu levha ne demek?|Що означає цей знак?|Maxay calaamaddani ka dhigan tahay?|Ev tabelo tê çi wateyê?
+Mijn handschoen is kapot. Mag ik een nieuwe?|قفازي ممزق. هل يمكنني الحصول على واحد جديد؟|ጓንተይ ተቐዲዱ። ሓድሽ ክረክብ እኽእል ዶ?|Eldivenim yırtıldı. Yeni bir tane alabilir miyim?|Моя рукавичка порвалася. Можна нову?|Galoofkaygu waa jeexan yahay. Mid cusub ma heli karaa?|Lepika min çiriya. Ez dikarim yeke nû bistînim?
+Wat moet ik hier dragen?|ماذا يجب أن أرتدي هنا؟|ኣብዚ እንታይ ክኽደን ኣለኒ?|Burada ne giymeliyim?|Що мені тут треба одягнути?|Maxaan halkan xidhaa?|Li vir divê ez çi li xwe bikim?
+Waar is de nooduitgang?|أين مخرج الطوارئ؟|ናይ ህጹጽ መውጽኢ ኣበይ ኣሎ?|Acil çıkış nerede?|Де аварійний вихід?|Xaggee buu albaabka degdegga ahi yahay?|Deriyê acîl li ku ye?
+Waar is de verzamelplaats?|أين نقطة التجمع؟|መራኸቢ ቦታ ኣበይ ኣሎ?|Toplanma yeri nerede?|Де місце збору?|Xaggee bay goobta isu-imaatinku tahay?|Cihê civînê li ku ye?
+Pas op, een heftruck!|انتبه، رافعة شوكية!|ተጠንቀቕ፣ ፎርክሊፍት!|Dikkat, forklift!|Обережно, навантажувач!|Ka digtoonow, fargeeto!|Hay ji xwe hebe, forklîft!
+Niet aanraken, het is heet!|لا تلمسه، إنه ساخن!|ኣይትተንክፎ፣ ውዑይ እዩ!|Dokunma, sıcak!|Не торкайтеся, гаряче!|Ha taaban, waa kulul yahay!|Dest nede, germ e!

@@ -1,0 +1,119 @@
+# nl|ar|ti|tr|uk|so|ku — vaste vertalingen gesprekspartner. Gemaakt door Claude, nog niet nagekeken.
+Zeg het na. Twee keer.|كرّر الجملة. مرتين.|ደጊምካ በል። ክልተ ግዜ።|Tekrar et. İki kez.|Повторіть. Двічі.|Ku celi. Laba jeer.|Dubare bike. Du caran.
+Wat zeg jij? Kies een zin.|ماذا تقول أنت؟ اختر جملة.|ንስኻ እንታይ ትብል? ሓደ ምሉእ ሓሳብ ምረጽ።|Sen ne dersin? Bir cümle seç.|Що ви скажете? Виберіть речення.|Adigu maxaad oranaysaa? Dooro weedh.|Tu çi dibêjî? Hevokekê hilbijêre.
+Maak de zin. Tik op de woorden.|كوّن الجملة. اضغط على الكلمات.|ምሉእ ሓሳብ ስራሕ። ነተን ቃላት ጠውቐን።|Cümleyi kur. Kelimelere dokun.|Складіть речення. Натискайте на слова.|Samee weedha. Taabo erayada.|Hevokê çêke. Li peyvan bitikîne.
+Nu jij. Zeg het hardop. Schrijf het daarna op.|الآن دورك. قلها بصوت عالٍ. ثم اكتبها.|ሕጂ ንስኻ። ዓው ኢልካ በሎ። ድሕሪኡ ጽሓፎ።|Şimdi sen. Yüksek sesle söyle. Sonra yaz.|Тепер ви. Скажіть вголос. Потім напишіть.|Hadda waa adiga. Cod dheer ku dheh. Kadib qor.|Niha dora te ye. Bi dengê bilind bêje. Paşê binivîse.
+Nu jij. Wat zeg je?|الآن دورك. ماذا تقول؟|ሕጂ ንስኻ። እንታይ ትብል?|Şimdi sen. Ne dersin?|Тепер ви. Що ви скажете?|Hadda waa adiga. Maxaad oranaysaa?|Niha dora te ye. Tu çi dibêjî?
+Luister en tik op het goede plaatje.|استمع واضغط على الصورة الصحيحة.|ስማዕ እሞ ነቲ ቅኑዕ ስእሊ ጠውቕ።|Dinle ve doğru resme dokun.|Слухайте і натисніть на правильну картинку.|Dhageyso oo taabo sawirka saxda ah.|Guhdarî bike û li wêneyê rast bitikîne.
+Bijna. Luister nog een keer.|تقريبًا. استمع مرة أخرى.|ቀሪብካ። ሓንሳብ እንደገና ስማዕ።|Az kaldı. Bir kez daha dinle.|Майже. Послухайте ще раз.|Waad ku dhowdahay. Mar kale dhageyso.|Hindik ma. Careke din guhdarî bike.
+Het begint met:|تبدأ الجملة بـ:|ብኸምዚ ይጅምር፦|Şöyle başlıyor:|Починається так:|Waxay ku bilaabmaysaa:|Wisa dest pê dike:
+Dit is een goede zin:|هذه جملة صحيحة:|እዚ ቅኑዕ ምሉእ ሓሳብ እዩ፦|Bu doğru bir cümle:|Це правильне речення:|Tani waa weedh sax ah:|Ev hevokeke rast e:
+Probeer het in het Nederlands. Ik help je.|حاول بالهولندية. أنا أساعدك.|ብሆላንድኛ ፈትኖ። ክሕግዘካ እየ።|Hollandaca dene. Sana yardım ederim.|Спробуйте нідерландською. Я допоможу.|Ku isku day af Holland. Waan ku caawinayaa.|Bi Holendî biceribîne. Ez ê alîkariya te bikim.
+Dit hoef je hier niet te zeggen. We oefenen alleen zinnen voor het werk.|لا داعي لقول هذا هنا. نحن نتدرب فقط على جمل للعمل.|እዚ ኣብዚ ክትብሎ ኣየድልየካን። ንስራሕ ዝኸውን ሓሳባት ጥራይ ኢና ንለማመድ።|Bunu burada söylemen gerekmez. Sadece iş için cümleler çalışıyoruz.|Тут не треба цього казати. Ми вправляємо лише речення для роботи.|Tan halkan uma baahnid inaad ku sheegto. Waxaan ku celcelinaynaa oo keliya weedho shaqada.|Ne hewce ye ku tu vê li vir bibêjî. Em tenê hevokên ji bo kar hîn dibin.
+We oefenen: hallo zeggen. Jij heet vandaag Sam.|نتدرب على التحية. اسمك اليوم سام.|ሰላም ምባል ንለማመድ። ሎሚ ስምካ ሳም እዩ።|Selam vermeyi çalışıyoruz. Bugün adın Sam.|Вправляємо вітання. Сьогодні вас звати Сам.|Waxaan ku celcelinaynaa salaanta. Maanta magacaagu waa Sam.|Em silavdanê hîn dibin. Îro navê te Sam e.
+Goedemorgen. Ik ben Sam.|صباح الخير. أنا سام.|ከመይ ሓዲርካ። ኣነ ሳም እየ።|Günaydın. Ben Sam.|Доброго ранку. Я Сам.|Subax wanaagsan. Waxaan ahay Sam.|Rojbaş. Ez Sam im.
+Goedemorgen! Hoe heet je?|صباح الخير! ما اسمك؟|ከመይ ሓዲርካ! መን ስምካ?|Günaydın! Adın ne?|Доброго ранку! Як вас звати?|Subax wanaagsan! Magacaa?|Rojbaş! Navê te çi ye?
+Ik ben Sam.|أنا سام.|ኣነ ሳም እየ።|Ben Sam.|Я Сам.|Waxaan ahay Sam.|Ez Sam im.
+Ik ben nieuw hier.|أنا جديد هنا.|ኣነ ኣብዚ ሓድሽ እየ።|Burada yeniyim.|Я тут новенький.|Halkan waan ku cusubahay.|Ez li vir nû me.
+Ik ken jou niet. Vertel eens.|أنا لا أعرفك. أخبرني.|ኣይፈልጠካን እየ። ንገረኒ።|Seni tanımıyorum. Anlat bakalım.|Я вас не знаю. Розкажіть.|Kuma aqaan. Ii sheeg.|Ez te nas nakim. Ji min re bibêje.
+Hallo! Ben jij de nieuwe collega?|مرحبًا! هل أنت الزميل الجديد؟|ሰላም! እቲ ሓድሽ መሳርሕቲ ንስኻ ዲኻ?|Merhaba! Yeni iş arkadaşı sen misin?|Привіт! Ви новий колега?|Salaan! Ma adigaa ah shaqaalaha cusub?|Silav! Hevkarê nû tu yî?
+Ja, hallo. Ik ben Sam.|نعم، مرحبًا. أنا سام.|እወ፣ ሰላም። ኣነ ሳም እየ።|Evet, merhaba. Ben Sam.|Так, привіт. Я Сам.|Haa, salaan. Waxaan ahay Sam.|Erê, silav. Ez Sam im.
+We oefenen: een opdracht doen. Luister goed. Tik op het goede plaatje.|نتدرب على تنفيذ مهمة. استمع جيدًا. اضغط على الصورة الصحيحة.|ትእዛዝ ምፍጻም ንለማመድ። ጽቡቕ ጌርካ ስማዕ። ነቲ ቅኑዕ ስእሊ ጠውቕ።|Bir görevi yapmayı çalışıyoruz. İyi dinle. Doğru resme dokun.|Вправляємо виконання завдання. Слухайте уважно. Натисніть на правильну картинку.|Waxaan ku celcelinaynaa fulinta hawl. Si fiican u dhageyso. Taabo sawirka saxda ah.|Em pêkanîna erkekê hîn dibin. Baş guhdarî bike. Li wêneyê rast bitikîne.
+Pak de doos.|خذ الصندوق.|ነቲ ሳንዱቕ ውሰዶ።|Kutuyu al.|Візьміть коробку.|Qaado sanduuqa.|Qutiyê hilde.
+Pak drie dozen.|خذ ثلاثة صناديق.|ሰለስተ ሳናዱቕ ውሰድ።|Üç kutu al.|Візьміть три коробки.|Qaado saddex sanduuq.|Sê qutiyan hilde.
+Breng de doos naar de keuken.|خذ الصندوق إلى المطبخ.|ነቲ ሳንዱቕ ናብ ክሽነ ውሰዶ።|Kutuyu mutfağa götür.|Віднесіть коробку на кухню.|Sanduuqa gee jikada.|Qutiyê bibe metbexê.
+Eerst de handschoenen, dan de doos.|أولًا القفازات، ثم الصندوق.|መጀመርታ ጓንቲ፣ ድሕሪኡ ሳንዱቕ።|Önce eldivenler, sonra kutu.|Спочатку рукавички, потім коробка.|Marka hore galoofyada, kadib sanduuqa.|Pêşî lepik, paşê qutî.
+We oefenen: je begrijpt iets niet. Dat is niet erg. Vraag het!|نتدرب: لا تفهم شيئًا. لا بأس. اسأل!|ንለማመድ፦ ሓደ ነገር ኣይተረደኣካን። ጸገም የብሉን። ሕተት!|Çalışıyoruz: bir şeyi anlamıyorsun. Sorun değil. Sor!|Вправляємо: ви чогось не розумієте. Це не страшно. Запитайте!|Waxaan ku celcelinaynaa: wax ma fahmin. Dhib ma leh. Weydii!|Em hîn dibin: tu tiştekî fêm nakî. Ne xem e. Bipirse!
+Kunt u dat herhalen?|هل يمكنك أن تعيد ذلك؟|ክትደግሙለይ ትኽእሉ ዶ?|Tekrar eder misiniz?|Можете повторити?|Ma ku celin kartaa?|Hûn dikarin dubare bikin?
+Breng de pallet even naar de laadkade en meld je daarna bij Mo.|خذ المنصة الخشبية إلى رصيف التحميل ثم اذهب إلى مو.|ነቲ ፓለት ናብ መጽዓኒ ቦታ ውሰዶ፣ ድሕሪኡ ናብ ሞ ኪድ።|Paleti yükleme alanına götür, sonra Mo'nun yanına git.|Відвезіть палету до місця завантаження, а потім підійдіть до Мо.|Baalada gee goobta rarka, kadibna Mo u tag.|Paletê bibe cihê barkirinê û paşê here cem Mo.
+Langzaam, alstublieft.|ببطء من فضلك.|ቀስ ኢልኩም በጃኹም።|Yavaş, lütfen.|Повільно, будь ласка.|Tartiib, fadlan.|Hêdî, ji kerema xwe.
+Ik begrijp het niet.|أنا لا أفهم.|ኣይተረደኣንን።|Anlamıyorum.|Я не розумію.|Ma fahmin.|Ez fêm nakim.
+Begrijp je het woord steekwagen?|هل تفهم كلمة steekwagen؟|ነታ ቃል steekwagen ትርድኣካ ዶ?|steekwagen kelimesini anlıyor musun?|Ви розумієте слово steekwagen?|Ma fahamtay erayga steekwagen?|Tu peyva steekwagen fêm dikî?
+Pak de steekwagen.|خذ عربة اليد.|ነታ ናይ ኢድ ዓረብያ ውሰዳ።|El arabasını al.|Візьміть ручний візок.|Qaado gaari-gacanta.|Erebeya destan hilde.
+Wat betekent steekwagen?|ماذا تعني steekwagen؟|steekwagen እንታይ ማለት እዩ?|steekwagen ne demek?|Що означає steekwagen?|Maxay ka dhigan tahay steekwagen?|steekwagen tê çi wateyê?
+We oefenen: de opdracht terugzeggen. Dan weet je zeker dat het goed is.|نتدرب على إعادة المهمة. هكذا تتأكد أنك فهمت جيدًا.|ነቲ ትእዛዝ ደጊምካ ምባል ንለማመድ። ሽዑ ቅኑዕ ምዃኑ ትፈልጥ።|Görevi tekrar söylemeyi çalışıyoruz. Böylece doğru olduğundan emin olursun.|Вправляємо повторення завдання. Так ви будете впевнені, що все правильно.|Waxaan ku celcelinaynaa ku celinta hawsha. Markaas waad hubtaa inay sax tahay.|Em dubarekirina erkê hîn dibin. Wê demê tu piştrast î ku rast e.
+Oké. Drie dozen uit gang vier.|حسنًا. ثلاثة صناديق من الممر الرابع.|ሕራይ። ሰለስተ ሳናዱቕ ካብ መስመር ኣርባዕተ።|Tamam. Dördüncü koridordan üç kutu.|Добре. Три коробки з проходу чотири.|Hagaag. Saddex sanduuq oo ka yimid marinka afraad.|Baş e. Sê qutî ji korîdora çaran.
+Breng de doos naar Mo.|خذ الصندوق إلى مو.|ነቲ ሳንዱቕ ናብ ሞ ውሰዶ።|Kutuyu Mo'ya götür.|Віднесіть коробку Мо.|Sanduuqa u gee Mo.|Qutiyê bibe ji Mo re.
+Oké. De doos naar Mo.|حسنًا. الصندوق إلى مو.|ሕራይ። እቲ ሳንዱቕ ናብ ሞ።|Tamam. Kutu Mo'ya.|Добре. Коробку Мо.|Hagaag. Sanduuqa Mo.|Baş e. Qutî ji Mo re.
+Oké. Ik kom om tien uur.|حسنًا. سآتي في الساعة العاشرة.|ሕራይ። ሰዓት ዓሰርተ ክመጽእ እየ።|Tamam. Saat onda gelirim.|Добре. Я прийду о десятій.|Hagaag. Waxaan imanayaa tobanka.|Baş e. Ez ê saet dehan bêm.
+Kom om tien uur.|تعال في الساعة العاشرة.|ሰዓት ዓሰርተ ንዓ።|Saat onda gel.|Приходьте о десятій.|Kaalay tobanka.|Saet dehan were.
+Pak vijf dozen.|خذ خمسة صناديق.|ሓሙሽተ ሳናዱቕ ውሰድ።|Beş kutu al.|Візьміть п'ять коробок.|Qaado shan sanduuq.|Pênc qutiyan hilde.
+Oké. Vijf dozen.|حسنًا. خمسة صناديق.|ሕራይ። ሓሙሽተ ሳናዱቕ።|Tamam. Beş kutu.|Добре. П'ять коробок.|Hagaag. Shan sanduuq.|Baş e. Pênc qutî.
+We oefenen: vragen om spullen en om hulp.|نتدرب على طلب الأدوات والمساعدة.|ኣቕሑን ሓገዝን ምሕታት ንለማመድ።|Malzeme ve yardım istemeyi çalışıyoruz.|Вправляємо, як просити речі та допомогу.|Waxaan ku celcelinaynaa codsashada alaabta iyo caawimada.|Em xwestina alav û alîkariyê hîn dibin.
+Waar is de telefoon?|أين الهاتف؟|እቲ ተሌፎን ኣበይ ኣሎ?|Telefon nerede?|Де телефон?|Xaggee buu taleefanku yaal?|Telefon li ku ye?
+Ik heb handschoenen nodig.|أحتاج إلى قفازات.|ጓንቲ የድልየኒ ኣሎ።|Eldivene ihtiyacım var.|Мені потрібні рукавички.|Waxaan u baahanahay galoofyo.|Lepik ji min re lazim in.
+Wat heb je nodig?|ماذا تحتاج؟|እንታይ የድልየካ?|Neye ihtiyacın var?|Що вам потрібно?|Maxaad u baahan tahay?|Çi ji te re lazim e?
+De doos is zwaar. Wat vraag je?|الصندوق ثقيل. ماذا تطلب؟|እቲ ሳንዱቕ ከቢድ እዩ። እንታይ ትሓትት?|Kutu ağır. Ne sorarsın?|Коробка важка. Що ви запитаєте?|Sanduuqu waa culus yahay. Maxaad weydiinaysaa?|Qutî giran e. Tu çi dipirsî?
+Kunt u mij helpen?|هل يمكنك مساعدتي؟|ክትሕግዙኒ ትኽእሉ ዶ?|Bana yardım eder misiniz?|Можете мені допомогти?|Ma i caawin kartaa?|Hûn dikarin alîkariya min bikin?
+Je hebt geen handschoenen. Wat vraag je?|ليس لديك قفازات. ماذا تطلب؟|ጓንቲ የብልካን። እንታይ ትሓትት?|Eldivenin yok. Ne sorarsın?|У вас немає рукавичок. Що ви запитаєте?|Galoofyo ma haysatid. Maxaad weydiinaysaa?|Lepikên te tune ne. Tu çi dipirsî?
+We oefenen: je bent klaar met je werk. Wat zeg je dan?|نتدرب: انتهيت من عملك. ماذا تقول؟|ንለማመድ፦ ስራሕካ ወዲእካ። እንታይ ትብል?|Çalışıyoruz: işin bitti. Ne dersin?|Вправляємо: ви закінчили роботу. Що ви скажете?|Waxaan ku celcelinaynaa: shaqadii waad dhammaysay. Maxaad oranaysaa?|Em hîn dibin: karê te qediya. Tu çi dibêjî?
+Ik ben klaar.|لقد انتهيت.|ወዲአ ኣለኹ።|Bitirdim.|Я закінчив.|Waan dhammeeyay.|Min qedand.
+Wat moet ik nu doen?|ماذا يجب أن أفعل الآن؟|ሕጂ እንታይ ክገብር ኣለኒ?|Şimdi ne yapmalıyım?|Що мені тепер робити?|Maxaan hadda sameeyaa?|Niha divê ez çi bikim?
+Goed zo. Je bent klaar.|أحسنت. لقد انتهيت.|ጽቡቕ። ወዲእካ ኣለኻ።|Aferin. Bitirdin.|Молодець. Ви закінчили.|Waad fiican tahay. Waad dhammaysay.|Aferîn. Te qedand.
+Ben je klaar?|هل انتهيت؟|ወዲእካ ዶ?|Bitirdin mi?|Ви закінчили?|Ma dhammaysay?|Te qedand?
+Ja. Wat moet ik nu doen?|نعم. ماذا يجب أن أفعل الآن؟|እወ። ሕጂ እንታይ ክገብር ኣለኒ?|Evet. Şimdi ne yapmalıyım?|Так. Що мені тепер робити?|Haa. Maxaan hadda sameeyaa?|Erê. Niha divê ez çi bikim?
+Goed zo. Ga nu naar de vrachtwagen.|أحسنت. اذهب الآن إلى الشاحنة.|ጽቡቕ። ሕጂ ናብታ ናይ ጽዕነት መኪና ኪድ።|Aferin. Şimdi kamyona git.|Молодець. Тепер ідіть до вантажівки.|Waad fiican tahay. Hadda aad gaariga xamuulka.|Aferîn. Niha here cem kamyonê.
+Je werk is af. Wat zeg je?|عملك انتهى. ماذا تقول؟|ስራሕካ ተወዲኡ። እንታይ ትብል?|İşin bitti. Ne dersin?|Ваша робота готова. Що ви скажете?|Shaqadaadii way dhammaatay. Maxaad oranaysaa?|Karê te qediya. Tu çi dibêjî?
+Ik ben klaar. Wat moet ik nu doen?|لقد انتهيت. ماذا يجب أن أفعل الآن؟|ወዲአ ኣለኹ። ሕጂ እንታይ ክገብር ኣለኒ?|Bitirdim. Şimdi ne yapmalıyım?|Я закінчив. Що мені тепер робити?|Waan dhammeeyay. Maxaan hadda sameeyaa?|Min qedand. Niha divê ez çi bikim?
+We oefenen: er is een probleem. Wat zeg je?|نتدرب: هناك مشكلة. ماذا تقول؟|ንለማመድ፦ ጸገም ኣሎ። እንታይ ትብል?|Çalışıyoruz: bir sorun var. Ne dersin?|Вправляємо: є проблема. Що ви скажете?|Waxaan ku celcelinaynaa: dhibaato ayaa jirta. Maxaad oranaysaa?|Em hîn dibin: pirsgirêkek heye. Tu çi dibêjî?
+De doos is kapot.|الصندوق تالف.|እቲ ሳንዱቕ ተበላሺዩ።|Kutu bozuk.|Коробка пошкоджена.|Sanduuqu waa jaban yahay.|Qutî şikestî ye.
+De scanner doet het niet.|جهاز المسح لا يعمل.|እቲ ስካነር ኣይሰርሕን እዩ።|Tarayıcı çalışmıyor.|Сканер не працює.|Iskaanku ma shaqaynayo.|Skaner naxebite.
+Wat is er aan de hand?|ما الأمر؟|እንታይ ኣጋጢሙ?|Ne oldu?|Що сталося?|Maxaa dhacay?|Çi bûye?
+Is er een probleem?|هل هناك مشكلة؟|ጸገም ኣሎ ዶ?|Bir sorun var mı?|Є проблема?|Dhibaato ma jirtaa?|Pirsgirêk heye?
+Ja. Het product is op.|نعم. نفد المنتج.|እወ። እቲ ምህርቲ ተወዲኡ።|Evet. Ürün bitti.|Так. Товар закінчився.|Haa. Alaabtii way dhammaatay.|Erê. Berhem qediyaye.
+Kijk naar de doos. Wat is het probleem?|انظر إلى الصندوق. ما المشكلة؟|ነቲ ሳንዱቕ ርአዮ። እቲ ጸገም እንታይ እዩ?|Kutuya bak. Sorun ne?|Подивіться на коробку. Яка проблема?|Fiiri sanduuqa. Waa maxay dhibaatadu?|Li qutiyê binêre. Pirsgirêk çi ye?
+We oefenen: veilig werken. Luister goed.|نتدرب على العمل بأمان. استمع جيدًا.|ብውሕስነት ምስራሕ ንለማመድ። ጽቡቕ ጌርካ ስማዕ።|Güvenli çalışmayı öğreniyoruz. İyi dinle.|Вправляємо безпечну роботу. Слухайте уважно.|Waxaan ku celcelinaynaa shaqo ammaan ah. Si fiican u dhageyso.|Em xebata bi ewle hîn dibin. Baş guhdarî bike.
+Stop! Een heftruck!|توقف! رافعة شوكية!|ደው በል! ፎርክሊፍት!|Dur! Forklift!|Стій! Навантажувач!|Joogso! Fargeeto!|Raweste! Forklîft!
+Draag je hesje.|ارتدِ سترة السلامة.|ናይ ድሕነት ጃኬትካ ግበር።|Yeleğini giy.|Одягніть жилет.|Xidho jaakadda badbaadada.|Êlekê xwe li xwe bike.
+Pas op!|انتبه!|ተጠንቀቕ!|Dikkat!|Обережно!|Ka digtoonow!|Hay ji xwe hebe!
+Hier ligt iets op de vloer.|هنا شيء على الأرض.|ኣብዚ ኣብ ባይታ ሓደ ነገር ኣሎ።|Burada yerde bir şey var.|Тут щось лежить на підлозі.|Halkan wax baa dhulka yaal.|Li vir tiştek li erdê ye.
+Wat zie je?|ماذا ترى؟|እንታይ ትርኢ?|Ne görüyorsun?|Що ви бачите?|Maxaad aragtaa?|Tu çi dibînî?
+Gaat het? Wat is er?|هل أنت بخير؟ ما بك؟|ደሓን ዲኻ? እንታይ ኣሎ?|İyi misin? Ne oldu?|Ви в порядку? Що сталося?|Ma fiican tahay? Maxaa jira?|Tu baş î? Çi bû?
+Ik heb me pijn gedaan.|لقد تأذيت.|ተጎዲአ ኣለኹ።|Kendimi incittim.|Я травмувався.|Waan dhaawacmay.|Min xwe êşand.
+De vloer is nat. Mo komt eraan. Wat zeg je?|الأرض مبللة. مو قادم. ماذا تقول؟|እቲ ባይታ ጥሉል እዩ። ሞ ይመጽእ ኣሎ። እንታይ ትብል?|Yer ıslak. Mo geliyor. Ne dersin?|Підлога мокра. Іде Мо. Що ви скажете?|Dhulku waa qoyan yahay. Mo waa soo socdaa. Maxaad oranaysaa?|Erd şil e. Mo tê. Tu çi dibêjî?
+Pas op! De vloer is nat.|انتبه! الأرض مبللة.|ተጠንቀቕ! እቲ ባይታ ጥሉል እዩ።|Dikkat! Yer ıslak.|Обережно! Підлога мокра.|Ka digtoonow! Dhulku waa qoyan yahay.|Hay ji xwe hebe! Erd şil e.
+We oefenen: de tijd en de pauze.|نتدرب على الوقت والاستراحة.|ሰዓትን ዕረፍትን ንለማመድ።|Saati ve molayı çalışıyoruz.|Вправляємо час і перерву.|Waxaan ku celcelinaynaa waqtiga iyo nasashada.|Em dem û bêhnvedanê hîn dibin.
+Je begint om zeven uur.|تبدأ في الساعة السابعة.|ሰዓት ሸውዓተ ትጅምር።|Saat yedide başlıyorsun.|Ви починаєте о сьомій.|Waxaad bilaabaysaa toddobada.|Tu saet heftan dest pê dikî.
+Hoe laat is de pauze?|متى الاستراحة؟|ዕረፍቲ ሰዓት ክንደይ እዩ?|Mola saat kaçta?|О котрій перерва?|Nasashadu waa goorma?|Bêhnvedan saet çend e?
+De pauze is om tien uur. Goed?|الاستراحة في الساعة العاشرة. حسنًا؟|ዕረፍቲ ሰዓት ዓሰርተ እዩ። ሕራይ ዶ?|Mola saat onda. Tamam mı?|Перерва о десятій. Добре?|Nasashadu waa tobanka. Waa hagaag?|Bêhnvedan saet dehan e. Baş e?
+Ja. Om tien uur.|نعم. في الساعة العاشرة.|እወ። ሰዓት ዓሰርተ።|Evet. Saat onda.|Так. О десятій.|Haa. Tobanka.|Erê. Saet dehan.
+Sorry, ik ben te laat.|آسف، لقد تأخرت.|ይቕሬታ፣ ደንጒየ።|Özür dilerim, geç kaldım.|Вибачте, я запізнився.|Waan ka xumahay, waan soo daahay.|Bibore, ez dereng mam.
+Het is half acht. We zijn om zeven uur begonnen.|الساعة السابعة والنصف. بدأنا في السابعة.|ሰዓት ሸውዓተን ፈረቓን እዩ። ሰዓት ሸውዓተ ኢና ጀሚርና።|Saat yedi buçuk. Yedide başladık.|Зараз пів на восьму. Ми почали о сьомій.|Waa toddobada iyo badhkii. Waxaan bilownay toddobada.|Saet heft û nîv e. Me saet heftan dest pê kir.
+Je wilt weten wanneer de pauze is. Wat vraag je?|تريد أن تعرف متى الاستراحة. ماذا تسأل؟|ዕረፍቲ መዓስ ምዃኑ ክትፈልጥ ትደሊ። እንታይ ትሓትት?|Molanın ne zaman olduğunu bilmek istiyorsun. Ne sorarsın?|Ви хочете знати, коли перерва. Що ви запитаєте?|Waxaad rabtaa inaad ogaato goorta nasashadu tahay. Maxaad weydiinaysaa?|Tu dixwazî bizanî bêhnvedan kengî ye. Tu çi dipirsî?
+We oefenen: je bent ziek. Je belt naar je werk.|نتدرب: أنت مريض. تتصل بعملك.|ንለማመድ፦ ሓሚምካ። ናብ ስራሕካ ትድውል።|Çalışıyoruz: hastasın. İşyerini arıyorsun.|Вправляємо: ви захворіли. Ви телефонуєте на роботу.|Waxaan ku celcelinaynaa: waad buktaa. Waxaad wacaysaa shaqada.|Em hîn dibin: tu nexweş î. Tu telefonî karê xwe dikî.
+Ik ben ziek.|أنا مريض.|ሓሚመ ኣለኹ።|Hastayım.|Я хворий.|Waan bukaa.|Ez nexweş im.
+Ik kom vandaag niet.|لن آتي اليوم.|ሎሚ ኣይመጽእን እየ።|Bugün gelmiyorum.|Я сьогодні не прийду.|Maanta ma imanayo.|Ez îro nayêm.
+Kom je vandaag werken?|هل ستأتي إلى العمل اليوم؟|ሎሚ ክትሰርሕ ክትመጽእ ዲኻ?|Bugün işe geliyor musun?|Ви сьогодні прийдете на роботу?|Maanta shaqada ma imanaysaa?|Tu îro têyî kar?
+Wanneer kom je weer?|متى ستعود؟|መዓስ ክትምለስ ኢኻ?|Ne zaman döneceksin?|Коли ви повернетеся?|Goormaad soo noqonaysaa?|Tu yê kengî vegerî?
+Ik weet het nog niet. Ik bel morgen.|لا أعرف بعد. سأتصل غدًا.|ገና ኣይፈልጥን እየ። ጽባሕ ክድውል እየ።|Henüz bilmiyorum. Yarın ararım.|Я ще не знаю. Я зателефоную завтра.|Weli ma garanayo. Berri ayaan soo wacayaa.|Ez hîn nizanim. Ez ê sibê telefon bikim.
+Goedemorgen, met Linda. Zeg het maar.|صباح الخير، معك ليندا. تفضل.|ከመይ ሓዲርካ፣ ሊንዳ እየ። በል ንገረኒ።|Günaydın, ben Linda. Buyur.|Доброго ранку, це Лінда. Слухаю вас.|Subax wanaagsan, waa Linda. Ii sheeg.|Rojbaş, ez Linda me. Kerem bike.
+Ik ben ziek. Ik kom vandaag niet.|أنا مريض. لن آتي اليوم.|ሓሚመ ኣለኹ። ሎሚ ኣይመጽእን እየ።|Hastayım. Bugün gelmiyorum.|Я хворий. Я сьогодні не прийду.|Waan bukaa. Maanta ma imanayo.|Ez nexweş im. Ez îro nayêm.
+We oefenen: een briefje lezen. Kijk goed en luister naar de vraag.|نتدرب على قراءة ورقة العمل. انظر جيدًا واستمع إلى السؤال.|ናይ ስራሕ ወረቐት ምንባብ ንለማመድ። ጽቡቕ ጌርካ ርአ፣ ነቲ ሕቶ ስማዕ።|Bir iş notu okumayı çalışıyoruz. İyi bak ve soruyu dinle.|Вправляємо читання робочої записки. Дивіться уважно і слухайте запитання.|Waxaan ku celcelinaynaa akhrinta warqad shaqo. Si fiican u fiiri oo dhageyso su'aasha.|Em xwendina kaxezeke kar hîn dibin. Baş binêre û li pirsê guhdarî bike.
+Hoeveel moet je pakken?|كم يجب أن تأخذ؟|ክንደይ ክትወስድ ኣለካ?|Kaç tane alman gerekiyor?|Скільки вам треба взяти?|Immisa ayaad qaadaysaa?|Divê tu çend heban hildî?
+Welke locatie is het?|ما هو الموقع؟|ኣየናይ ቦታ እዩ?|Hangi konum?|Яке це місце?|Waa goobtee?|Kîjan cih e?
+Hoeveel moet ik pakken?|كم يجب أن آخذ؟|ክንደይ ክወስድ ኣለኒ?|Kaç tane almalıyım?|Скільки мені треба взяти?|Immisa ayaan qaadaa?|Divê ez çend heban hildim?
+Vraag het aantal.|اسأل عن العدد.|ብዝሒ ሕተት።|Sayıyı sor.|Запитайте кількість.|Weydii tirada.|Hejmarê bipirse.
+Je kunt het aantal niet lezen. Wat vraag je?|لا تستطيع قراءة العدد. ماذا تسأل؟|ነቲ ብዝሒ ከተንብቦ ኣይትኽእልን። እንታይ ትሓትት?|Sayıyı okuyamıyorsun. Ne sorarsın?|Ви не можете прочитати кількість. Що ви запитаєте?|Tirada ma akhrin kartid. Maxaad weydiinaysaa?|Tu nikarî hejmarê bixwînî. Tu çi dipirsî?
+We oefenen: iets moet anders. Fouten maken mag. Zo leer je.|نتدرب: شيء يجب أن يتغير. الخطأ مسموح. هكذا تتعلم.|ንለማመድ፦ ሓደ ነገር ክልወጥ ኣለዎ። ምግጋይ ይፍቀድ እዩ። ከምኡ ትመሃር።|Çalışıyoruz: bir şey farklı olmalı. Hata yapabilirsin. Böyle öğrenirsin.|Вправляємо: щось треба зробити інакше. Помилятися можна. Так ви вчитеся.|Waxaan ku celcelinaynaa: wax waa in la beddelo. Khalad waa la oggol yahay. Sidaas ayaad wax ku baranaysaa.|Em hîn dibin: divê tiştek cuda be. Şaşî dibe. Tu wisa hîn dibî.
+Oké, ik snap het.|حسنًا، فهمت.|ሕራይ፣ ተረዲኡኒ።|Tamam, anladım.|Добре, я зрозумів.|Hagaag, waan fahmay.|Baş e, min fêm kir.
+Dit moet anders. Kijk, zo doe je het.|هذا يجب أن يكون مختلفًا. انظر، هكذا تفعلها.|እዚ ብኻልእ ኣገባብ ክኸውን ኣለዎ። ርአ፣ ከምዚ ትገብሮ።|Bu farklı olmalı. Bak, böyle yapılır.|Це треба зробити інакше. Дивіться, ось так.|Tan si kale waa in loo sameeyo. Fiiri, sidan ayaad u samaynaysaa.|Divê ev cuda be. Binêre, tu wisa dikî.
+Kunt u het voordoen?|هل يمكنك أن تريني كيف؟|ከተርእዩኒ ትኽእሉ ዶ?|Nasıl yapıldığını gösterir misiniz?|Можете показати, як це робити?|Ma i tusi kartaa sida loo sameeyo?|Hûn dikarin nîşanî min bidin?
+Begrijp je het nog niet? Vraag het.|ألا تفهم بعد؟ اسأل.|ገና ኣይተረደኣካን ዶ? ሕተት።|Hâlâ anlamıyor musun? Sor.|Ще не розумієте? Запитайте.|Weli ma fahmin? Weydii.|Te hîn fêm nekir? Bipirse.
+Dit is nog niet goed. Wat zeg je?|هذا ليس جيدًا بعد. ماذا تقول؟|እዚ ገና ጽቡቕ ኣይኮነን። እንታይ ትብል?|Bu henüz iyi değil. Ne dersin?|Це ще не добре. Що ви скажете?|Tani weli ma fiicna. Maxaad oranaysaa?|Ev hîn ne baş e. Tu çi dibêjî?
+Pak de scanner.|خذ جهاز المسح.|ነቲ ስካነር ውሰዶ።|Tarayıcıyı al.|Візьміть сканер.|Qaado iskaanka.|Skanerê hilde.
+Ga naar gang vier.|اذهب إلى الممر الرابع.|ናብ መስመር ኣርባዕተ ኪድ።|Dördüncü koridora git.|Ідіть до проходу чотири.|Aad marinka afraad.|Here korîdora çaran.
+Pak drie dozen uit gang vier.|خذ ثلاثة صناديق من الممر الرابع.|ሰለስተ ሳናዱቕ ካብ መስመር ኣርባዕተ ውሰድ።|Dördüncü koridordan üç kutu al.|Візьміть три коробки з проходу чотири.|Saddex sanduuq ka qaado marinka afraad.|Ji korîdora çaran sê qutiyan hilde.
+Waar is de scanner?|أين جهاز المسح؟|እቲ ስካነር ኣበይ ኣሎ?|Tarayıcı nerede?|Де сканер?|Xaggee buu iskaanku yaal?|Skaner li ku ye?
+Pak de emmer.|خذ الدلو.|ነቲ ባልዲ ውሰዶ።|Kovayı al.|Візьміть відро.|Qaado baaldiga.|Satilê hilde.
+Pak twee blauwe doeken.|خذ قطعتي قماش زرقاوين.|ክልተ ሰማያዊ ጨርቂ ውሰድ።|İki mavi bez al.|Візьміть дві сині ганчірки.|Qaado laba maro oo buluug ah.|Du pateyên şîn hilde.
+Maak de wastafel schoon.|نظّف المغسلة.|ነቲ መሕጸቢ ኣጽርዮ።|Lavaboyu temizle.|Помийте умивальник.|Nadiifi saxanka gacmo-dhaqashada.|Destşokê paqij bike.
+Eerst de wastafel, dan de wc.|أولًا المغسلة، ثم المرحاض.|መጀመርታ መሕጸቢ፣ ድሕሪኡ ሽቓቕ።|Önce lavabo, sonra tuvalet.|Спочатку умивальник, потім туалет.|Marka hore saxanka, kadib musqusha.|Pêşî destşok, paşê tuwalet.
+Oké. Twee blauwe doeken.|حسنًا. قطعتا قماش زرقاوان.|ሕራይ። ክልተ ሰማያዊ ጨርቂ።|Tamam. İki mavi bez.|Добре. Дві сині ганчірки.|Hagaag. Laba maro oo buluug ah.|Baş e. Du pateyên şîn.
+Waar is de emmer?|أين الدلو؟|እቲ ባልዲ ኣበይ ኣሎ?|Kova nerede?|Де відро?|Xaggee buu baaldigu yaal?|Satil li ku ye?
+Goed zo. Maak nu het bureau schoon.|أحسنت. الآن نظّف المكتب.|ጽቡቕ። ሕጂ ነቲ ጠረጴዛ ቤት ጽሕፈት ኣጽርዮ።|Aferin. Şimdi masayı temizle.|Молодець. Тепер помийте робочий стіл.|Waad fiican tahay. Hadda nadiifi miiska xafiiska.|Aferîn. Niha maseya nivîsgehê paqij bike.
+De kraan is kapot.|الصنبور معطل.|እታ ናይ ማይ ቡምባ ተበላሽያ።|Musluk bozuk.|Кран зламаний.|Tuubbadu waa jaban tahay.|Mislik xera bûye.
+Ja. De zeep is op.|نعم. نفد الصابون.|እወ። እቲ ሳሙና ተወዲኡ።|Evet. Sabun bitti.|Так. Мило закінчилося.|Haa. Saabuuntii way dhammaatay.|Erê. Sabûn qediyaye.
+Welke ruimte is het?|أي غرفة هي؟|ኣየናይ ክፍሊ እዩ?|Hangi oda?|Яке це приміщення?|Waa qolkee?|Kîjan ode ye?
+Hoe laat begin je?|في أي ساعة تبدأ؟|ሰዓት ክንደይ ትጅምር?|Saat kaçta başlıyorsun?|О котрій ви починаєте?|Goormaad bilaabaysaa?|Tu saet çendan dest pê dikî?
+Je weet niet welke ruimte het is. Wat vraag je?|لا تعرف أي غرفة هي. ماذا تسأل؟|ኣየናይ ክፍሊ ምዃኑ ኣይትፈልጥን። እንታይ ትሓትት?|Hangi oda olduğunu bilmiyorsun. Ne sorarsın?|Ви не знаєте, яке це приміщення. Що ви запитаєте?|Ma garanaysid qolka uu yahay. Maxaad weydiinaysaa?|Tu nizanî kîjan ode ye. Tu çi dipirsî?
+We doen een hele werkdag. Van goedemorgen tot klaar.|سنقوم بيوم عمل كامل. من صباح الخير حتى النهاية.|ምሉእ ናይ ስራሕ መዓልቲ ንገብር። ካብ ከመይ ሓዲርካ ክሳብ መወዳእታ።|Tam bir iş günü yapıyoruz. Günaydından işin sonuna kadar.|Проходимо цілий робочий день. Від доброго ранку до кінця роботи.|Waxaan samaynaynaa maalin shaqo oo dhan. Laga bilaabo subax wanaagsan ilaa dhammaad.|Em rojeke kar a tevahî dikin. Ji rojbaşê heta dawiyê.

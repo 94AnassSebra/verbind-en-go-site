@@ -42,10 +42,11 @@ PAGES = {  # bestandsnaam op het canvas -> bestandsnaam in de export, beschrijvi
     'Inloggen.dc.html': ('inloggen.html', 'Inloggen op het begeleidingsportaal van Verbind&GO. Iedere rol ziet alleen wat voor die rol bedoeld is.'),
     'Portaal.dc.html': ('portaal.html', 'Demonstratie van het begeleidingsportaal van Verbind&GO met verzonnen gegevens.'),
     'MijnPortaal.dc.html': ('mijn-portaal.html', 'Het begeleidingsportaal van Verbind&GO. Alleen na inloggen.'),
+    'MijnLeren.dc.html': ('mijn-leren.html', 'Lessen en gesprekken oefenen voor deelnemers van Verbind&GO. Alleen na inloggen.'),
 }
 SHARED = ['Header.dc.html', 'Footer.dc.html']
 VOID = r'(input|br|img|hr|meta|link|source|wbr)'
-NOINDEX = {'portaal.html', 'mijn-portaal.html'}
+NOINDEX = {'portaal.html', 'mijn-portaal.html', 'mijn-leren.html'}
 
 def parse_dc(path):
     s = path.read_text(encoding='utf-8')
@@ -133,7 +134,7 @@ if (ROOT / 'oefenstof').exists():
 _connect = ["'self'"] + [u for u in [CFG.get('supabaseUrl', ''), re.sub(r'^(https://[^/]+).*$', r'\1', CFG.get('formEndpoint', ''))] if u]
 CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; '
        "script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-       "img-src 'self' data: blob: " + (CFG.get('supabaseUrl', '') or '') + "; media-src 'self' " + (CFG.get('supabaseUrl', '') or '') + "; connect-src " + ' '.join(_connect) + "; form-action 'self'; base-uri 'self'; object-src 'none'\">")
+       "img-src 'self' data: blob: " + (CFG.get('supabaseUrl', '') or '') + "; media-src 'self' blob: " + (CFG.get('supabaseUrl', '') or '') + "; connect-src " + ' '.join(_connect) + "; form-action 'self'; base-uri 'self'; object-src 'none'\">")
 written = []
 for name, (out, desc) in PAGES.items():
     key = name.replace('.dc.html', '')
@@ -192,9 +193,9 @@ if base:
     today = datetime.date.today().isoformat()
     urls = ''.join(f'<url><loc>{base}/{"" if p == "index.html" else p}</loc><lastmod>{today}</lastmod></url>' for p in written if p not in NOINDEX)
     (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding='utf-8')
-    (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /portaal.html\nDisallow: /mijn-portaal.html\nSitemap: {base}/sitemap.xml\n', encoding='utf-8')
+    (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /portaal.html\nDisallow: /mijn-portaal.html\nDisallow: /mijn-leren.html\nSitemap: {base}/sitemap.xml\n', encoding='utf-8')
 else:
-    (DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /portaal.html\nDisallow: /mijn-portaal.html\n', encoding='utf-8')
+    (DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /portaal.html\nDisallow: /mijn-portaal.html\nDisallow: /mijn-leren.html\n', encoding='utf-8')
 (DIST / '.nojekyll').write_text('', encoding='utf-8')
 
 # Cache-buster: elke lokale .js krijgt ?v=<inhoud-hash>, zodat browsers na een update meteen de nieuwe versie laden

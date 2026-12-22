@@ -1,0 +1,19 @@
+// deno test --allow-env supabase/tests/gesprek_test.ts   (bootst de database en de AI-dienst na)
+import { behandel, prive } from "../functions/gesprek/index.ts";
+import { KERNTAKEN, THEMAS } from "../functions/gesprek/scenarios.ts";
+const gelijk = (a: unknown, b: unknown, w = "") => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${w}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`); };
+Deno.env.set("SUPABASE_URL", "https://db.test"); Deno.env.set("ANTHROPIC_API_KEY", "test");
+let rpc: () => Response; let ai: () => Response; let gestuurd: any[] = []; let geteld = 0;
+globalThis.fetch = ((u: string, o: any) => { if (String(u).includes("ai_beurt")) { geteld++; return Promise.resolve(rpc()); } gestuurd.push(JSON.parse(o.body)); return Promise.resolve(ai()); }) as any;
+const reset = () => { gestuurd = []; geteld = 0; rpc = () => new Response("41"); ai = () => Response.json({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: "" }, { type: "text", text: JSON.stringify({ zeg: "Goedemorgen!", tip: "", keuzes: ["Hallo", "Doei", "x"], bedoeling_duidelijk: true, doel_gehaald: false }) }] }); };
+const vraag = (b: unknown, auth = "Bearer x") => behandel(new Request("https://f.test", { method: "POST", headers: { authorization: auth, origin: "https://verbindengo.nl" }, body: JSON.stringify(b) }));
+const P = { actie: "praat", kerntaak: 1, niveau: "A0", sector: "", beurten: [] };
+Deno.test("eerste beurt", async () => { reset(); const r = await vraag(P); gelijk(r.status, 200); const d = await r.json(); gelijk([d.zeg, d.keuzes.length, d.over], ["Goedemorgen!", 2, 41]); gelijk(gestuurd[0].messages.length, 1); });
+Deno.test("zonder inlog", async () => { reset(); gelijk((await vraag(P, "")).status, 401); gelijk(geteld, 0); });
+Deno.test("privégegevens gaan niet door en tellen niet", async () => { reset(); const r = await vraag({ ...P, beurten: [{ wie: "noor", tekst: "Hoi" }, { wie: "ik", tekst: "mijn nummer is 06 12 34 56 78" }] }); gelijk([r.status, gestuurd.length, geteld], [422, 0, 0]); });
+Deno.test("verkeerde volgorde of onbekend scenario", async () => { reset(); for (const x of [{ ...P, beurten: [{ wie: "ik", tekst: "a" }] }, { ...P, beurten: [{ wie: "noor", tekst: "a" }] }, { ...P, kerntaak: 99 }, { ...P, thema: "toString" }, { ...P, niveau: "C1" }, null]) gelijk((await vraag(x)).status, 400); gelijk(geteld, 0); });
+Deno.test("limiet en akkoord uit de database", async () => { reset(); rpc = () => Response.json({ message: "ai_daglimiet" }, { status: 400 }); gelijk((await vraag(P)).status, 429); rpc = () => Response.json({ message: "ai_geen_akkoord" }, { status: 400 }); gelijk((await vraag(P)).status, 403); gelijk(gestuurd.length, 0); });
+Deno.test("storing en weigering", async () => { reset(); ai = () => new Response("", { status: 529 }); gelijk((await vraag(P)).status, 502); ai = () => Response.json({ stop_reason: "refusal", content: [] }); gelijk((await vraag(P)).status, 502); });
+Deno.test("laatste beurt sluit af", async () => { reset(); const beurten = Array.from({ length: 14 }, (_, i) => ({ wie: i % 2 ? "ik" : "noor", tekst: "ok" })); const d = await (await vraag({ ...P, beurten })).json(); gelijk(d.klaar, true); if (!gestuurd[0].system.includes("laatste beurt")) throw new Error("geen afsluiting"); });
+Deno.test("vertalen", async () => { reset(); ai = () => Response.json({ content: [{ type: "text", text: '{"vertaling":"Merhaba"}' }] }); gelijk((await (await vraag({ actie: "vertaal", tekst: "Hallo", naar: "tr" })).json()).vertaling, "Merhaba"); gelijk((await vraag({ actie: "vertaal", tekst: "Hallo", naar: "xx" })).status, 400); });
+Deno.test("alle scenario's aanwezig, filter klopt", () => { gelijk([Object.keys(KERNTAKEN).length, Object.keys(THEMAS).length], [12, 26]); gelijk([prive("a@b.nl"), prive("123456782"), prive("Pak 12 dozen uit 12-03"), prive("NL91 ABNA 0417")], [true, true, false, true]); });

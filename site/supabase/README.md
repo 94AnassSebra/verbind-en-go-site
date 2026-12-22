@@ -63,3 +63,11 @@ supabase/tests/run_local.sh
 - Bewaartermijnen technisch: een opschoonroutine voor afgeronde trajecten (nog te bouwen, termijn is een beleidskeuze).
 - Back-ups staan aan op Pro (dagelijks); point-in-time recovery is een optie.
 - Logging van *lezen* gebeurt niet in de database (wel van alle wijzigingen). Wil je inzage-logging, dan kan dat via de API-laag (Edge Function) — later te bepalen.
+
+## Deelnemersomgeving en gesprekspartner (22 december 2026)
+
+- `migrations/0025_deelnemersomgeving.sql`: begrijptaal en AI-akkoord, zelf oefenen, openzetten, gesprekken (nooit tekst), AI-schakelaar en limieten, account koppelen. Test: `tests/03_deelnemersomgeving_test.sql`.
+- `functions/gesprek/`: serverfunctie voor vrij praten met Claude. Bewaart en logt geen tekst. Test: `tests/gesprek_test.ts`.
+- Volgorde bij livegang: 1. migratie 0025, 2. functie `gesprek` (JWT-controle aan), 3. website. Vrij praten blijft uit tot de beheerder het aanzet.
+- API-sleutel: Supabase → Edge Functions → Secrets → `ANTHROPIC_API_KEY`. Nooit in de code of in de chat. Ander model: `GESPREK_MODEL`.
+- Deelnemer laten inloggen: uitnodigen met rol `deelnemer`, daarna in het portaal bij de deelnemer → Trainingen → Account koppelen.
