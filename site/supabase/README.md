@@ -71,3 +71,9 @@ supabase/tests/run_local.sh
 - Volgorde bij livegang: 1. migratie 0026, 2. functie `gesprek` (JWT-controle aan), 3. website. Vrij praten blijft uit tot de beheerder het aanzet.
 - API-sleutel: Supabase → Edge Functions → Secrets → `ANTHROPIC_API_KEY`. Nooit in de code of in de chat. Ander model: `GESPREK_MODEL`.
 - Deelnemer laten inloggen: uitnodigen met rol `deelnemer`, daarna in het portaal bij de deelnemer → Trainingen → Account koppelen.
+
+## Teamagenda en vergaderingen (migratie 0027)
+
+- `team_bezet(van, tot)`: alleen voor beheerders. Geeft per medewerker begin en einde terug, nooit naam, titel, plaats of toelichting van een afspraak.
+- `vergaderingen` en `vergadering_deelnemers`: alleen de planner en de genodigden lezen mee. Wijzigen kan alleen via `plan_vergadering`, `zeg_vergadering_af` (beheerder die het plande) en `antwoord_vergadering` (genodigde).
+- Test: `supabase/tests/04_teamagenda_test.sql`. Volgorde live: eerst 0026, dan 0027, daarna pas de site pushen.

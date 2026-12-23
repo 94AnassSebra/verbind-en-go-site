@@ -483,7 +483,7 @@ input,select,textarea,button{font:inherit}
 .ov-leeg{margin:0;color:#5E706E;font-size:15px}
 .ov-label{margin:0;font:700 12px/1 'Figtree',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1F7A74}
 .ov-sub{margin:0;color:#4F6260;font-size:15px;line-height:1.55}
-.ov-afsprlijst,.ov-aandachtlijst,.ov-personen{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ov-afsprlijst,.ov-aandachtlijst,.ov-personen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .ov-afsprrij,.ov-aandachtrij,.ov-persoon{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #EFE8DD;background:#FBF9F5;border-radius:18px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,background .2s}
 .ov-afsprrij:hover,.ov-aandachtrij:hover,.ov-persoon:hover{border-color:#BFDCD6;background:#fff}
 .ov-afsprrij:focus-visible,.ov-aandachtrij:focus-visible,.ov-persoon:focus-visible{outline:3px solid #F0862B;outline-offset:2px}
@@ -896,10 +896,10 @@ input,select,textarea,button{font:inherit}
 .ag-dag{position:relative;min-height:104px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:8px;border-radius:14px;border:1px solid #F1EBE1;background:#FFFFFF;text-align:left;cursor:pointer;min-width:0;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
 .ag-dag:hover{border-color:#9FD3C8;transform:translateY(-1px)}
 .ag-dag.weekend{background:#FCFAF6}
-.ag-dag.buiten{background:transparent;border-style:dashed;opacity:.55}
+.ag-dag.buiten{background:transparent;border-style:dashed}.ag-dag.buiten .ag-nr{color:#5E6E6B}
 .ag-dag.gekozen{border-color:#1F5D5A;box-shadow:0 0 0 2px #1F5D5A inset}
 .ag-nr{font:700 14px/1 'Outfit',system-ui,sans-serif;color:#1B2A2A;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
-.ag-dag.vandaag .ag-nr{background:#F0862B;color:#FFFFFF}
+.ag-dag.vandaag .ag-nr{background:#F0862B;color:#2A1503}
 .ag-items{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ag-chip{display:block;font-size:11.5px;line-height:1.3;padding:3px 6px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid currentColor}
 .ag-chip b{font-weight:700}
@@ -943,6 +943,45 @@ input,select,textarea,button{font:inherit}
 .ag-msub{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:#4F6260;overflow-wrap:anywhere}
 .ag-macts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px;font-size:14px}
 .ag-week .mp-tellers strong{font-size:30px}
+
+/* teamagenda en vergaderingen */
+.st-vergadering{color:#5B3A86;background:#EFE8F8}
+.ag-legenda .st-vergadering{background:currentColor}
+.ag-tijdlijn li.st-vergadering .ag-blok{border-left-color:#5B3A86}
+.vg-leden{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.vg-leden li,.ag-tijdlijn .vg-leden li{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #EAE2D6;font-size:13.5px;color:#1B2A2A}
+.vg-leden b{font-weight:700}
+.vg-leden .aw-ja b{color:#1F5D5A}.vg-leden .aw-nee b{color:#A0302A}.vg-leden .aw-misschien b,.vg-leden .aw-uitgenodigd b{color:#9A4A0C}
+.vg-antw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.vg-antw button,.vg-wie label{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #CFE3DD;background:#FFFFFF;font:600 14.5px/1 'Figtree',system-ui,sans-serif;color:#1F5D5A;cursor:pointer}
+.vg-antw button:hover{border-color:#1F5D5A}
+.vg-antw button[aria-pressed="true"]{background:#1F5D5A;border-color:#1F5D5A;color:#FFFFFF}
+.vg-tekst{margin:8px 0 0;font-size:14.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.vg-wie{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
+.vg-wie legend{padding:0;margin:0 0 6px;font-weight:600}
+.vg-wie label{display:inline-flex;align-items:center;gap:8px}
+.vg-wie label.aan{background:#E9F4F1;border-color:#1F5D5A}
+.vg-wie input{width:20px;height:20px;accent-color:#1F5D5A}
+.vg-bezet{padding:14px 16px;border-radius:14px;background:#FFFFFF;border:1px solid #EAE2D6;display:grid;gap:8px}
+.vg-bezet ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14.5px}
+.vg-oordeel{margin:0;padding:10px 12px;border-radius:12px;font-weight:600;line-height:1.45}
+.vg-goed{background:#E7F3F0;color:#1F5D5A}.vg-botst{background:#FFF4EA;color:#7A3A08}
+.tm-tabel{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.tm-tabel th,.tm-tabel td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #EFE8DD;overflow-wrap:anywhere}
+.tm-tabel thead th{font:700 15px/1.25 'Outfit',system-ui,sans-serif;color:#1F5D5A}
+.tm-tabel tbody th{width:104px;font-weight:600;font-size:14.5px}
+.tm-tabel thead th:first-child{width:104px}
+.tm-tabel tr.vandaag th,.tm-tabel tr.vandaag td{background:#FFF7EE}
+.tm-rol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.tm-blok{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;line-height:1.35;padding:7px 9px;border-radius:9px;border:0;border-left:3px solid #8C9A97;background:#EEF1F0;color:#34413F}
+.tm-blok b{display:block;font-weight:700}
+.tm-blok.eigen{border-left-color:#1F5D5A;background:#E7F3F0;color:#1F5D5A}
+.tm-blok.verg{border-left-color:#5B3A86;background:#EFE8F8;color:#5B3A86;cursor:pointer}
+.tm-blok.verg:hover{text-decoration:underline}
+.tm-vrij{color:#5E6E6B;font-size:13.5px}
+.tm-naam{display:none}
+.tm-scroll{overflow-x:auto}
+@media (max-width:720px){.tm-tabel,.tm-tabel tbody,.tm-tabel tr,.tm-tabel th,.tm-tabel td{display:block;width:auto}.tm-tabel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tm-tabel tbody th{width:auto;font-size:16px;border:0;padding:14px 10px 4px}.tm-tabel td{border:0;padding:6px 10px}.tm-tabel tr{border-bottom:1px solid #EFE8DD}.tm-naam{display:block;font-weight:600;font-size:13.5px;color:#4F6260;margin-bottom:4px}}
 
 .mp-skip{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 14px;border-radius:10px;background:#0D3534;color:#FFFFFF;font-weight:600}
 .mp-skip:focus{top:12px}
@@ -1099,8 +1138,8 @@ input,select,textarea,button{font:inherit}
 
 <section class="ov-kaart ov-coach" aria-labelledby="ov-coach-t">
 <span class="ov-coach-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
-<div><p class="ov-label">In ontwikkeling</p><h2 id="ov-coach-t">AI-gesprekspartner</h2><p class="ov-sub">Deelnemers oefenen straks hier werkgesprekken: opdrachten begrijpen, vragen stellen en melden. Met vertaling naar hun begrijptaal.</p></div>
-<span class="ov-binnenkort">Binnenkort</span>
+<div><p class="ov-label">Nieuw</p><h2 id="ov-coach-t">Gesprekspartner Noor</h2><p class="ov-sub">Deelnemers oefenen werkgesprekken met Noor, met vertaling naar hun begrijptaal. Vrij praten met AI staat nog uit. Kijk bij een deelnemer onder Trainingen.</p></div>
+<button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{ov.naarLijst}}">Naar deelnemers</button>
 </section>
 </div>
 </sc-if>
@@ -1800,11 +1839,58 @@ input,select,textarea,button{font:inherit}
 <div class="ag-kop">
 <div><p class="p-label" style="margin:0 0 8px">Agenda</p><h1 class="p-h1" id="mp-titel" tabindex="-1" style="margin:0">{{ag.maandNaam}}</h1></div>
 <div class="ag-knoppen">
-<div class="p-tabs" role="group" aria-label="Weergave" style="margin:0"><button type="button" aria-pressed="{{ag.maandP}}" onClick="{{ag.toonMaand}}">Maand</button><button type="button" aria-pressed="{{ag.lijstP}}" onClick="{{ag.toonLijst}}">Lijst</button></div>
-<sc-if value="{{ag.isMaand}}" hint-placeholder-val="{{ true }}"><div class="ag-nav"><button type="button" class="ag-pijl" onClick="{{ag.vorige}}" aria-label="Vorige maand">‹</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{ag.vandaag}}">Vandaag</button><button type="button" class="ag-pijl" onClick="{{ag.volgende}}" aria-label="Volgende maand">›</button></div></sc-if>
+<sc-if value="{{ag.magTeam}}" hint-placeholder-val="{{ false }}"><div class="p-tabs" role="group" aria-label="Wiens agenda" style="margin:0"><button type="button" aria-pressed="{{ag.mijnP}}" onClick="{{ag.toonMijn}}">Mijn agenda</button><button type="button" aria-pressed="{{ag.teamP}}" onClick="{{ag.toonTeam}}">Team</button></div></sc-if>
+<sc-if value="{{ag.isTeam}}" hint-placeholder-val="{{ false }}"><div class="ag-nav"><button type="button" class="ag-pijl" onClick="{{tm.vorige}}" aria-label="Vorige week">‹</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{tm.dezeWeek}}">Deze week</button><button type="button" class="ag-pijl" onClick="{{tm.volgende}}" aria-label="Volgende week">›</button></div></sc-if>
+<sc-if value="{{ag.isMijn}}" hint-placeholder-val="{{ true }}"><div class="p-tabs" role="group" aria-label="Weergave" style="margin:0"><button type="button" aria-pressed="{{ag.maandP}}" onClick="{{ag.toonMaand}}">Maand</button><button type="button" aria-pressed="{{ag.lijstP}}" onClick="{{ag.toonLijst}}">Lijst</button></div></sc-if>
+<sc-if value="{{ag.isMijnMaand}}" hint-placeholder-val="{{ true }}"><div class="ag-nav"><button type="button" class="ag-pijl" onClick="{{ag.vorige}}" aria-label="Vorige maand">‹</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{ag.vandaag}}">Vandaag</button><button type="button" class="ag-pijl" onClick="{{ag.volgende}}" aria-label="Volgende maand">›</button></div></sc-if>
 </div>
 </div>
 
+<sc-if value="{{ag.isTeam}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{vf.open}}" hint-placeholder-val="{{ false }}">
+<section class="p-card" aria-labelledby="vf-kop">
+<h2 class="p-h2" id="vf-kop" style="margin:0 0 14px">{{vf.kop}}</h2>
+<form class="mp-sub" onSubmit="{{vf.opslaan}}" novalidate aria-labelledby="vf-kop">
+<div class="p-field"><label for="vf-titel">Waar gaat het over? (verplicht)</label><input id="vf-titel" type="text" value="{{vfn.titel}}" onChange="{{vop.titel}}" maxlength="160" placeholder="Bijvoorbeeld: teamoverleg"></div>
+<fieldset class="vg-wie"><legend>Wie doen er mee? (verplicht)</legend>
+<sc-for list="{{vf.wie}}" as="w" hint-placeholder-count="3"><label class="{{w.cls}}"><input type="checkbox" checked="{{w.aan}}" onChange="{{w.wissel}}"> {{w.naam}}</label></sc-for>
+</fieldset>
+<sc-if value="{{vf.geenCollega}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg">Er zijn nog geen andere medewerkers met een actief account.</p></sc-if>
+<div class="mp-rij">
+<div class="p-field" style="flex:2 1 160px"><label for="vf-dag">Dag (verplicht)</label><input id="vf-dag" type="date" value="{{vfn.dag}}" onChange="{{vf.opDag}}"></div>
+<div class="p-field" style="flex:1 1 110px"><label for="vf-van">Begin (verplicht)</label><input id="vf-van" type="time" value="{{vfn.van}}" onChange="{{vop.van}}" step="300"></div>
+<div class="p-field" style="flex:1 1 130px"><label for="vf-duur">Hoe lang?</label><select id="vf-duur" value="{{vfn.duur}}" onChange="{{vop.duur}}"><sc-for list="{{vf.duren}}" as="d" hint-placeholder-count="5"><option value="{{d.v}}">{{d.naam}}</option></sc-for></select></div>
+</div>
+<div class="vg-bezet">
+<p class="mp-subtitel">Wie is er bezet op {{vf.dagTekst}}?</p>
+<ul><sc-for list="{{vf.bezet}}" as="b" hint-placeholder-count="2"><li><b>{{b.naam}}:</b> {{b.tijden}}</li></sc-for></ul>
+<p class="vg-oordeel {{vf.oordeelCls}}" role="status">{{vf.oordeel}}</p>
+<div><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{vf.zoekVrij}}" disabled="{{vf.zoekUit}}">Zoek het eerste vrije moment</button></div>
+<p class="mp-uitleg">We zoeken op werkdagen tussen 9.00 en 17.00 uur, tot vier weken vooruit.</p>
+</div>
+<label class="mp-check"><input type="checkbox" checked="{{vfn.online}}" onChange="{{vop.online}}"> Online vergadering</label>
+<div class="p-field"><label for="vf-loc">{{vf.locLabel}}</label><input id="vf-loc" type="text" value="{{vfn.locatie}}" onChange="{{vop.locatie}}" maxlength="300"></div>
+<div class="p-field"><label for="vf-toel">Wat bespreken jullie?</label><textarea id="vf-toel" value="{{vfn.toelichting}}" onChange="{{vop.toelichting}}" maxlength="1000" rows="3" aria-describedby="vf-hulp"></textarea><p class="mp-uitleg" id="vf-hulp">Zet hier geen namen of gegevens van deelnemers in.</p></div>
+<sc-if value="{{vf.wijzigt}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg">Verandert de tijd? Dan vragen we iedereen opnieuw om antwoord te geven.</p></sc-if>
+<div class="mp-acts"><button type="submit" class="p-btn p-btn-primary p-btn-sm" disabled="{{busyAttr}}">{{vf.knop}}</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{vf.annuleer}}">Annuleren</button></div>
+</form>
+</section>
+</sc-if>
+<section class="p-card" aria-labelledby="tm-kop" style="margin-top:{{vf.ruimte}}">
+<div class="mp-kop" style="margin:0 0 6px"><h2 class="p-h2" id="tm-kop">{{tm.weekNaam}}</h2><sc-if value="{{vf.dicht}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{vf.nieuw}}">Vergadering plannen</button></sc-if></div>
+<p class="mp-uitleg" style="margin:0 0 14px">Van collega’s zie je alleen of ze bezet zijn. Alleen beheerders zien deze agenda.</p>
+<sc-if value="{{tm.laadt}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" role="status">De agenda wordt geladen…</p></sc-if>
+<sc-if value="{{tm.klaar}}" hint-placeholder-val="{{ true }}"><div class="tm-scroll" tabindex="0" role="region" aria-labelledby="tm-kop"><table class="tm-tabel" style="min-width:{{tm.breed}}">
+<thead><tr><th scope="col">Dag</th><sc-for list="{{tm.team}}" as="t" hint-placeholder-count="3"><th scope="col">{{t.naam}}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{tm.dagen}}" as="d" hint-placeholder-count="5"><tr class="{{d.cls}}"><th scope="row">{{d.naam}}</th>
+<sc-for list="{{d.cellen}}" as="c" hint-placeholder-count="3"><td><span class="tm-naam">{{c.naam}}</span>
+<sc-if value="{{c.leeg}}" hint-placeholder-val="{{ false }}"><span class="tm-vrij">Niets gepland</span></sc-if>
+<ul class="tm-rol"><sc-for list="{{c.items}}" as="i" hint-placeholder-count="1"><li><sc-if value="{{i.klik}}" hint-placeholder-val="{{ false }}"><button type="button" class="tm-blok verg" onClick="{{i.klik}}"><b>{{i.tijd}}</b> {{i.tekst}}</button></sc-if><sc-if value="{{i.vast}}" hint-placeholder-val="{{ true }}"><span class="tm-blok {{i.cls}}"><b>{{i.tijd}}</b> {{i.tekst}}</span></sc-if></li></sc-for></ul></td></sc-for></tr></sc-for></tbody>
+</table></div></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ag.isMijn}}" hint-placeholder-val="{{ true }}">
 <div class="ag-indeling">
 <div class="ag-hoofd">
 
@@ -1818,7 +1904,7 @@ input,select,textarea,button{font:inherit}
 <span class="ag-stippen" aria-hidden="true"><sc-for list="{{d.toon}}" as="a" hint-placeholder-count="2"><i class="{{a.cls}}"></i></sc-for></span>
 </button></sc-for>
 </div>
-<div class="ag-legenda" aria-label="Kleuren"><span><i class="st-gepland"></i>Gepland</span><span><i class="st-bevestigd"></i>Bevestigd</span><span><i class="st-wijziging_aangevraagd"></i>Wijziging gevraagd</span><span><i class="st-afgerond"></i>Afgerond</span><span><i class="st-geannuleerd"></i>Afgezegd</span></div>
+<div class="ag-legenda" aria-label="Kleuren"><span><i class="st-gepland"></i>Gepland</span><span><i class="st-bevestigd"></i>Bevestigd</span><span><i class="st-wijziging_aangevraagd"></i>Wijziging gevraagd</span><span><i class="st-afgerond"></i>Afgerond</span><span><i class="st-geannuleerd"></i>Afgezegd</span><span><i class="st-vergadering"></i>Vergadering</span></div>
 </section>
 
 <section class="p-card ag-daglijst" aria-labelledby="ag-dagtitel">
@@ -1840,7 +1926,15 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{ag.dagLeeg}}" hint-placeholder-val="{{ false }}"><div class="p-empty">Geen afspraken op deze dag.</div></sc-if>
 <ol class="ag-tijdlijn"><sc-for list="{{ag.dagItems}}" as="a" hint-placeholder-count="2"><li class="{{a.cls}}">
 <span class="ag-tijd">{{a.tijd}}</span>
-<div class="ag-blok"><p style="margin:0;font-weight:600">{{a.titel}}</p><p class="mp-uitleg" style="margin:2px 0 0"><button type="button" class="p-linkbtn" onClick="{{a.open}}">{{a.deelnemer}}</button> · {{a.waar}}</p><span class="p-pill {{a.pill}}" style="margin-top:8px">{{a.statusNaam}}</span></div>
+<div class="ag-blok"><p style="margin:0;font-weight:600">{{a.titel}}</p><p class="mp-uitleg" style="margin:2px 0 0"><sc-if value="{{a.isAfspraak}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-linkbtn" onClick="{{a.open}}">{{a.deelnemer}}</button> · </sc-if>{{a.waar}}</p><span class="p-pill {{a.pill}}" style="margin-top:8px">{{a.statusNaam}}</span>
+<sc-if value="{{a.isVerg}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{a.toelichting}}" hint-placeholder-val="{{ false }}"><p class="vg-tekst">{{a.toelichting}}</p></sc-if>
+<sc-if value="{{a.link}}" hint-placeholder-val="{{ false }}"><p class="vg-tekst"><a href="{{a.link}}" target="_blank" rel="noopener noreferrer">Naar de online vergadering</a></p></sc-if>
+<ul class="vg-leden" aria-label="Wie doen er mee"><sc-for list="{{a.leden}}" as="l" hint-placeholder-count="3"><li class="{{l.cls}}">{{l.naam}} <b>{{l.antwoord}}</b></li></sc-for></ul>
+<sc-if value="{{a.magAntwoord}}" hint-placeholder-val="{{ false }}"><div class="vg-antw" role="group" aria-label="Kun je erbij zijn?"><span>Kun je erbij zijn?</span><sc-for list="{{a.keuzes}}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{k.p}}" onClick="{{k.kies}}">{{k.naam}}</button></sc-for></div></sc-if>
+<sc-if value="{{a.magWijzigen}}" hint-placeholder-val="{{ false }}"><div class="mp-acts" style="margin-top:12px"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{a.wijzig}}">Wijzigen</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{a.vraagAf}}">Afzeggen</button></div></sc-if>
+<sc-if value="{{a.vraagt}}" hint-placeholder-val="{{ false }}"><div class="mp-sub" role="alert" style="margin-top:12px"><p style="margin:0;font-weight:600">Weet je zeker dat je deze vergadering afzegt? Iedereen ziet dan dat hij niet doorgaat.</p><div class="mp-acts"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{a.zegAf}}" disabled="{{busyAttr}}">Ja, afzeggen</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{a.nietAf}}">Nee, laat staan</button></div></div></sc-if>
+</sc-if></div>
 </li></sc-for></ol>
 </section>
 </sc-if>
@@ -1852,8 +1946,8 @@ input,select,textarea,button{font:inherit}
 <section class="mp-dag" aria-label="{{d.label}}">
 <h2 class="mp-dagkop">{{d.label}}</h2>
 <ul class="p-list"><sc-for list="{{d.items}}" as="a" hint-placeholder-count="2"><li class="p-row mp-item">
-<div class="mp-itemtekst"><p style="margin:0;font-weight:600">{{a.tijd}} · {{a.titel}}</p><p class="mp-uitleg" style="margin:2px 0 0"><button type="button" class="p-linkbtn" onClick="{{a.open}}">{{a.deelnemer}}</button> · {{a.waar}}</p></div>
-<span class="p-pill {{a.pill}}">{{a.statusNaam}}</span>
+<div class="mp-itemtekst"><p style="margin:0;font-weight:600">{{a.tijd}} · {{a.titel}}</p><p class="mp-uitleg" style="margin:2px 0 0"><sc-if value="{{a.isAfspraak}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-linkbtn" onClick="{{a.open}}">{{a.deelnemer}}</button> · </sc-if>{{a.waar}}</p></div>
+<div class="mp-acts"><sc-if value="{{a.isVerg}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-linkbtn" onClick="{{a.open}}">Bekijken</button></sc-if><span class="p-pill {{a.pill}}">{{a.statusNaam}}</span></div>
 </li></sc-for></ul>
 </section>
 </sc-for>
@@ -1876,6 +1970,7 @@ input,select,textarea,button{font:inherit}
 </section>
 </aside>
 </div>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{v.binnenkort}}" hint-placeholder-val="{{ false }}">
@@ -2298,12 +2393,18 @@ function foutTekst(err) {
   if (/account_al_gekoppeld/.test(m)) return 'Dit account hoort al bij een andere deelnemer.';
   if (/laatste_begeleider/.test(m)) return 'Dit is de laatste begeleider. Koppel eerst een andere begeleider.';
   if (/werkgever_ongeldig|gemeente_ongeldig/.test(m)) return 'Kies een bedrijf bij bedrijf en een gemeente bij gemeente.';
+  if (/geen_genodigden/.test(m)) return 'Kies minstens één collega.';
+  if (/genodigde_ongeldig/.test(m)) return 'Een van de gekozen collega’s heeft geen actief account meer.';
+  if (/tijd_voorbij/.test(m)) return 'Dit moment is al voorbij. Kies een later moment.';
+  if (/tijd_ongeldig/.test(m)) return 'De eindtijd moet na de begintijd liggen.';
+  if (/vergadering_afgezegd/.test(m)) return 'Deze vergadering is al afgezegd.';
   if (/geen_begeleider/.test(m)) return 'Deze persoon is geen actieve begeleider.';
   if (/duplicate|23505/.test(m + (err && err.code || ''))) return 'Dit staat er al.';
   if (/fetch|network|netwerk/i.test(m)) return 'Er is geen verbinding. Controleer je internet en probeer het opnieuw.';
   return 'Er ging iets mis. Probeer het opnieuw. Lukt het niet? Mail naar info@verbindengo.nl.';
 }
 const DAGFMT = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+const OV_MAAND_LANG = new Intl.DateTimeFormat('nl-NL', { month: 'long' });
 const KORTFMT = new Intl.DateTimeFormat('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
 const TIJDFMT = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit' });
 const DATUMFMT = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -2313,11 +2414,11 @@ const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten:
 function vanDeelnemer(d) { return { naam: d.naam || '', status: d.status || 'intake', fase: d.fase || '', focus: d.focus || '', werk: d.functie_werkplek || '', start: d.startdatum || '' }; }
 
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], contact: [], ckFilter: 'open', ckLaden: false, ckFout: '', zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null, trFilter: '', trNiv: '', trSector: '', trPlan: false, modSel: null, modTab: 'leren', wNiv: 'A1', oefNiv: 'A1', oefWie: '', oefAantal: 10, oef: null, ibRijen: [], ibNiv: 'alle', ibSoort: 'alle', ibForm: null, ibNieuwSoort: 'vraag', ibToon: 60, wisId: '', ldRijen: [], lmRijen: [], lpNiv: 'A1', lpOpen: null, vid: null, vbMod: '', vbNiv: '', ibDeel: 'vragen', ldForm: null, lmForm: null, compliment: '', bewijs: false, dmOpen: null, bbRijen: [], bbGroep: 'Alle', accMail: '', oeVert: false, ai: null }; this._stil = 0; }
+constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], contact: [], ckFilter: 'open', ckLaden: false, ckFout: '', zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null, trFilter: '', trNiv: '', trSector: '', trPlan: false, modSel: null, modTab: 'leren', wNiv: 'A1', oefNiv: 'A1', oefWie: '', oefAantal: 10, oef: null, ibRijen: [], ibNiv: 'alle', ibSoort: 'alle', ibForm: null, ibNieuwSoort: 'vraag', ibToon: 60, wisId: '', ldRijen: [], lmRijen: [], lpNiv: 'A1', lpOpen: null, vid: null, vbMod: '', vbNiv: '', ibDeel: 'vragen', ldForm: null, lmForm: null, compliment: '', bewijs: false, dmOpen: null, bbRijen: [], bbGroep: 'Alle', accMail: '', oeVert: false, ai: null, verg: [], agTeam: false, tmWeek: null, tmTeam: [], tmBezet: null, tmVan: 0, tmTot: 0, tmEigen: [], vf: null, vgAf: '' }; this._stil = 0; }
 componentDidMount() { try { window.speechSynthesis && window.speechSynthesis.getVoices(); window.speechSynthesis && window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener('voiceschanged', () => this.forceUpdate()); } catch (e) {} this.start(); }
 uit(melding) {
   clearTimeout(this._stil);
-  this.setState({ scr: 'uit', melding: melding || null, me: null, deelnemers: [], afspraken: [] });
+  this.setState({ scr: 'uit', melding: melding || null, me: null, deelnemers: [], afspraken: [], agenda: [], agMaandData: [], agMeld: [], verg: [], vf: null, agTeam: false, tmTeam: [], tmBezet: null, tmEigen: [] });
 }
 async start() {
   const sb = client();
@@ -2358,6 +2459,7 @@ async laad() {
   const sb = client();
   const me = this.state.me;
   if (me && me.rol === 'beheerder') this.laadContact();
+  this.laadVerg();
   const { data: tw, error: te } = await sb.from('toewijzingen').select('deelnemer_id').eq('profiel_id', me.id).eq('rol', 'begeleider');
   if (te) { this.setState({ melding: { soort: 'fout', tekst: foutTekst(te) } }); return; }
   const ids = (tw || []).map(t => t.deelnemer_id);
@@ -2453,7 +2555,39 @@ async mijnIds() {
   if (error) throw error;
   return (tw || []).map(t => t.deelnemer_id);
 }
+/* Vergaderingen waar ik bij hoor. Ontbreekt de databasefunctie nog, dan blijft de agenda gewoon werken. */
+async laadVerg() {
+  const sb = client(); const nu = Date.now(); const dag = 864e5;
+  const maand = this.state.agMaand; const vakken = [[nu - 35 * dag, nu + 120 * dag]];
+  if (maand) { const m = new Date(maand + '-01T00:00:00').getTime(); if (m - 7 * dag < vakken[0][0] || m + 42 * dag > vakken[0][1]) vakken.push([m - 7 * dag, m + 42 * dag]); }
+  const u = await Promise.all(vakken.map(([a, b]) => sb.rpc('mijn_vergaderingen', { p_van: new Date(a).toISOString(), p_tot: new Date(b).toISOString() })));
+  if (u.some(x => x.error)) { if (!u.some(x => x.error && x.error.code === 'PGRST202')) this.setState({ melding: { soort: 'fout', tekst: foutTekst(u.find(x => x.error).error) } }); return; }
+  const per = {}; u.forEach(x => (x.data || []).forEach(v => { per[v.id] = v; }));
+  this.setState({ verg: Object.values(per).sort((p, q) => new Date(p.start) - new Date(q.start)) });
+}
+/* Teamagenda: de database geeft van collega's alleen begin, einde en wie. Bewaar een ruim vak, zodat bladeren snel gaat. */
+async laadTeam(rond, opnieuw) {
+  const dag = 864e5; const t = rond || Date.now();
+  if (!opnieuw && this.state.tmBezet && t - dag >= this.state.tmVan && t + 30 * dag <= this.state.tmTot) return;
+  const van = t - 14 * dag, tot = t + 45 * dag; const beurt = this._tm = (this._tm || 0) + 1;
+  try {
+    const sb = client(); const ids = await this.mijnIds(); const iso = x => new Date(x).toISOString();
+    const [k, b, e] = await Promise.all([ sb.rpc('begeleiders_lijst'), sb.rpc('team_bezet', { p_van: iso(van), p_tot: iso(tot) }),
+      ids.length ? sb.from('afspraken').select('id, titel, start').in('deelnemer_id', ids).neq('status', 'geannuleerd').gte('start', iso(van)).lt('start', iso(tot)).limit(500) : { data: [] } ]);
+    const err = k.error || b.error || e.error; if (err) throw err; if (beurt !== this._tm) return;
+    this.setState({ tmTeam: k.data || [], tmBezet: b.data || [], tmEigen: e.data || [], tmVan: van, tmTot: tot });
+  } catch (e) { if (beurt === this._tm) this.setState({ melding: { soort: 'fout', tekst: foutTekst(e) } }); }
+}
+async vergDoe(naam, args, okTekst) {
+  if (this.state.busy) return false;
+  this.setState({ busy: true, melding: null }); let error = null;
+  try { const r = await client().rpc(naam, args); error = r && r.error; } catch (e) { error = e; }
+  if (!error) { await this.laadVerg(); if (this.state.tmBezet) await this.laadTeam(this.state.tmWeek ? new Date(this.state.tmWeek + 'T00:00:00').getTime() : 0, true); }
+  this.setState({ busy: false, melding: error ? { soort: 'fout', tekst: foutTekst(error) } : { soort: 'ok', tekst: okTekst } });
+  return !error;
+}
 async laadAgenda() {
+  this.laadVerg();
   try {
     const sb = client(); const ids = await this.mijnIds();
     if (!this.state.deelnemers.length && ids.length) await this.laad();
@@ -2754,7 +2888,7 @@ naar(view) {
   if (view === 'contact') this.laadContact();
   if (view === 'trainingen' || view === 'beelden') this.laadCatalogus();
   if (view === 'trainingen' && this.state.me && this.state.me.rol === 'beheerder') this.laadAi();
-  if (view === 'agenda') this.laadAgenda();
+  if (view === 'agenda') { this.laadAgenda(); if (this.state.agTeam) this.laadTeam(0, true); }
   if (view === 'werkvragen') this.laadWerkvragen();
   if (view === 'lijst' || view === 'dash') this.laad();
   this.setState({ view, wisId: '', melding: null, busy: false, f: view === 'nieuw' ? Object.assign({}, LEEG) : this.state.f });
@@ -2932,10 +3066,24 @@ const afs = { items: afLijst, geen: !afLijst.length, leegTekst: st.afsEerder ? '
 const agNuD = new Date(); const agNu = agNuD.getTime(); const vandaagK = lokaalDatum(agNuD);
 const morgenD = new Date(agNuD); morgenD.setDate(morgenD.getDate() + 1); const morgenK = lokaalDatum(morgenD);
 const agRij = a => { const t = new Date(a.start); const [sn, pill] = AFSPR[a.status] || [a.status, 'p-mute']; const eind = a.einde ? new Date(a.einde) : null;
-  return { tijd: TIJDFMT.format(t) + (eind ? '–' + TIJDFMT.format(eind) : ''), korteTijd: TIJDFMT.format(t), titel: a.titel, deelnemer: naamVan[a.deelnemer_id] || 'Deelnemer', waar: a.online ? 'Online' : (a.locatie || 'Plaats nog niet bekend'), statusNaam: sn, pill, cls: 'st-' + a.status, open: () => this.open(a.deelnemer_id, 'agenda') }; };
+  return { tijd: TIJDFMT.format(t) + (eind ? '–' + TIJDFMT.format(eind) : ''), korteTijd: TIJDFMT.format(t), titel: a.titel, deelnemer: naamVan[a.deelnemer_id] || 'Deelnemer', waar: a.online ? 'Online' : (a.locatie || 'Plaats nog niet bekend'), statusNaam: sn, pill, cls: 'st-' + a.status, isAfspraak: true, isVerg: false, open: () => this.open(a.deelnemer_id, 'agenda') }; };
+/* Vergaderingen tussen de afspraken */
+const ANTW = { ja: 'komt', nee: 'komt niet', misschien: 'misschien', uitgenodigd: 'nog geen antwoord' };
+const naarVerg = v => { const k = lokaalDatum(new Date(v.start)); this.setState({ view: 'agenda', agTeam: false, agModus: 'maand', agMaand: k.slice(0, 7), agDag: k, fn: null, vf: null, melding: null }); setTimeout(() => { this.laadAgenda(); const h = document.getElementById('ag-dagtitel'); if (h) h.scrollIntoView({ block: 'start' }); }, 80); };
+const vergPill = v => v.status === 'geannuleerd' ? ['Afgezegd', 'p-err'] : v.van_mij ? ['Jij hebt dit gepland', 'p-info'] : v.mijn_antwoord === 'ja' ? ['Je komt', 'p-ok'] : v.mijn_antwoord === 'nee' ? ['Je komt niet', 'p-mute'] : v.mijn_antwoord === 'misschien' ? ['Misschien', 'p-warn'] : ['Geef antwoord', 'p-warn'];
+const vergRij = v => { const t = new Date(v.start), e = new Date(v.einde); const af = v.status === 'geannuleerd'; const straks = e.getTime() > agNu; const [sn, pill] = vergPill(v); const loc = v.locatie || ''; const isLink = /^https:\/\/\S+$/i.test(loc);
+  return { isVerg: true, isAfspraak: false, tijd: TIJDFMT.format(t) + '–' + TIJDFMT.format(e), korteTijd: TIJDFMT.format(t), titel: v.titel, waar: (v.online ? 'Online' : (isLink ? 'Zie de link' : loc || 'Plaats nog niet bekend')) + (v.van_mij ? '' : ' · gepland door ' + (v.planner || 'een collega')), statusNaam: sn, pill, cls: af ? 'st-geannuleerd' : 'st-vergadering',
+    toelichting: v.toelichting || '', link: isLink && !af ? loc : '', leden: (v.leden || []).map(l => ({ naam: l.id === me.id ? 'Jij' : l.naam, antwoord: ANTW[l.antwoord] ? (l.id === me.id && l.antwoord === 'ja' ? 'komt' : ANTW[l.antwoord]) : '', cls: 'aw-' + l.antwoord })),
+    magAntwoord: !af && !v.van_mij && straks && !!v.mijn_antwoord, keuzes: [['ja', 'Ja'], ['misschien', 'Misschien'], ['nee', 'Nee']].map(([k, naam]) => ({ naam, p: v.mijn_antwoord === k ? 'true' : 'false', kies: () => this.vergDoe('antwoord_vergadering', { p_id: v.id, p_antwoord: k }, 'Je antwoord is opgeslagen.') })),
+    magWijzigen: !af && v.van_mij && isBeheerder && straks && st.vgAf !== v.id, vraagt: st.vgAf === v.id, vraagAf: () => this.setState({ vgAf: v.id }), nietAf: () => this.setState({ vgAf: '' }),
+    zegAf: () => this.vergDoe('zeg_vergadering_af', { p_id: v.id }, 'De vergadering is afgezegd.').then(() => this.setState({ vgAf: '' })),
+    wijzig: () => vfOpen({ id: v.id, titel: v.titel, dag: lokaalDatum(t), van: pad(t.getHours()) + ':' + pad(t.getMinutes()), duur: String(Math.round((e - t) / 6e4)), online: !!v.online, locatie: loc, toelichting: v.toelichting || '', leden: (v.leden || []).map(l => l.id).filter(x => x !== me.id) }),
+    open: () => naarVerg(v) }; };
+const agR = a => a._v ? vergRij(a) : agRij(a);
+const vergA = st.verg.map(v => Object.assign({ _v: true }, v));
 const maandK = st.agMaand || vandaagK.slice(0, 7);
 const eerste = new Date(maandK + '-01T00:00:00'); const off = (eerste.getDay() + 6) % 7;
-const perDag = {}; st.agMaandData.forEach(a => { const k = lokaalDatum(new Date(a.start)); (perDag[k] = perDag[k] || []).push(a); });
+const perDag = {}; st.agMaandData.concat(vergA).forEach(a => { const k = lokaalDatum(new Date(a.start)); (perDag[k] = perDag[k] || []).push(a); });
 const gekozenK = st.agDag || vandaagK;
 const MAANDFMT = new Intl.DateTimeFormat('nl-NL', { month: 'long', year: 'numeric' });
 const LANGFMT = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -2944,13 +3092,13 @@ for (let i = 0; i < 42; i++) { const d = new Date(eerste); d.setDate(1 - off + i
   if (i >= 35 && d.getMonth() !== eerste.getMonth()) break;
   const cls = [d.getMonth() !== eerste.getMonth() ? 'buiten' : '', k === vandaagK ? 'vandaag' : '', k === gekozenK ? 'gekozen' : '', (d.getDay() === 0 || d.getDay() === 6) ? 'weekend' : '', items.length ? 'vol' : ''].filter(Boolean).join(' ');
   dagen.push({ nr: d.getDate(), cls, sel: k === gekozenK ? 'true' : 'false', label: LANGFMT.format(d) + (items.length ? ', ' + items.length + (items.length === 1 ? ' afspraak' : ' afspraken') : ', geen afspraken') + (k === vandaagK ? ' (vandaag)' : ''),
-    toon: items.slice(0, 3).map(a => { const r = agRij(a); return { tijd: r.korteTijd, titel: r.titel, cls: r.cls }; }), meer: items.length > 3 ? items.length - 3 : 0,
+    toon: items.slice(0, 3).map(a => { const r = agR(a); return { tijd: r.korteTijd, titel: r.titel, cls: r.cls }; }), meer: items.length > 3 ? items.length - 3 : 0,
     kies: () => this.setState({ agDag: k, fn: null }) }); }
 const gekozenD = new Date(gekozenK + 'T12:00:00');
-const dagItems = (perDag[gekozenK] || []).slice().sort((p, q) => new Date(p.start) - new Date(q.start)).map(agRij);
-const lijstBron = st.agenda.filter(a => st.agEerder ? new Date(a.start).getTime() < agNu : new Date(a.start).getTime() >= agNu - 3600e3).sort((p, q) => st.agEerder ? new Date(q.start) - new Date(p.start) : new Date(p.start) - new Date(q.start));
+const dagItems = (perDag[gekozenK] || []).slice().sort((p, q) => new Date(p.start) - new Date(q.start)).map(agR);
+const lijstBron = st.agenda.concat(vergA.filter(v => Math.abs(new Date(v.start).getTime() - agNu) < (new Date(v.start).getTime() < agNu ? 28 : 56) * 864e5)).filter(a => st.agEerder ? new Date(a.start).getTime() < agNu : new Date(a.start).getTime() >= agNu - 3600e3).sort((p, q) => st.agEerder ? new Date(q.start) - new Date(p.start) : new Date(p.start) - new Date(q.start));
 const lijstDagen = []; const lIdx = {};
-lijstBron.forEach(a => { const t = new Date(a.start); const k = lokaalDatum(t); if (!(k in lIdx)) { lIdx[k] = lijstDagen.length; lijstDagen.push({ label: DAGFMT.format(t), items: [] }); } lijstDagen[lIdx[k]].items.push(agRij(a)); });
+lijstBron.forEach(a => { const t = new Date(a.start); const k = lokaalDatum(t); if (!(k in lIdx)) { lIdx[k] = lijstDagen.length; lijstDagen.push({ label: DAGFMT.format(t), items: [] }); } lijstDagen[lIdx[k]].items.push(agR(a)); });
 /* Meldingen: wat vraagt aandacht? */
 const meldingen = [];
 const naamV = id => naamVan[id] || 'Deelnemer';
@@ -2967,16 +3115,78 @@ voorbij.slice(0, 3).forEach(a => meldingen.push({ prio: 4, soort: 'm-oud', icoon
   heeftActie: true, actieLabel: 'Afgerond', actie: () => this.agDoe(() => client().from('afspraken').update({ status: 'afgerond' }).eq('id', a.id), 'Afspraak staat op afgerond.') }));
 const metAfspraak = new Set(st.agMeld.filter(a => actief(a) && new Date(a.start).getTime() >= agNu).map(a => a.deelnemer_id));
 st.deelnemers.filter(d => ['intake', 'actief'].includes(d.status) && !metAfspraak.has(d.id)).forEach(d => meldingen.push({ prio: 5, soort: 'm-zacht', icoon: '+', kop: 'Geen afspraak gepland', sub: d.naam + ' heeft de komende 2 weken geen afspraak.', openLabel: 'Afspraak maken', open: () => this.open(d.id, 'agenda'), heeftActie: false }));
+/* uitnodigingen en afzeggingen */
+const vStraks = st.verg.filter(v => new Date(v.einde).getTime() > agNu);
+const vUit = vStraks.filter(v => v.status === 'gepland' && !v.van_mij && v.mijn_antwoord === 'uitgenodigd');
+const vAf = vStraks.filter(v => v.status === 'geannuleerd' && !v.van_mij);
+const vNee = [].concat(...vStraks.filter(v => v.status === 'gepland' && v.van_mij).map(v => (v.leden || []).filter(l => l.antwoord === 'nee').map(l => ({ v, naam: l.naam }))));
+vUit.forEach(v => meldingen.push({ prio: 0, soort: 'm-warn', icoon: '✉', kop: 'Uitnodiging: ' + v.titel, sub: kort(v) + ' · gepland door ' + (v.planner || 'een collega'), openLabel: 'Bekijken', open: () => naarVerg(v), heeftActie: true, actieLabel: 'Ik kom', actie: () => this.vergDoe('antwoord_vergadering', { p_id: v.id, p_antwoord: 'ja' }, 'Je antwoord is opgeslagen.') }));
+vAf.forEach(v => meldingen.push({ prio: 1, soort: 'm-info', icoon: '×', kop: 'Afgezegd: ' + v.titel, sub: kort(v) + ' gaat niet door.', openLabel: 'Bekijken', open: () => naarVerg(v), heeftActie: false }));
+vNee.forEach(x => meldingen.push({ prio: 1.5, soort: 'm-info', icoon: '!', kop: x.naam + ' komt niet', sub: x.v.titel + ' · ' + kort(x.v), openLabel: 'Bekijken', open: () => naarVerg(x.v), heeftActie: false }));
 meldingen.sort((p, q) => p.prio - q.prio);
 const wkStart = new Date(agNuD); wkStart.setHours(0, 0, 0, 0); wkStart.setDate(wkStart.getDate() - ((wkStart.getDay() + 6) % 7)); const wkEind = new Date(wkStart); wkEind.setDate(wkEind.getDate() + 7);
-const telWeek = st.agMeld.filter(a => a.status !== 'geannuleerd' && new Date(a.start) >= wkStart && new Date(a.start) < wkEind).length;
-const telVandaag = st.agMeld.filter(a => a.status !== 'geannuleerd' && lokaalDatum(new Date(a.start)) === vandaagK).length;
+const telWeek = st.verg.filter(v => v.status === 'gepland' && v.mijn_antwoord !== 'nee' && new Date(v.start) >= wkStart && new Date(v.start) < wkEind).length + st.agMeld.filter(a => a.status !== 'geannuleerd' && new Date(a.start) >= wkStart && new Date(a.start) < wkEind).length;
+const telVandaag = st.verg.filter(v => v.status === 'gepland' && v.mijn_antwoord !== 'nee' && lokaalDatum(new Date(v.start)) === vandaagK).length + st.agMeld.filter(a => a.status !== 'geannuleerd' && lokaalDatum(new Date(a.start)) === vandaagK).length;
 const fn = st.fn || { deelnemer: '', titel: '', van: '10:00', tot: '11:00', online: false, locatie: '' };
 const verschuif = n => { const d = new Date(maandK + '-01T12:00:00'); d.setMonth(d.getMonth() + n); const m = lokaalDatum(d).slice(0, 7); this.setState({ agMaand: m, agDag: m === vandaagK.slice(0, 7) ? vandaagK : m + '-01', fn: null }); setTimeout(() => this.laadAgenda(), 0); };
 const maandNaamTekst = MAANDFMT.format(eerste);
-const ag = { isMaand: st.agModus === 'maand', isLijst: st.agModus === 'lijst', maandP: st.agModus === 'maand' ? 'true' : 'false', lijstP: st.agModus === 'lijst' ? 'true' : 'false',
+/* ---- Team en vergadering plannen (alleen beheerder; de database controleert dit ook) ---- */
+const inTeam = isBeheerder && st.agTeam;
+const maandagVan = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const tmStart = st.tmWeek ? new Date(st.tmWeek + 'T00:00:00') : maandagVan(agNuD);
+const tmTeam = st.tmTeam.slice().sort((p, q) => (p.id === me.id ? -1 : q.id === me.id ? 1 : p.naam.localeCompare(q.naam, 'nl')));
+const tmBezet = st.tmBezet || [];
+const uur = t => TIJDFMT.format(t);
+const tmDagen = [];
+for (let i = 0; i < 7; i++) { const d0 = new Date(tmStart); d0.setDate(d0.getDate() + i); const d1 = new Date(d0); d1.setDate(d1.getDate() + 1); const k = lokaalDatum(d0);
+  const vandaagItems = tmBezet.filter(b => new Date(b.start) < d1 && new Date(b.einde) > d0);
+  if (i > 4 && !vandaagItems.length) continue;
+  tmDagen.push({ naam: KORTFMT.format(d0).replace(/^./, c => c.toUpperCase()), cls: k === vandaagK ? 'vandaag' : '', cellen: tmTeam.map(t => { const it = vandaagItems.filter(b => b.profiel_id === t.id).map(b => { const v = b.vergadering_id && st.verg.find(x => x.id === b.vergadering_id); const eigen = t.id === me.id && !v ? st.tmEigen.find(a => new Date(a.start).getTime() === new Date(b.start).getTime()) : null;
+      return { tijd: uur(new Date(b.start)) + '–' + uur(new Date(b.einde)), tekst: v ? v.titel : eigen ? eigen.titel : 'Bezet', cls: t.id === me.id ? 'eigen' : '', klik: v ? () => naarVerg(v) : null, vast: !v }; });
+    return { naam: t.id === me.id ? 'Jij' : t.naam, items: it, leeg: !it.length }; }) }); }
+const tmEind = new Date(tmStart); tmEind.setDate(tmEind.getDate() + 6);
+const tmGa = d => { this.setState({ tmWeek: lokaalDatum(d) }); this.laadTeam(d.getTime()); };
+const tmSchuif = n => { const d = new Date(tmStart); d.setDate(d.getDate() + 7 * n); tmGa(d); };
+const tm = { laadt: !st.tmBezet, klaar: !!st.tmBezet, team: tmTeam.map(t => ({ naam: t.id === me.id ? 'Jij' : t.naam })), dagen: tmDagen, breed: Math.min(104 + tmTeam.length * 132, 2000) + 'px', weekNaam: 'Week van ' + tmStart.getDate() + (tmStart.getMonth() !== tmEind.getMonth() ? ' ' + OV_MAAND_LANG.format(tmStart) : '') + ' tot en met ' + tmEind.getDate() + ' ' + OV_MAAND_LANG.format(tmEind),
+  vorige: () => tmSchuif(-1), volgende: () => tmSchuif(1), dezeWeek: () => tmGa(maandagVan(new Date())) };
+const vfn = st.vf || { titel: '', dag: vandaagK, van: '10:00', duur: '60', online: false, locatie: '', toelichting: '', leden: [] };
+const vfZet = o => this.setState({ vf: Object.assign({}, this.state.vf, o), melding: null });
+const vfOpen = f => { this.setState({ vf: f, agTeam: true, fn: null, vgAf: '', melding: null }); this.laadTeam(new Date(f.dag + 'T00:00:00').getTime(), true); setTimeout(() => { const el = document.getElementById('vf-titel'); if (el) { el.focus({ preventScroll: true }); el.closest('section').scrollIntoView({ block: 'start' }); } }, 80); };
+const vfWie = [me.id].concat(vfn.leden); const vfDuur = Number(vfn.duur) || 60;
+const vfStart = new Date(vfn.dag + 'T' + (vfn.van || '')); const vfGeldig = !isNaN(vfStart.getTime()); const vfEind = vfGeldig ? new Date(vfStart.getTime() + vfDuur * 6e4) : null;
+const vfBez = tmBezet.filter(b => vfWie.includes(b.profiel_id) && !(vfn.id && b.vergadering_id === vfn.id));
+const vfNaam = id => id === me.id ? 'Jij' : ((st.tmTeam.find(t => t.id === id) || {}).naam || 'Collega');
+const vfDag0 = new Date(vfn.dag + 'T00:00:00'); const vfDag1 = new Date(vfDag0); vfDag1.setDate(vfDag1.getDate() + 1);
+const vfBuiten = vfGeldig && (!st.tmBezet || vfDag0.getTime() < st.tmVan || vfDag1.getTime() > st.tmTot);
+const botsers = vfGeldig ? [...new Set(vfBez.filter(b => new Date(b.start) < vfEind && new Date(b.einde) > vfStart).map(b => vfNaam(b.profiel_id)))] : [];
+const opsom = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
+const duurNaam = m => m < 60 ? m + ' minuten' : m % 60 === 0 ? (m / 60) + ' uur' : Math.floor(m / 60) + ' uur en ' + (m % 60) + ' minuten';
+const vf = { open: !!st.vf, dicht: !st.vf, wijzigt: !!vfn.id, kop: vfn.id ? 'Vergadering wijzigen' : 'Vergadering plannen', knop: vfn.id ? 'Wijziging opslaan' : 'Vergadering opslaan', ruimte: st.vf ? '16px' : '0',
+  nieuw: () => { const d = tmStart > agNuD ? lokaalDatum(tmStart) : vandaagK; vfOpen({ titel: '', dag: d, van: '10:00', duur: '60', online: false, locatie: '', toelichting: '', leden: [] }); },
+  annuleer: () => this.setState({ vf: null, melding: null }),
+  wie: tmTeam.filter(t => t.id !== me.id).map(t => { const aan = vfn.leden.includes(t.id); return { naam: t.naam, aan, cls: aan ? 'aan' : '', wissel: () => { const l = this.state.vf.leden; vfZet({ leden: l.includes(t.id) ? l.filter(x => x !== t.id) : l.concat(t.id) }); } }; }), geenCollega: !!st.tmBezet && tmTeam.filter(t => t.id !== me.id).length === 0,
+  opDag: e => { const v = e.target.value; vfZet({ dag: v }); const t = new Date(v + 'T00:00:00').getTime(); if (!isNaN(t) && v > '2020') this.laadTeam(t); },
+  duren: [...new Set([15, 30, 45, 60, 90, 120, 180, vfDuur])].sort((p, q) => p - q).map(m => ({ v: String(m), naam: duurNaam(m) })),
+  dagTekst: isNaN(vfDag0.getTime()) ? 'deze dag' : LANGFMT.format(vfDag0), locLabel: vfn.online ? 'Link naar de vergadering' : 'Plaats',
+  bezet: isNaN(vfDag0.getTime()) ? [] : vfWie.map(id => { const l = vfBez.filter(b => b.profiel_id === id && new Date(b.start) < vfDag1 && new Date(b.einde) > vfDag0); return { naam: vfNaam(id), tijden: vfBuiten ? 'wordt geladen' : l.length ? l.map(b => uur(new Date(b.start)) + '–' + uur(new Date(b.einde))).join(', ') : 'niets gepland' }; }),
+  oordeelCls: botsers.length || !vfGeldig || !vfn.leden.length || vfBuiten ? 'vg-botst' : 'vg-goed',
+  oordeel: !vfn.leden.length ? 'Kies eerst met wie je wilt vergaderen.' : !vfGeldig ? 'Kies een dag en een begintijd.' : vfBuiten ? 'We kijken wie er kan…' : botsers.length ? opsom(botsers) + (botsers.length > 1 ? ' zijn' : botsers[0] === 'Jij' ? ' bent' : ' is') + ' bezet van ' + uur(vfStart) + ' tot ' + uur(vfEind) + '. Je kunt wel gewoon opslaan.' : 'Iedereen is vrij van ' + uur(vfStart) + ' tot ' + uur(vfEind) + '.',
+  zoekUit: vfn.leden.length && st.tmBezet ? undefined : 'disabled',
+  zoekVrij: async () => { const nu = new Date(); const dag0 = isNaN(vfDag0.getTime()) || vfDag0 < nu ? nu : vfDag0; await this.laadTeam(dag0.getTime());
+    const s2 = this.state; const wie = [me.id].concat(s2.vf.leden); const bz = (s2.tmBezet || []).filter(b => wie.includes(b.profiel_id) && !(s2.vf.id && b.vergadering_id === s2.vf.id)).map(b => [new Date(b.start).getTime(), new Date(b.einde).getTime()]); const duur = (Number(s2.vf.duur) || 60) * 6e4;
+    for (let i = 0; i < 28; i++) { const d = new Date(dag0); d.setHours(9, 0, 0, 0); d.setDate(d.getDate() + i); if (d.getDay() === 0 || d.getDay() === 6) continue; const eind = new Date(d); eind.setHours(17, 0, 0, 0);
+      for (let t = d.getTime(); t + duur <= eind.getTime(); t += 15 * 6e4) { if (t <= nu.getTime()) continue; if (!bz.some(([a, b]) => a < t + duur && b > t)) { const g = new Date(t); vfZet({ dag: lokaalDatum(g), van: pad(g.getHours()) + ':' + pad(g.getMinutes()) }); return; } } }
+    this.setState({ melding: { soort: 'fout', tekst: 'We vinden in vier weken geen moment waarop iedereen vrij is. Kies minder collega’s of een kortere tijd.' } }); },
+  opslaan: e => { if (e && e.preventDefault) e.preventDefault(); const f = this.state.vf; const fout = t => this.setState({ melding: { soort: 'fout', tekst: t } });
+    if (!f.titel.trim()) return fout('Vul in waar de vergadering over gaat.'); if (!f.leden.length) return fout('Kies minstens één collega.');
+    const s = new Date(f.dag + 'T' + f.van); if (!f.van || isNaN(s.getTime())) return fout('Kies een dag en een begintijd.');
+    if (f.locatie.trim() && /^http:/i.test(f.locatie.trim())) return fout('Gebruik een veilige link. Die begint met https://');
+    this.vergDoe('plan_vergadering', { p_id: f.id || null, p_titel: f.titel.trim(), p_start: s.toISOString(), p_einde: new Date(s.getTime() + (Number(f.duur) || 60) * 6e4).toISOString(), p_online: !!f.online, p_locatie: f.locatie.trim() || null, p_toelichting: f.toelichting.trim() || null, p_leden: f.leden }, f.id ? 'De wijziging is opgeslagen.' : 'De vergadering staat in de agenda. De collega’s zien de uitnodiging in hun overzicht.').then(ok => { if (ok) { this.setState({ vf: null }); tmGa(maandagVan(s)); } }); } };
+const ag = { magTeam: isBeheerder, isTeam: inTeam, isMijn: !inTeam, isMijnMaand: !inTeam && st.agModus === 'maand', teamP: inTeam ? 'true' : 'false', mijnP: inTeam ? 'false' : 'true',
+  toonTeam: () => { this.setState({ agTeam: true, fn: null, melding: null }); this.laadTeam(tmStart.getTime(), true); }, toonMijn: () => this.setState({ agTeam: false, vf: null, melding: null }),
+  isMaand: st.agModus === 'maand', isLijst: st.agModus === 'lijst', maandP: st.agModus === 'maand' ? 'true' : 'false', lijstP: st.agModus === 'lijst' ? 'true' : 'false',
   toonMaand: () => this.setState({ agModus: 'maand' }), toonLijst: () => this.setState({ agModus: 'lijst' }),
-  maandNaam: st.agModus === 'lijst' ? 'Mijn agenda' : maandNaamTekst.charAt(0).toUpperCase() + maandNaamTekst.slice(1),
+  maandNaam: inTeam ? 'Teamagenda' : st.agModus === 'lijst' ? 'Mijn agenda' : maandNaamTekst.charAt(0).toUpperCase() + maandNaamTekst.slice(1),
   vorige: () => verschuif(-1), volgende: () => verschuif(1), vandaag: () => { this.setState({ agMaand: vandaagK.slice(0, 7), agDag: vandaagK, fn: null }); setTimeout(() => this.laadAgenda(), 0); },
   dagen, dagTitel: (gekozenK === vandaagK ? 'Vandaag, ' : '') + LANGFMT.format(gekozenD), dagKort: LANGFMT.format(gekozenD), dagItems, dagLeeg: !dagItems.length && !st.fn,
   form: !!st.fn, geenForm: !st.fn, toonLocatie: !fn.online, deelnemers: st.deelnemers.filter(d => ['intake', 'actief'].includes(d.status)).map(d => ({ id: d.id, naam: d.naam })),
@@ -2989,7 +3199,7 @@ const ag = { isMaand: st.agModus === 'maand', isLijst: st.agModus === 'lijst', m
     const start = new Date(gekozenK + 'T' + f.van); const einde = f.tot ? new Date(gekozenK + 'T' + f.tot) : null;
     if (einde && einde <= start) { this.setState({ melding: { soort: 'fout', tekst: 'De eindtijd moet na de begintijd liggen.' } }); return; }
     this.agDoe(() => client().from('afspraken').insert({ deelnemer_id: f.deelnemer, titel: f.titel.trim(), start: start.toISOString(), einde: einde ? einde.toISOString() : null, online: !!f.online, locatie: f.online ? null : (f.locatie.trim() || null), status: 'gepland' }), 'Afspraak opgeslagen.').then(ok => { if (ok) this.setState({ fn: null }); }); },
-  meldingen, geenMeldingen: !meldingen.length, tel: { week: telWeek, vandaag: telVandaag, open: meldingen.filter(m => m.prio === 0 || m.prio === 3).length + voorbij.length },
+  meldingen, geenMeldingen: !meldingen.length, tel: { week: telWeek, vandaag: telVandaag, open: meldingen.filter(m => m.prio === 0 || m.prio === 3).length + voorbij.length + vAf.length + vNee.length },
   lijstDagen, lijstGeen: !lijstDagen.length, komendP: st.agEerder ? 'false' : 'true', eerderP: st.agEerder ? 'true' : 'false', toonKomend: () => this.setState({ agEerder: false }), toonEerder: () => this.setState({ agEerder: true }) };
 /* ---- Intake ---- */
 const fi = st.fi || LEEG_INTAKE;
@@ -3382,22 +3592,27 @@ const OV_MAAND = new Intl.DateTimeFormat('nl-NL', { month: 'short' });
 const OV_NAAM = { werktaal: 'Werktaal', 'veilig-werken': 'Veilig werken', logistiek: 'Logistiek', schoonmaak: 'Schoonmaak' };
 const OV_BEELD = { werktaal: 'overleg', 'veilig-werken': 'hesje', logistiek: 'stelling', schoonmaak: 'kar' };
 const OVL = window.LESSEN;
-const ovAfspr = st.afspraken.slice(0, 4).map(a => { const t = new Date(a.start); const [sn, cls] = AFSPR[a.status] || [a.status, 'p-mute'];
+const ovVerg = vStraks.filter(v => v.status === 'gepland' && v.mijn_antwoord !== 'nee' && new Date(v.start).getTime() < agNu + 14 * 864e5);
+const ovAfspr = st.afspraken.concat(ovVerg.map(v => Object.assign({ _v: true }, v))).sort((p, q) => new Date(p.start) - new Date(q.start)).slice(0, 4).map(a => { const t = new Date(a.start); const [sn, cls] = a._v ? vergPill(a) : AFSPR[a.status] || [a.status, 'p-mute'];
+  if (a._v) return { dag: String(t.getDate()), maand: OV_MAAND.format(t).replace('.', ''), tijd: TIJDFMT.format(t), titel: a.titel, wie: 'Vergadering', waar: a.online ? 'Online' : '', statusNaam: sn, cls, open: () => naarVerg(a) };
   return { dag: String(t.getDate()), maand: OV_MAAND.format(t).replace('.', ''), tijd: TIJDFMT.format(t), titel: a.titel, wie: naamVan[a.deelnemer_id] || '', waar: a.online ? 'Online' : (a.locatie || ''), statusNaam: sn, cls, open: () => this.open(a.deelnemer_id) }; });
 const ovVerder = (() => { let l = null; try { l = JSON.parse(localStorage.getItem('vg-laatst') || 'null'); } catch (e) {}
   const id = l && l.id && OVL && OVL.heeftModule(l.id) ? l.id : 'werktaal'; const niv = (l && l.niv) || 'A1'; const n = OVL ? OVL.codes(id, niv).length : 0;
   return { naam: OV_NAAM[id] || id, niv, nieuw: !l, sub: n + (n === 1 ? ' les' : ' lessen') + ' op ' + niv, beeld: OVL && OV_BEELD[id] ? OVL.picto(OV_BEELD[id]) : '', open: () => this.openModule(id, niv), label: l ? 'Ga verder' : 'Begin hier' }; })();
 const ovMetAfspr = new Set(st.afspraken.map(a => a.deelnemer_id));
 const ovAandacht = [].concat(
+  vUit.map(v => ({ soort: 'warn', tekst: 'Uitnodiging: ' + v.titel, sub: kort(v) + ' · van ' + (v.planner || 'een collega'), open: () => naarVerg(v) })),
+  vAf.map(v => ({ soort: 'info', tekst: 'Afgezegd: ' + v.titel, sub: kort(v) + ' gaat niet door', open: () => naarVerg(v) })),
+  vNee.map(x => ({ soort: 'info', tekst: x.naam + ' komt niet', sub: x.v.titel + ' · ' + kort(x.v), open: () => naarVerg(x.v) })),
   st.afspraken.filter(a => a.status === 'wijziging_aangevraagd').map(a => ({ soort: 'warn', tekst: (naamVan[a.deelnemer_id] || 'Een deelnemer') + ' wil een afspraak wijzigen', sub: a.titel, open: () => this.open(a.deelnemer_id) })),
   st.deelnemers.filter(d => d.status === 'intake').map(d => ({ soort: 'info', tekst: d.naam + ' wacht op de intake', sub: 'Plan het intakegesprek', open: () => this.open(d.id) })),
   st.deelnemers.filter(d => d.status === 'actief' && !ovMetAfspr.has(d.id)).map(d => ({ soort: 'mute', tekst: 'Geen afspraak gepland met ' + d.naam, sub: 'Komende 14 dagen', open: () => this.open(d.id) }))
 ).slice(0, 5);
 const ovTot = Math.max(1, tel.intake + tel.actief + tel.klaar);
-const ov = { nAfspr: st.afspraken.length, heeftAandacht: ovAandacht.length > 0, afspr: ovAfspr, geenAfspr: !ovAfspr.length, verder: ovVerder, aandacht: ovAandacht, geenAandacht: !ovAandacht.length, nAandacht: ovAandacht.length,
+const ov = { nAfspr: st.afspraken.length + ovVerg.length, heeftAandacht: ovAandacht.length > 0, afspr: ovAfspr, geenAfspr: !ovAfspr.length, verder: ovVerder, aandacht: ovAandacht, geenAandacht: !ovAandacht.length, nAandacht: ovAandacht.length,
   balk: [['intake', tel.intake, '#F0862B'], ['actief', tel.actief, '#2E9C8A'], ['klaar', tel.klaar, '#B9C7C4']].map(([k, n, c]) => ({ k, n, stijl: 'width:' + (n / ovTot * 100) + '%;background:' + c })),
   personen: st.deelnemers.slice(0, 4).map(d => { const [sn, cls] = STATUS[d.status] || [d.status, 'p-mute']; return { init: d.naam.split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase(), naam: d.naam, statusNaam: sn, cls, open: () => this.open(d.id) }; }),
-  naarAgenda: () => this.naar('agenda'), naarTrainingen: () => this.naar('trainingen') };
+  naarLijst: () => this.naar('lijst'), naarAgenda: () => this.naar('agenda'), naarTrainingen: () => this.naar('trainingen') };
 return {
   zl, aiB,
   s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
@@ -3428,6 +3643,7 @@ return {
     const rij = {}; Object.keys(LEEG_INTAKE).forEach(k => { const v = (f[k] || '').trim(); rij[k] = v ? (k === 'email' ? v.toLowerCase() : v) : null; });
     this.doe(() => client().from('deelnemers').update(rij).eq('id', sel), 'Intake opgeslagen.'); },
   fasen, doel, fd, opd: velden('fd', ['titel', 'toelichting', 'status', 'wg', 'gm']), ev, fe, ope: velden('fe', ['datum', 'soort', 'tekst', 'wg', 'gm']), evSoorten: EV_SOORTEN,
+  tm, vf, vfn, vop: velden('vf', ['titel', 'van', 'duur', 'online', 'locatie', 'toelichting']),
   fn, opn: velden('fn', ['deelnemer', 'titel', 'van', 'tot', 'online', 'locatie']),
   afs, fa, opa: velden('fa', ['titel', 'datum', 'van', 'tot', 'online', 'locatie', 'status', 'toelichting', 'wg']), afSoorten: AF_SOORTEN, ag,
   fg: st.fg, opg: { naam: zetIn('fg')('naam'), status: zetIn('fg')('status'), fase: zetIn('fg')('fase'), focus: zetIn('fg')('focus'), werk: zetIn('fg')('werk'), start: zetIn('fg')('start') },
