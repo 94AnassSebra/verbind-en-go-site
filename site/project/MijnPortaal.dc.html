@@ -15,6 +15,8 @@
 <script src="oefenstof/lessen-basis-v1.js"></script>
 <script src="oefenstof/lessen-schoonmaak-v1.js"></script>
 <script src="oefenstof/beelden-v1.js"></script>
+<script src="oefenstof/vertaal-v1.js"></script>
+<script src="oefenstof/gesprek-v1.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0;background:#FAF7F2}
@@ -368,6 +370,9 @@ input,select,textarea,button{font:inherit}
 
 /* echt portaal (stap 3a) */
 /* lessen */
+/* zelf oefenen */
+.zl-kern{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:0 24px}.zl-kern li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;padding:9px 0;border-top:1px solid #F1EBE1}.zl-kern small{flex-basis:100%;color:#4F6260;min-height:1.2em}
+.oe-vert{margin:0;padding:10px 18px;border-radius:14px;background:#DCEFEA;font-size:20px;line-height:1.5;width:100%}
 /* oefenplan */
 .op-inhoud{padding:12px 14px;border-radius:16px;background:#FFFFFF;border:1px solid #EAE2D6}
 .op-sectoren{border:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -1405,6 +1410,21 @@ input,select,textarea,button{font:inherit}
 <p class="mp-uitleg" style="margin:0;font-size:13px">L = nieuwe les · H = herhalen en toepassen. Telt mee als je samen oefent in het portaal. Thuis oefenen komt later (stap 3e, de deelnemer logt dan zelf in).</p>
 </sc-if>
 </section>
+<sc-if value="{{zl.ok}}" hint-placeholder-val="{{ false }}"><section class="p-card mp-form" aria-labelledby="zl-kop" style="margin-bottom:16px">
+<h2 class="p-h2" id="zl-kop">Zelf oefenen en praten met Noor</h2>
+<p class="mp-uitleg" style="margin:0">Je ziet per kerntaak hoe het gaat. Wat iemand in een gesprek zegt, wordt niet bewaard.</p>
+<div class="mp-rij" style="align-items:flex-end"><div class="p-field" style="min-width:220px"><label for="zl-taal">Begrijptaal <span class="mp-opt">(niet verplicht)</span></label><select id="zl-taal" value="{{zl.taal}}" onChange="{{zl.zetTaal}}"><option value="">Geen</option><sc-for list="{{zl.talen}}" as="t" hint-placeholder-count="3"><option value="{{t.id}}">{{t.naam}}</option></sc-for></select></div><p class="mp-uitleg" style="margin:0">{{zl.account}}<br/>{{zl.akkoord}}</p></div>
+<sc-if value="{{zl.magKoppel}}" hint-placeholder-val="{{ false }}"><div class="mp-rij" style="align-items:flex-end"><div class="p-field" style="flex:1 1 240px"><label for="zl-mail">Account koppelen <span class="mp-opt">(e-mailadres van de uitnodiging)</span></label><input id="zl-mail" type="email" autocomplete="off" value="{{zl.mail}}" onChange="{{zl.opMail}}"/></div><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{zl.koppel}}">Koppelen</button></div></sc-if>
+<p class="mp-subtitel" style="margin:6px 0 0">Opdracht op het werk: is het gelukt?</p>
+<sc-if value="{{zl.geenToepas}}" hint-placeholder-val="{{ true }}"><p class="mp-uitleg" style="margin:0">Er wacht niets op jouw oordeel.</p></sc-if>
+<ul class="p-list"><sc-for list="{{zl.toepas}}" as="t" hint-placeholder-count="1"><li class="p-row"><div><b>{{t.titel}}</b><br/><span class="mp-uitleg">{{t.info}}</span></div><div class="mp-rij"><button type="button" class="p-btn p-btn-primary p-btn-sm" onClick="{{t.ja}}">Gelukt</button><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{t.nee}}">Nog oefenen</button></div></li></sc-for></ul>
+<p class="mp-subtitel" style="margin:6px 0 0">Kerntaken</p>
+<ul class="zl-kern"><sc-for list="{{zl.kern}}" as="k" hint-placeholder-count="4"><li><b>{{k.titel}}</b><span class="p-pill {{k.cls}}">{{k.status}}</span><small>{{k.tel}}</small></li></sc-for></ul>
+<p class="mp-subtitel" style="margin:6px 0 0">Hoger niveau openzetten</p>
+<p class="mp-uitleg" style="margin:0">Een niveau komt vanzelf vrij als alle lessen van het niveau ervoor klaar zijn en één opdracht op het werk gelukt is. Eerder nodig, bijvoorbeeld bij plaatsing? Zet het open.</p>
+<sc-if value="{{zl.geenOpen}}" hint-placeholder-val="{{ false }}"><p class="mp-uitleg" style="margin:0">Alle niveaus staan al open.</p></sc-if>
+<ul class="p-list"><sc-for list="{{zl.open}}" as="o" hint-placeholder-count="2"><li class="p-row"><b>{{o.naam}}</b><div class="mp-rij"><span class="p-pill {{o.cls}}">{{o.stand}}</span><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{o.wissel}}">{{o.label}}</button></div></li></sc-for></ul>
+</section></sc-if>
 <section class="p-card mp-form" aria-labelledby="mt-kop">
 <h2 class="p-h2" id="mt-kop">Trainingen van deze deelnemer</h2>
 <p class="mp-uitleg">Een training afronden is niet hetzelfde als de vaardigheid beheersen. Dat beoordeel je in de praktijk.</p>
@@ -1511,6 +1531,7 @@ input,select,textarea,button{font:inherit}
 <button type="button" class="p-btn p-btn-primary" onClick="{{m.open}}">Open de lessen →</button></div></article></sc-for></div>
 <details class="tr-binnenkort"><summary>Andere trainingen (lessen in voorbereiding)</summary><div class="tr-chips"><sc-for list="{{tr.binnenkort}}" as="b" hint-placeholder-count="4"><button type="button" class="wd-chip" onClick="{{b.open}}">{{b.naam}}</button></sc-for></div></details>
 </sc-if>
+<sc-if value="{{aiB.toon}}" hint-placeholder-val="{{ false }}"><section class="p-card" style="margin-top:22px" aria-labelledby="aib"><div class="mp-kop" style="margin:0"><h2 class="p-h2" id="aib" style="margin:0">Vrij praten met Noor (AI)</h2><div class="mp-rij"><span class="p-pill {{aiB.cls}}">{{aiB.stand}}</span><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{aiB.wissel}}">{{aiB.label}}</button></div></div><p class="mp-uitleg" style="margin:8px 0 0">{{aiB.limiet}} De vaste gesprekken met keuzes werken altijd, ook zonder AI. <a href="mijn-leren.html?demo">Bekijk de demo van de deelnemersomgeving</a></p></section></sc-if>
 </sc-if>
 </sc-if>
 
@@ -1931,6 +1952,7 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{oe.q.toonTekst}}" hint-placeholder-val="{{ false }}"><ol class="fr-tekst"><sc-for list="{{oe.q.regels}}" as="r" hint-placeholder-count="4"><li class="{{r.cls}}"><b>{{r.wie}}</b><span>{{r.tekst}}</span></li></sc-for></ol></sc-if>
 <sc-if value="{{oe.q.beheerTip}}" hint-placeholder-val="{{ false }}"><p class="fr-tip">Voor beheerders: dit gesprek is ook het draaiboek voor een eigen video. Neem het op en koppel de video aan dit leerdoel bij Inhoud beheren → Uitleg en video’s. Dan kijken deelnemers de video in plaats van te luisteren.</p></sc-if>
 </div></sc-if>
+<sc-if value="{{oe.kanVert}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{oe.vert}}" aria-expanded="{{oe.vertAan}}">In mijn taal ({{oe.taalNaam}})</button><sc-if value="{{oe.vertaling}}" hint-placeholder-val="{{ false }}"><p class="oe-vert" lang="{{oe.taal}}" dir="{{oe.richting}}">{{oe.vertaling}}</p></sc-if></sc-if>
 <sc-if value="{{oe.q.naZeggen}}" hint-placeholder-val="{{ false }}"><p class="les-nazeg">🗣️ Zeg de zin hardop na. Twee keer.</p></sc-if>
 <sc-if value="{{oe.q.toepas}}" hint-placeholder-val="{{ false }}">
 <div class="les-toepas"><p class="lt-label" style="margin:0">Samen met je begeleider</p><p style="margin:0">Doe de opdracht. Daarna kiest de begeleider:</p>
@@ -1947,6 +1969,7 @@ input,select,textarea,button{font:inherit}
 <sc-if value="{{oe.q.heeftVideo}}" hint-placeholder-val="{{ false }}"><video class="oe-video" controls="" preload="metadata" playsinline="" crossorigin="anonymous" src="{{oe.q.videoSrc}}" aria-label="{{oe.q.videoTitel}}"><sc-if value="{{oe.q.videoHeeftVtt}}" hint-placeholder-val="{{ false }}"><track kind="subtitles" srclang="nl" label="Nederlands" src="{{oe.q.videoVtt}}" default=""></track></sc-if></video></sc-if>
 <h1 class="lt-h lt-vraag" id="oe-titel" tabindex="-1">{{oe.q.vraag}}</h1>
 <sc-if value="{{oe.q.ctx}}" hint-placeholder-val="{{ true }}"><p class="oe-ctx">{{oe.q.ctx}}</p></sc-if>
+<sc-if value="{{oe.kanVert}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost p-btn-sm" onClick="{{oe.vert}}" aria-expanded="{{oe.vertAan}}">In mijn taal ({{oe.taalNaam}})</button><sc-if value="{{oe.vertaling}}" hint-placeholder-val="{{ false }}"><p class="oe-vert" lang="{{oe.taal}}" dir="{{oe.richting}}">{{oe.vertaling}}</p></sc-if></sc-if>
 <sc-if value="{{oe.q.fragmentVraag}}" hint-placeholder-val="{{ false }}"><sc-if value="{{oe.q.kanSpelen}}" hint-placeholder-val="{{ true }}"><button type="button" class="p-btn p-btn-ghost" onClick="{{oe.speel}}">🔊 Luister nog een keer naar het gesprek</button></sc-if></sc-if>
 <sc-if value="{{oe.q.geenAudioVraag}}" hint-placeholder-val="{{ false }}"><ol class="fr-tekst"><sc-for list="{{oe.q.regels}}" as="r" hint-placeholder-count="4"><li class="{{r.cls}}"><b>{{r.wie}}</b><span>{{r.tekst}}</span></li></sc-for></ol></sc-if>
 <sc-if value="{{oe.q.kanLuisteren}}" hint-placeholder-val="{{ false }}"><button type="button" class="p-btn p-btn-ghost" onClick="{{oe.luister}}">🔊 Luister</button></sc-if>
@@ -2271,6 +2294,8 @@ function foutTekst(err) {
   if (/sector_alleen_beheerder/.test(m)) return 'Alleen een beheerder kiest de sector van een deelnemer.';
   if (/geen_toegang|permission|42501|JWT|jwt/i.test(m + (err && err.code || ''))) return 'Je hebt hiervoor geen toegang. Log opnieuw in.';
   if (/naam_ongeldig/.test(m)) return 'Vul een naam in (maximaal 120 tekens).';
+  if (/account_niet_gevonden/.test(m)) return 'Er is geen actief account met de rol deelnemer en dit e-mailadres. Nodig de deelnemer eerst uit.';
+  if (/account_al_gekoppeld/.test(m)) return 'Dit account hoort al bij een andere deelnemer.';
   if (/laatste_begeleider/.test(m)) return 'Dit is de laatste begeleider. Koppel eerst een andere begeleider.';
   if (/werkgever_ongeldig|gemeente_ongeldig/.test(m)) return 'Kies een bedrijf bij bedrijf en een gemeente bij gemeente.';
   if (/geen_begeleider/.test(m)) return 'Deze persoon is geen actieve begeleider.';
@@ -2284,11 +2309,11 @@ const TIJDFMT = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-d
 const DATUMFMT = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 function groet() { const h = new Date().getHours(); return h < 12 ? 'Goedemorgen' : h < 18 ? 'Goedemiddag' : 'Goedenavond'; }
 const LEEG = { naam: '', status: 'intake', fase: 'Kennismaken', focus: '', werk: '', start: '', telefoon: '', email: '', opdrachtgever: '' };
-const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten: [], dm: [], doelen: [], evals: [], afspraken: [], leertesten: [], oefenrondes: [], dlg: [], waard: [] };
+const LEEG_DT = { laden: true, d: null, orgs: [], tw: [], namen: {}, kandidaten: [], dm: [], doelen: [], evals: [], afspraken: [], leertesten: [], oefenrondes: [], dlg: [], waard: [], zelf: { ok: false, taal: '', open: [], kern: [] } };
 function vanDeelnemer(d) { return { naam: d.naam || '', status: d.status || 'intake', fase: d.fase || '', focus: d.focus || '', werk: d.functie_werkplek || '', start: d.startdatum || '' }; }
 
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], contact: [], ckFilter: 'open', ckLaden: false, ckFout: '', zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null, trFilter: '', trNiv: '', trSector: '', trPlan: false, modSel: null, modTab: 'leren', wNiv: 'A1', oefNiv: 'A1', oefWie: '', oefAantal: 10, oef: null, ibRijen: [], ibNiv: 'alle', ibSoort: 'alle', ibForm: null, ibNieuwSoort: 'vraag', ibToon: 60, wisId: '', ldRijen: [], lmRijen: [], lpNiv: 'A1', lpOpen: null, vid: null, vbMod: '', vbNiv: '', ibDeel: 'vragen', ldForm: null, lmForm: null, compliment: '', bewijs: false, dmOpen: null, bbRijen: [], bbGroep: 'Alle' }; this._stil = 0; }
+constructor(p) { super(p); this.state = { scr: 'laden', view: 'dash', melding: null, me: null, deelnemers: [], afspraken: [], contact: [], ckFilter: 'open', ckLaden: false, ckFout: '', zoek: '', f: Object.assign({}, LEEG), busy: false, sel: null, tab: 'gegevens', dt: Object.assign({}, LEEG_DT), fg: Object.assign({}, LEEG), fk: { wg: '', gm: '' }, fo: { naam: '', plaats: '', soort: 'werkgever' }, fb: { wie: '', hoofd: false }, ft: { mod: '', niv: '' }, cat: [], fd: null, fe: null, fa: null, afsEerder: false, agEerder: false, agenda: [], agModus: 'maand', agMaand: null, agDag: null, agMaandData: [], agMeld: [], fn: null, intake: null, fi: Object.assign({}, LEEG_INTAKE), leertesten: [], lt: null, trFilter: '', trNiv: '', trSector: '', trPlan: false, modSel: null, modTab: 'leren', wNiv: 'A1', oefNiv: 'A1', oefWie: '', oefAantal: 10, oef: null, ibRijen: [], ibNiv: 'alle', ibSoort: 'alle', ibForm: null, ibNieuwSoort: 'vraag', ibToon: 60, wisId: '', ldRijen: [], lmRijen: [], lpNiv: 'A1', lpOpen: null, vid: null, vbMod: '', vbNiv: '', ibDeel: 'vragen', ldForm: null, lmForm: null, compliment: '', bewijs: false, dmOpen: null, bbRijen: [], bbGroep: 'Alle', accMail: '', oeVert: false, ai: null }; this._stil = 0; }
 componentDidMount() { try { window.speechSynthesis && window.speechSynthesis.getVoices(); window.speechSynthesis && window.speechSynthesis.addEventListener && window.speechSynthesis.addEventListener('voiceschanged', () => this.forceUpdate()); } catch (e) {} this.start(); }
 uit(melding) {
   clearTimeout(this._stil);
@@ -2311,6 +2336,7 @@ async start() {
     const { data: prof, error: pe } = await sb.from('profielen').select('naam, rol, actief').eq('id', u.user.id).maybeSingle();
     if (pe) throw pe;
     if (!prof || !prof.actief) { location.replace('inloggen.html'); return; }
+    if (prof.rol === 'deelnemer') { location.replace('mijn-leren.html'); return; }
     const voornaam = (prof.naam || '').trim().split(/\s+/)[0] || '';
     const init = (prof.naam || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
     this.setState({ scr: 'app', me: { id: u.user.id, naam: prof.naam, rol: prof.rol, voornaam, init }, view: BEGELEIDEND.includes(prof.rol) ? 'dash' : 'binnenkort' });
@@ -2369,7 +2395,7 @@ async laadDeelnemer(id) {
     sb.from('afspraken').select('id, titel, start, einde, locatie, online, status, toelichting, wijziging_verzoek, gedeeld_werkgever').eq('deelnemer_id', id).order('start'),
     sb.rpc('deelnemer_intake', { p_deelnemer: id }),
     sb.from('leertesten').select('id, afgenomen_op, afgenomen_door, uitkomst, profiel, score, nabespreking').eq('deelnemer_id', id).order('afgenomen_op', { ascending: false }),
-    sb.from('oefenrondes').select('module_id, niveau, score, gedaan_op, les:resultaten->>_les, toepas:resultaten->>_toepas').eq('deelnemer_id', id).order('gedaan_op', { ascending: false }).limit(200)
+    sb.from('oefenrondes').select('id, module_id, niveau, score, gedaan_op, samen, les:resultaten->>_les, toepas:resultaten->>_toepas').eq('deelnemer_id', id).order('gedaan_op', { ascending: false }).limit(200)
   ]);
   const err = d.error || orgs.error || tw.error || dm.error || dl.error || ev.error || af.error || ik.error || lts.error || orr.error;
   if (err || !d.data) { this.setState({ melding: { soort: 'fout', tekst: err ? foutTekst(err) : 'Deze deelnemer is niet (meer) zichtbaar voor jou.' }, view: 'lijst' }); return; }
@@ -2377,6 +2403,14 @@ async laadDeelnemer(id) {
     sb.from('deelnemer_leerdoelen').select('leerdoel_id, status, door, bijgewerkt_op').eq('deelnemer_id', id),
     sb.from('waarderingen').select('id, soort, module_id, niveau, tekst, door, created_at').eq('deelnemer_id', id).order('created_at', { ascending: false })
   ]);
+  /* Deelnemersomgeving (0026). Lukt dit niet, dan blijft de rest van het dossier gewoon werken. */
+  const [dI, dO, dK, dP] = await Promise.all([
+    sb.from('deelnemer_instellingen').select('taal, ai_akkoord_op').eq('deelnemer_id', id).maybeSingle(),
+    sb.from('deelnemer_open').select('module_id, niveau').eq('deelnemer_id', id),
+    sb.rpc('kerntaken_status', { p_deelnemer: id }),
+    sb.from('deelnemers').select('profiel_id').eq('id', id).maybeSingle()
+  ]);
+  const zelf = { ok: !dI.error && !dO.error && !dK.error, taal: (dI.data || {}).taal || '', akkoord: !!(dI.data || {}).ai_akkoord_op, open: dO.data || [], kern: dK.data || [], account: !!(dP.data || {}).profiel_id };
   const ids = [...new Set((tw.data || []).map(t => t.profiel_id).concat((wdr.data || []).map(w => w.door).filter(Boolean)).concat((ev.data || []).map(e => e.auteur_id).filter(Boolean)).concat((lts.data || []).map(e => e.afgenomen_door).filter(Boolean)))];
   const namen = {};
   if (ids.length) { const p = await sb.from('profielen').select('id, naam').in('id', ids); (p.data || []).forEach(x => { namen[x.id] = x.naam; }); }
@@ -2384,7 +2418,7 @@ async laadDeelnemer(id) {
   if (isBeh) { const k = await sb.rpc('begeleiders_lijst'); kandidaten = (k.data || []); kandidaten.forEach(x => { namen[x.id] = namen[x.id] || x.naam; }); }
   await this.laadCatalogus();
   if (!(this.state.ldRijen || []).length) await this.laadLesstof();
-  this.setState({ dt: { laden: false, d: d.data, orgs: orgs.data || [], tw: tw.data || [], namen, kandidaten, dm: dm.data || [], doelen: dl.data || [], evals: ev.data || [], afspraken: af.data || [], leertesten: lts.data || [], oefenrondes: orr.data || [], dlg: dlg.data || [], waard: wdr.data || [] },
+  this.setState({ dt: { laden: false, d: d.data, orgs: orgs.data || [], tw: tw.data || [], namen, kandidaten, dm: dm.data || [], doelen: dl.data || [], evals: ev.data || [], afspraken: af.data || [], leertesten: lts.data || [], oefenrondes: orr.data || [], dlg: dlg.data || [], waard: wdr.data || [], zelf },
     fi: (() => { const r = (ik.data || [])[0] || {}; const o = {}; Object.keys(LEEG_INTAKE).forEach(k => { o[k] = r[k] || ''; }); return o; })(),
     fg: vanDeelnemer(d.data), fk: { wg: d.data.werkgever_org_id || '', gm: d.data.gemeente_org_id || '' } });
 }
@@ -2688,6 +2722,7 @@ async volgendeVraag() {
   this.setState({ oef: Object.assign({}, O, { klaar: true, bewaardTekst }) });
   setTimeout(() => { const h = document.getElementById('oe-titel'); if (h) h.focus({ preventScroll: true }); }, 80);
 }
+async laadAi() { const { data } = await client().from('portaal_instellingen').select('ai_aan, ai_max_dag, ai_max_maand').maybeSingle(); this.setState({ ai: data || null }); }
 laadWerkvragen() {
   if (window.WERKVRAGEN || this._wqLaden) return; this._wqLaden = true;
   const sc = document.createElement('script'); sc.src = 'oefenstof/werkvragen-v1.js?v=wv-1';
@@ -2718,6 +2753,7 @@ async wisContact(c) {
 naar(view) {
   if (view === 'contact') this.laadContact();
   if (view === 'trainingen' || view === 'beelden') this.laadCatalogus();
+  if (view === 'trainingen' && this.state.me && this.state.me.rol === 'beheerder') this.laadAi();
   if (view === 'agenda') this.laadAgenda();
   if (view === 'werkvragen') this.laadWerkvragen();
   if (view === 'lijst' || view === 'dash') this.laad();
@@ -3146,6 +3182,20 @@ const oe = O ? { speel: () => { if (oq && oq.regels) { dialoog(oq.regels); oZet(
   foutenOpnieuw: () => { const fout = gescoord.filter(x => !x.a.goed).map(x => Object.assign({}, x.q)); this.startRonde(O.module, O.niveau, O.deelnemerId, fout.length, fout, O.doel); },
   nieuweRonde: () => { if (O.les) { const ld = (this.state.ldRijen || []).find(x => x.code === O.les); this.startLes(O.les, ld ? ld.id : null, O.deelnemerId); } else this.startRonde(O.module, O.niveau, O.deelnemerId, O.ronde.length, null, O.doel); }, nieuweLabel: isLes ? 'Les opnieuw doen' : 'Nieuwe ronde',
   sluit: () => { this.setState({ oef: null }); if (O.deelnemerId && this.state.view === 'deelnemer') this.laadDeelnemer(this.state.sel); } } : { open: false, stippen: [], fasen: [], q: qV, e: { fouten: [] } };
+/* Vertaling voor de deelnemer met wie je samen oefent */
+const oTaal = O && O.deelnemerId && dt.d && dt.d.id === O.deelnemerId ? (dt.zelf || {}).taal : ''; const VT = window.VERTAAL; const oTx = oTaal && VT ? VT.taal(oTaal) : null;
+if (oTx && oq) { const t = oq.kaartSoort === 'woord' ? ((oq.lw ? oq.lw + ' ' : '') + oq.vraag) : oq.type === 'fragment' ? 'Luister naar het gesprek. Daarna krijg je vragen.' : oq.vraag; const w = VT.geef(t, oTaal);
+  Object.assign(oe, { kanVert: !!w, vert: () => this.setState({ oeVert: !this.state.oeVert }), vertAan: st.oeVert ? 'true' : 'false', vertaling: st.oeVert ? w : '', taal: oTaal, taalNaam: oTx.nl, richting: oTx.richting }); }
+/* Zelf oefenen en praten: wat de begeleider ziet en beslist */
+const zf = dt.zelf || { open: [], kern: [] }; const KTST = { nog_oefenen: ['Nog oefenen', 'p-mute'], lukt_met_hulp: ['Lukt met hulp', 'p-warn'], lukt_zelf: ['Lukt zelf', 'p-ok'] };
+const zlStart = ['A1', 'A2', 'B1'].indexOf((dd && dd.leerniveau) || 'A1');
+const zl = { ok: !!zf.ok && !!window.GESPREK, taal: zf.taal || '', talen: VT ? VT.TALEN.map(t => ({ id: t.id, naam: t.nl })) : [], zetTaal: e => { const w = e.target.value; this.doe(() => client().rpc('zet_taal', { p_deelnemer: st.sel, p_taal: w }), 'Begrijptaal opgeslagen.'); },
+  account: zf.account ? 'Het account is gekoppeld. De deelnemer kan inloggen.' : 'Nog geen account gekoppeld.', akkoord: zf.akkoord ? 'Akkoord met vrij praten (AI): ja' : 'Akkoord met vrij praten (AI): nee', magKoppel: isBeheerder && !zf.account, mail: st.accMail || '', opMail: e => this.setState({ accMail: e.target.value }), koppel: () => { const m = (this.state.accMail || '').trim(); if (!m) { this.setState({ melding: { soort: 'fout', tekst: 'Vul het e-mailadres van het account in.' } }); return; } this.doe(() => client().rpc('koppel_deelnemer_account', { p_deelnemer: st.sel, p_email: m }), 'Account gekoppeld.').then(ok => { if (ok) this.setState({ accMail: '' }); }); },
+  kern: window.GESPREK ? window.GESPREK.KERNTAKEN.map(k => { const r = (zf.kern || []).find(x => x.kerntaak === k.nr); const s = r ? KTST[r.status] : ['Nog niet geoefend', 'p-mute']; return { titel: k.titel, status: s[0], cls: s[1], tel: r ? r.gesprekken + (r.gesprekken === 1 ? ' gesprek' : ' gesprekken') + ', ' + r.zonder_hulp + ' zonder hulp' : '' }; }) : [],
+  toepas: (dt.oefenrondes || []).filter(o => o.les && o.toepas === 'gedaan').map(o => ({ titel: window.LESSEN ? window.LESSEN.titel(o.les) : o.les, info: (window.LESSEN && window.LESSEN.info(o.les) ? window.LESSEN.info(o.les).toepassen + ' · ' : '') + dKort(o.gedaan_op), ja: () => this.doe(() => client().rpc('oordeel_toepassen', { p_ronde: o.id, p_oordeel: 'gelukt' }), 'Vastgelegd: gelukt.'), nee: () => this.doe(() => client().rpc('oordeel_toepassen', { p_ronde: o.id, p_oordeel: 'oefenen' }), 'Vastgelegd: nog oefenen.') })),
+  open: opRij.flatMap(r => ['A2', 'B1'].filter(n => ['A1', 'A2', 'B1'].indexOf(n) > zlStart).map(n => { const aan = (zf.open || []).some(o => o.module_id === r.m && o.niveau === n); return { naam: ((st.cat.find(c => c.id === r.m) || {}).naam || r.m) + ' · ' + n, label: aan ? 'Weer laten volgen' : 'Openzetten', stand: aan ? 'Opengezet' : 'Volgt vanzelf', cls: aan ? 'p-ok' : 'p-mute', wissel: () => this.doe(() => aan ? client().from('deelnemer_open').delete().eq('deelnemer_id', st.sel).eq('module_id', r.m).eq('niveau', n) : client().from('deelnemer_open').insert({ deelnemer_id: st.sel, module_id: r.m, niveau: n }), aan ? 'Volgt weer vanzelf.' : n + ' staat open.') }; })) };
+zl.geenToepas = !zl.toepas.length; zl.geenOpen = !zl.open.length;
+const aiB = isBeheerder && st.ai ? { toon: true, stand: st.ai.ai_aan ? 'Aan' : 'Uit', cls: st.ai.ai_aan ? 'p-ok' : 'p-mute', limiet: 'Hooguit ' + st.ai.ai_max_dag + ' beurten per deelnemer per dag en ' + st.ai.ai_max_maand + ' per maand in totaal.', label: st.ai.ai_aan ? 'Uitzetten' : 'Aanzetten', wissel: async () => { const aan = !this.state.ai.ai_aan; if (aan && !window.confirm('Vrij praten met AI aanzetten?\n\nDoe dit pas als de verwerkersovereenkomst met de AI-aanbieder en de aangevulde DPIA getekend zijn.')) return; const { error } = await client().from('portaal_instellingen').update({ ai_aan: aan }).eq('id', true); if (error) this.setState({ melding: { soort: 'fout', tekst: foutTekst(error) } }); else await this.laadAi(); } } : { toon: false };
 /* voortgang per module bij de deelnemer */
 const rondesPer = {}; (dt.oefenrondes || []).filter(r => !LES_VAN(r)).forEach(r => { const k = r.module_id + '|' + r.niveau; (rondesPer[k] = rondesPer[k] || []).push(r); });
 /* ---- Waardering bij de deelnemer ---- */
@@ -3349,6 +3399,7 @@ const ov = { nAfspr: st.afspraken.length, heeftAandacht: ovAandacht.length > 0, 
   personen: st.deelnemers.slice(0, 4).map(d => { const [sn, cls] = STATUS[d.status] || [d.status, 'p-mute']; return { init: d.naam.split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase(), naam: d.naam, statusNaam: sn, cls, open: () => this.open(d.id) }; }),
   naarAgenda: () => this.naar('agenda'), naarTrainingen: () => this.naar('trainingen') };
 return {
+  zl, aiB,
   s, v, melding: st.melding, me: Object.assign({}, me, { rolNaam: ROLNAAM[me.rol] || me.rol }), stilMin: STIL_MIN,
   vandaag: DAGFMT.format(new Date()), groet: groet(),
   nav: nav.map(([id, label, icon]) => ({ label, icon, current: (st.view === id || (id === 'lijst' && (st.view === 'nieuw' || st.view === 'deelnemer')) || (id === 'trainingen' && (st.view === 'module' || st.view === 'beelden' || st.view === 'werkvragen'))) ? 'page' : undefined, go: () => this.naar(id) })),
